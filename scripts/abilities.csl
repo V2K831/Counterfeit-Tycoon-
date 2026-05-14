@@ -1,0 +1,89 @@
+Mine_Ability :: class : Ability_Base {
+    on_init :: proc(ability: Ability_Base) {
+        ability.name = "Mine";
+        ability.icon = get_asset(Texture_Asset, "gold_ore_rock_07c152.png");
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        if !params.clicked return;
+        if current_cooldown > 0 return;
+        node, found := Scene.get_closest_component_in_range(player.entity.world_position, 3.0, Resource_Node);
+        if found {
+            if node.harvest(player) {
+                current_cooldown = 0.65;
+                player.tutorial_target = {0, 8};
+            }
+        }
+    }
+}
+
+Scavenge_Ability :: class : Ability_Base {
+    on_init :: proc(ability: Ability_Base) {
+        ability.name = "Scavenge";
+        ability.icon = get_asset(Texture_Asset, "overgrown_stone_ruins_room_d35054.png");
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        if !params.clicked return;
+        if current_cooldown > 0 return;
+        if length(player.entity.world_position - v2{0, 8}) < 7.5 {
+            player.crystal += 1;
+            player.shadow += 1;
+            player.harvested += 2;
+            Economy.deposit_currency(player, MIMICER_SHARDS, 2);
+            spawn_float_reward(player.entity.world_position + v2{0, 1}, get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png"), 2);
+            current_cooldown = 4;
+            player.tutorial_target = v2{0, -8};
+        }
+    }
+}
+
+Craft_Ability :: class : Ability_Base {
+    on_init :: proc(ability: Ability_Base) {
+        ability.name = "Craft";
+        ability.icon = get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png");
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        if !params.clicked return;
+        if current_cooldown > 0 return;
+        if player.ore >= 5 && player.tool < 3 {
+            player.ore -= 5;
+            player.tool += 1;
+            spawn_float_reward(player.entity.world_position + v2{0, 1}, get_asset(Texture_Asset, "gold_ore_rock_07c152.png"), player.tool);
+            current_cooldown = 1;
+            return;
+        }
+        if player.crystal >= 4 && player.armor < 3 {
+            player.crystal -= 4;
+            player.armor += 1;
+            spawn_float_reward(player.entity.world_position + v2{0, 1}, get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png"), player.armor);
+            current_cooldown = 1;
+            return;
+        }
+        if player.shadow >= 3 && player.charm < 3 {
+            player.shadow -= 3;
+            player.charm += 1;
+            spawn_float_reward(player.entity.world_position + v2{0, 1}, get_asset(Texture_Asset, "Ore Amethyst 256_d6544f.png"), player.charm);
+            current_cooldown = 1;
+        }
+    }
+}
+
+Ward_Ability :: class : Ability_Base {
+    on_init :: proc(ability: Ability_Base) {
+        ability.name = "Ward";
+        ability.icon = get_asset(Texture_Asset, "Ore Amethyst 256_d6544f.png");
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        if !params.clicked return;
+        if current_cooldown > 0 return;
+        mimic, found := Scene.get_closest_component_in_range(player.entity.world_position, 4.0, Mimicer_Monster);
+        if found {
+            damage := 12 + player.tool * 4 + player.charm * 8;
+            mimic.take_hit(player, damage);
+            current_cooldown = 1.1;
+        }
+    }
+}

@@ -1,0 +1,117 @@
+import "core:ao"
+
+MIMICER_SHARDS :: "Shards";
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    Economy.register_currency(MIMICER_SHARDS, get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png"));
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Player :: class : Player_Base {
+    health: s64;
+    max_health: s64;
+    ore: s64;
+    crystal: s64;
+    shadow: s64;
+    armor: s64;
+    tool: s64;
+    charm: s64;
+    harvested: s64;
+    mimicer_hits: s64;
+    down_timer: float;
+    scavenge_cooldown: float;
+    tutorial_target: v2;
+
+    ao_start :: method() {
+        core_player_start(this);
+        Economy.delete_save_data(this);
+        health = 100;
+        max_health = 100;
+        ore = 0;
+        crystal = 0;
+        shadow = 0;
+        armor = 0;
+        tool = 1;
+        charm = 0;
+        harvested = 0;
+        mimicer_hits = 0;
+        down_timer = 0;
+        scavenge_cooldown = 0;
+        tutorial_target = {-7, 2};
+        entity.set_local_position({0, -2});
+    }
+
+    ao_update :: method(dt: float) {
+        core_player_update(this, dt);
+        scavenge_cooldown -= dt;
+        if health > 0 && scavenge_cooldown <= 0 && length(entity.world_position - v2{0, 8}) < 7.5 {
+            scavenge_cooldown = 4;
+            crystal += 1;
+            shadow += 1;
+            harvested += 2;
+            Economy.deposit_currency(this, MIMICER_SHARDS, 2);
+            spawn_float_reward(entity.world_position + v2{0, 1}, get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png"), 2);
+            tutorial_target = v2{0, -8};
+        }
+        if health <= 0 {
+            down_timer -= dt;
+            add_freeze_reason("downed");
+            if down_timer <= 0 {
+                health = max_health;
+                entity.set_local_position({0, -2});
+            }
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_mimicer_hud(this);
+            draw_ability_button(this, Mine_Ability, 0);
+            draw_ability_button(this, Scavenge_Ability, 1);
+            draw_ability_button(this, Craft_Ability, 2);
+            draw_ability_button(this, Ward_Ability, 3);
+        }
+    }
+
+    ao_end :: method() {
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return health > 0;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return health > 0;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}
+
+heal_player :: proc(player: Player, amount: s64) {
+    player.health += amount;
+    if player.health > player.max_health player.health = player.max_health;
+}
+
+damage_player :: proc(player: Player, amount: s64) {
+    if player.health <= 0 return;
+    reduced := amount - player.armor * 4;
+    if reduced < 4 reduced = 4;
+    player.health -= reduced;
+    if player.health <= 0 {
+        player.health = 0;
+        player.down_timer = 5;
+    }
+}
+
+
+

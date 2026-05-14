@@ -1,0 +1,90 @@
+Mimicer_Monster :: class : Component {
+    health: s64;
+    max_health: s64;
+    strength: s64;
+    disguised: bool;
+    disguise_timer: float;
+    ambush_timer: float;
+    roar_sfx: SFX_Asset;
+    normal_texture: Texture_Asset;
+    ore_texture: Texture_Asset;
+    tree_texture: Texture_Asset;
+
+    ao_start :: method() {
+        max_health = 450;
+        health = max_health;
+        strength = 1;
+        disguised = false;
+        disguise_timer = 4;
+        ambush_timer = 3;
+        roar_sfx = get_asset(SFX_Asset, "imposter_final_ability_8a902a.wav");
+        normal_texture = get_asset(Texture_Asset, "Ore Amethyst 256_d6544f.png");
+        ore_texture = get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png");
+        tree_texture = get_asset(Texture_Asset, "dark_forest_tree_01_4fe68b.png");
+        sr := entity.get_component(Sprite_Renderer);
+        if sr == null sr = entity.add_component(Sprite_Renderer);
+        sr.set_texture(normal_texture);
+        sr.color = {0.35, 0.05, 0.45, 1};
+        sr.layer = 3;
+        entity.set_local_scale({2.4, 2.4});
+    }
+
+    ao_update :: method(dt: float) {
+        if health <= 0 return;
+        strength = 1 + (get_time() / 25).(s64);
+        disguise_timer -= dt;
+        ambush_timer -= dt;
+        sr := entity.get_component(Sprite_Renderer);
+        if disguise_timer <= 0 {
+            disguise_timer = 7;
+            disguised = !disguised;
+            if sr != null {
+                if disguised {
+                    if (get_frame_number() % 2) == 0 sr.set_texture(ore_texture);
+                    else sr.set_texture(tree_texture);
+                    sr.color = {0.8, 0.8, 0.9, 1};
+                    entity.set_local_scale({1.45, 1.45});
+                } else {
+                    sr.set_texture(normal_texture);
+                    sr.color = {0.35, 0.05, 0.45, 1};
+                    entity.set_local_scale({2.4, 2.4});
+                }
+            }
+        }
+
+        closest: Player = null;
+        closest_dist := 99999.0;
+        for p: component_iterator(Player) {
+            if p.health <= 0 continue;
+            d := length(p.entity.world_position - entity.world_position);
+            if d < closest_dist {
+                closest_dist = d;
+                closest = p;
+            }
+        }
+        if closest != null {
+            dir := normalize(closest.entity.world_position - entity.world_position);
+            speed := 0.75 + strength.(float) * 0.08;
+            if closest_dist > 1.8 entity.add_local_position(dir * speed * dt);
+            if closest_dist < 2.2 && ambush_timer <= 0 {
+                ambush_timer = 3.5;
+                damage_player(closest, 12 + strength * 3);
+                play_entity_sfx(roar_sfx, entity, 0.2);
+            }
+        }
+    }
+
+    take_hit :: method(player: Player, damage: s64) {
+        if health <= 0 return;
+        if disguised damage = damage / 2;
+        health -= damage;
+        player.mimicer_hits += 1;
+        play_entity_sfx(roar_sfx, entity, 0.16);
+        if health <= 0 {
+            health = 0;
+            entity.set_local_scale({3, 0.35});
+            sr := entity.get_component(Sprite_Renderer);
+            if sr != null sr.color = {0.08, 0.08, 0.08, 0.65};
+        }
+    }
+}

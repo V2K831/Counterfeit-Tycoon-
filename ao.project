@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Survival Horror Gameplay"
+            id: "6a0547d045f66b7d0ebd19cf"
+        }
+    ]
+}

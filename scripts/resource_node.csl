@@ -1,0 +1,74 @@
+Resource_Kind :: enum {
+    ORE;
+    CRYSTAL;
+    SHADOW;
+}
+
+Resource_Node :: class : Component {
+    kind: Resource_Kind @ao_serialize;
+    amount: s64 @ao_serialize;
+    respawn_timer: float;
+    harvest_cooldown: float;
+    start_pos: v2;
+    mine_sfx: SFX_Asset;
+
+    ao_start :: method() {
+        if amount <= 0 amount = 6;
+        start_pos = entity.local_position;
+        harvest_cooldown = 0;
+        mine_sfx = get_asset(SFX_Asset, "mining_4bc4c8.wav");
+    }
+
+    ao_update :: method(dt: float) {
+        harvest_cooldown -= dt;
+        if amount > 0 && harvest_cooldown <= 0 {
+            for p: component_iterator(Player) {
+                if p.health > 0 && length(p.entity.world_position - entity.world_position) < 2.2 {
+                    if harvest(p) harvest_cooldown = 1.2;
+                    break;
+                }
+            }
+        }
+        if amount <= 0 {
+            respawn_timer -= dt;
+            entity.set_local_enabled(false);
+            if respawn_timer <= 0 {
+                amount = 6;
+                entity.set_local_enabled(true);
+                entity.set_local_position(start_pos);
+            }
+        } else {
+            bob := sin(get_time() * 2.0 + start_pos.x) * 0.04;
+            entity.set_local_position({start_pos.x, start_pos.y + bob});
+        }
+    }
+
+    harvest :: method(player: Player) -> bool {
+        if amount <= 0 return false;
+        amount -= 1;
+        gained := player.tool;
+        if gained < 1 gained = 1;
+        icon := get_asset(Texture_Asset, "gold_ore_rock_07c152.png");
+        switch kind {
+            case .ORE: {
+                player.ore += gained;
+                icon = get_asset(Texture_Asset, "gold_ore_rock_07c152.png");
+            }
+            case .CRYSTAL: {
+                player.crystal += gained;
+                icon = get_asset(Texture_Asset, "diamond_ore_rock_255a4d.png");
+            }
+            case .SHADOW: {
+                player.shadow += gained;
+                icon = get_asset(Texture_Asset, "Ore Amethyst 256_d6544f.png");
+            }
+        }
+        player.harvested += gained;
+        Economy.deposit_currency(player, MIMICER_SHARDS, gained);
+        play_entity_sfx(mine_sfx, entity, 0.45);
+        spawn_float_reward(entity.world_position + v2{0, 0.8}, icon, gained);
+        if amount <= 0 respawn_timer = 12;
+        return true;
+    }
+}
+

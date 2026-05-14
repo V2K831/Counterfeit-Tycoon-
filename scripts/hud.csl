@@ -1,0 +1,43 @@
+draw_mimicer_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 12;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    hp_pct := player.health.(float) / player.max_health.(float);
+    UIK.progress_bar(UIK.panel_progress_bar(.PROGRESS_BAR_STYLE_1, hp_pct, {0.8, 0.05, 0.08, 1}, UIK.pixels(180), UIK.pixels(24)));
+    UIK.text(format_string("Ore %", {player.ore}), UIK.text_body());
+    UIK.text(format_string("Cry %", {player.crystal}), UIK.text_body());
+    UIK.text(format_string("Shd %", {player.shadow}), UIK.text_body());
+    UIK.text(format_string("T% A% C%", {player.tool, player.armor, player.charm}), UIK.text_body());
+
+    mimic, found := Scene.get_closest_component_in_range({0, 0}, 200, Mimicer_Monster);
+    if found {
+        if mimic.health > 0 {
+            UIK.text(format_string("Mimicer %/%", {mimic.health, mimic.max_health}), UIK.text_body());
+            UIK.text(format_string("Power %", {mimic.strength}), UIK.text_body());
+        } else {
+            UIK.text("Mimicer defeated", UIK.text_title());
+        }
+    }
+    UIK.panel_end();
+    UIK.end();
+
+    UIK.begin(UIK.window(UIK.rect_stats()));
+    p := UIK.panel_styled(.MODAL_TRANSP_BLACK);
+    p.width = UIK.flex(1);
+    p.height = UIK.fit();
+    p.padding = v4{10, 10, 10, 10};
+    UIK.panel_begin(p);
+    if player.health <= 0 {
+        UIK.text("Downed - respawning", UIK.text_body());
+    } else {
+        UIK.text("Mine • Craft • Hunt", UIK.text_body());
+    }
+    UIK.panel_end();
+    UIK.end();
+}

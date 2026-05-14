@@ -1,0 +1,65 @@
+Mimicer_Manager :: class : Component {
+    trap_timer: float;
+    win: bool;
+
+    ao_start :: method() {
+        trap_timer = 6;
+        win = false;
+    }
+
+    ao_update :: method(dt: float) {
+        trap_timer -= dt;
+        mimic, found := Scene.get_closest_component_in_range({0, 0}, 200, Mimicer_Monster);
+        if found && mimic.health <= 0 win = true;
+        if found && mimic.health > 0 && trap_timer <= 0 {
+            trap_timer = 9;
+            for p: component_iterator(Player) {
+                if p.health <= 0 continue;
+                offset := v2{2.8, 0};
+                if length(p.entity.world_position - mimic.entity.world_position) > 0.2 offset = normalize(p.entity.world_position - mimic.entity.world_position) * 2.8;
+                spawn_shadow_trap(p.entity.world_position + offset, mimic.strength);
+                break;
+            }
+        }
+    }
+}
+
+Shadow_Trap :: class : Component {
+    life: float;
+    damage: s64;
+
+    ao_start :: method() {
+        if life <= 0 life = 7;
+        sr := entity.get_component(Sprite_Renderer);
+        if sr == null sr = entity.add_component(Sprite_Renderer);
+        sr.set_texture(get_asset(Texture_Asset, "$AO/white.png"));
+        sr.color = {0.12, 0, 0.18, 0.6};
+        sr.layer = 2;
+        entity.set_local_scale({1.9, 1.9});
+    }
+
+    ao_update :: method(dt: float) {
+        life -= dt;
+        pulse := 1.6 + sin(get_time() * 7) * 0.25;
+        entity.set_local_scale({pulse, pulse});
+        for p: component_iterator(Player) {
+            if p.health <= 0 continue;
+            if length(p.entity.world_position - entity.world_position) < 1.5 {
+                damage_player(p, damage);
+                entity.destroy();
+                return;
+            }
+        }
+        if life <= 0 entity.destroy();
+    }
+}
+
+spawn_shadow_trap :: proc(pos: v2, strength: s64) {
+    e := Scene.create_entity();
+    e.set_name("Mimicer_Shadow_Trap");
+    e.set_local_position(pos);
+    trap := e.add_component(Shadow_Trap);
+    trap.life = 6;
+    trap.damage = 8 + strength * 2;
+}
+

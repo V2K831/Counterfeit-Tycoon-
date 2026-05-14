@@ -1,0 +1,31 @@
+test_mimicer_world_entities :: proc() {
+    Test.assert_entity_exists("manager exists", "Mimicer_Match_Manager");
+    Test.assert_entity_exists("mimicer exists", "Mimicer_Lair");
+    Test.assert_entity_exists("ruins exist", "Forgotten_Ruins_Camp");
+    Test.assert_entity_exists("ore exists", "Ore_Iron_1");
+    Test.screenshot("mimicer_world");
+}
+
+test_mining_rewards_shards :: proc() {
+    Test.teleport({-7, 2});
+    Test.wait_seconds(0.5);
+    Test.use_ability(1);
+    Test.wait_seconds(1.0);
+    Test.assert_balance("mining grants shards", "Shards", 4);
+    Test.assert_component_int("ore depleted", "Ore_Iron_1", "Resource_Node.amount", 6);
+    Test.screenshot("mimicer_hud_after_mine");
+}
+
+test_scavenge_ruins_rewards :: proc() {
+    Test.teleport({0, 8});
+    Test.wait_seconds(0.5);
+    Test.use_ability(1);
+    Test.wait_seconds(1.0);
+    Test.assert_balance("scavenge grants shards", "Shards", 2);
+}
+
+test_mimicer_monster_active :: proc() {
+    Test.assert_component_int("mimicer health", "Mimicer_Lair", "Mimicer_Monster.health", 450);
+    Test.assert_component_int("mimicer strength", "Mimicer_Lair", "Mimicer_Monster.strength", 1);
+}
+
