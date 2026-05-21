@@ -1,0 +1,10 @@
+{
+  "game": "Coin Grove Dash",
+  "description": "A multiplayer-friendly top-down coin collecting grove with clear paths, collectibles, HUD, audio, and objective arrows.",
+  "scene_epics": [
+    {"name": "Grove Arena", "status": "done", "tasks": [{"name": "Download cohesive forest/path/coin assets", "done": true}, {"name": "Build connected grass field with path and landmark props", "done": true}, {"name": "Place collectible coin route", "done": true}], "verified": true}
+  ],
+  "script_epics": [
+    {"name": "Coin Collection Loop", "status": "done", "tasks": [{"name": "Register Coins currency", "done": true}, {"name": "Collect nearby coins with respawn", "done": true}, {"name": "Play pickup SFX and reward popup", "done": true}, {"name": "Draw HUD and objective arrow", "done": true}], "gate_test": "test_coin_collection_loop", "gate_passed": true}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Debugging Code Errors"
+            id: "69f2e0ede65a8055a364b712"
+        }
+    ]
+}

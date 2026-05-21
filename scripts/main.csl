@@ -1,0 +1,247 @@
+import "core:ao"
+
+COIN_CURRENCY :: "Coins";
+COIN_VALUE :: 1;
+COIN_PICKUP_RADIUS :: 0.85;
+COIN_RESPAWN_SECONDS :: 8.0;
+
+coin_icon :: proc() -> Texture_Asset {
+    return get_asset(Texture_Asset, "gold coin icon_258224.png");
+}
+
+coin_sfx :: proc() -> SFX_Asset {
+    return get_asset(SFX_Asset, "collect_coin_9b5b9c.wav");
+}
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    Economy.register_currency(COIN_CURRENCY, coin_icon());
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+Coin_Pickup :: class : Component {
+    value: s64 @ao_serialize;
+    respawn_seconds: float @ao_serialize;
+    collected: bool;
+    respawn_timer: float;
+    spawn_pos: v2;
+    age: float;
+
+    ao_start :: method() {
+        if value <= 0 {
+            value = COIN_VALUE;
+        }
+        if respawn_seconds <= 0 {
+            respawn_seconds = COIN_RESPAWN_SECONDS;
+        }
+        spawn_pos = entity.local_position;
+        age = 0;
+
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite == null {
+            sprite = entity.add_component(Sprite_Renderer);
+        }
+        sprite.set_texture(coin_icon());
+        sprite.layer = 2;
+        sprite.color = {1, 1, 1, 1};
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+        sprite := entity.get_component(Sprite_Renderer);
+
+        if collected {
+            respawn_timer -= dt;
+            if sprite != null {
+                sprite.color = {1, 1, 1, 0.18};
+            }
+            if respawn_timer <= 0 {
+                collected = false;
+                if sprite != null {
+                    sprite.color = {1, 1, 1, 1};
+                }
+            }
+            return;
+        }
+
+        bob := sin(age * 4.0) * 0.12;
+        entity.set_local_position(spawn_pos + v2{0, bob});
+        entity.add_local_rotation(100.0 * dt);
+
+        for player: component_iterator(Player) {
+            if length(player.entity.world_position - entity.world_position) <= COIN_PICKUP_RADIUS {
+                collect(player);
+                return;
+            }
+        }
+    }
+
+    collect :: method(player: Player) {
+        collected = true;
+        respawn_timer = respawn_seconds;
+        Economy.deposit_currency(player, COIN_CURRENCY, value);
+        player.session_coins += value;
+        player.last_reward_time = get_time();
+        player.last_reward_pos = entity.world_position;
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.55;
+        desc.speed_perturb = 0.08;
+        SFX.play(coin_sfx(), desc);
+
+        spawn_reward_popup(entity.world_position, value);
+    }
+}
+
+Reward_Popup :: class : Component {
+    text: string;
+    start_pos: v2;
+    age: float;
+    duration: float;
+
+    ao_start :: method() {
+        if duration <= 0 {
+            duration = 1.0;
+        }
+        start_pos = entity.local_position;
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+        t := age / duration;
+        entity.set_local_position(start_pos + v2{0, t * 1.35});
+        if age >= duration {
+            entity.destroy();
+        }
+    }
+}
+
+spawn_reward_popup :: proc(pos: v2, value: s64) {
+    popup_entity := Scene.create_entity();
+    popup_entity.set_name("Reward_Popup");
+    popup_entity.set_local_position(pos + v2{0, 0.55});
+    popup := popup_entity.add_component(Reward_Popup);
+    popup.text = format_string("+%", {value});
+    popup.duration = 1.0;
+}
+
+draw_reward_popups :: proc() {
+    UI.push_screen_draw_context();
+    defer UI.pop_draw_context();
+
+    for popup: component_iterator(Reward_Popup) {
+        t := popup.age / popup.duration;
+        if t < 0 { t = 0; }
+        if t > 1 { t = 1; }
+        alpha := 1.0 - t;
+        screen_pos := world_to_screen(popup.entity.world_position);
+        rect := Rect{min=screen_pos + v2{-42, -20}, max=screen_pos + v2{42, 20}};
+        ts := UI.default_text_settings();
+        ts.size = 34;
+        ts.color = {1.0, 0.86, 0.12, alpha};
+        ts.outline_thickness = 2.0;
+        ts.outline_color = {0.22, 0.11, 0.0, alpha};
+        ts.do_drop_shadow = true;
+        UI.text(rect, ts, popup.text);
+    }
+}
+
+draw_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 16;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    title := UIK.text_title();
+    UIK.text("Coin Grove", title);
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    UIK.currency(coin_icon(), Economy.get_balance(player, COIN_CURRENCY), UIK.text_body());
+
+    session_text := format_string("Run: %", {player.session_coins});
+    UIK.text(session_text, UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+draw_nearest_coin_arrow :: proc(player: Player) {
+    nearest: Coin_Pickup = null;
+    nearest_dist := 999999.0;
+    for coin: component_iterator(Coin_Pickup) {
+        if coin.collected continue;
+        d := length(coin.entity.world_position - player.entity.world_position);
+        if d < nearest_dist {
+            nearest_dist = d;
+            nearest = coin;
+        }
+    }
+
+    if nearest != null && nearest_dist > 1.35 {
+        options := Tutorial_Arrow.default_options();
+        options.alpha = 0.88;
+        options.far = true;
+        options.near = true;
+        options.bob_scale = 0.4;
+        Tutorial_Arrow.draw(player, nearest.entity.world_position, options);
+    }
+}
+
+// Per player state
+Player :: class : Player_Base {
+    session_coins: s64;
+    last_reward_time: float;
+    last_reward_pos: v2;
+
+    ao_start :: method() {
+        Economy.delete_save_data(this);
+        session_coins = 0;
+        last_reward_time = -100;
+    }
+
+    ao_update :: method(dt: float) {
+        // Movement is handled by the default Movement_Agent.
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_hud(this);
+            draw_nearest_coin_arrow(this);
+            draw_reward_popups();
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Local-only presentation hooks can go here.
+    }
+}

@@ -1,0 +1,21 @@
+test_coin_collection_loop :: proc() {
+    Test.assert_entity_count("coins placed", "Coin_Pickup", 8);
+    Test.teleport({-7, 2});
+    Test.wait_seconds(0.5);
+    Test.move_to({-4, 0}, 4.0, 0.35, 5.0);
+    Test.wait_seconds(0.5);
+    Test.assert_component_bool("first route coin collected", "Coin_01", "Coin_Pickup.collected", true);
+    Test.screenshot("coin_grove_hud");
+}
+
+test_coin_route_has_multiple_pickups :: proc() {
+    Test.teleport({-7, 2});
+    Test.wait_seconds(0.25);
+    Test.move_to({-4, 0}, 4.0, 0.35, 5.0);
+    Test.move_to({-2, 1.5}, 4.0, 0.35, 5.0);
+    Test.move_to({0, 1.2}, 4.0, 0.35, 5.0);
+    Test.wait_seconds(0.5);
+    Test.assert_component_bool("coin one collected", "Coin_01", "Coin_Pickup.collected", true);
+    Test.assert_component_bool("coin two collected", "Coin_02", "Coin_Pickup.collected", true);
+    Test.assert_component_bool("coin three collected", "Coin_03", "Coin_Pickup.collected", true);
+}
