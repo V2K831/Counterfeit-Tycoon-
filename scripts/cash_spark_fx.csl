@@ -1,0 +1,36 @@
+Cash_Spark_Fx :: class : Component {
+    life: float @ao_serialize;
+    drift: v2 @ao_serialize;
+    age: float;
+    start_pos: v2;
+    sprite: Sprite_Renderer;
+
+    ao_start :: method() {
+        if life <= 0 {
+            life = 1.0;
+        }
+        start_pos = entity.local_position;
+        sprite = entity.add_component(Sprite_Renderer);
+        sprite.set_texture(get_asset(Texture_Asset, "DollarParticle_A_acc525.png"));
+        sprite.layer = 20;
+        sprite.color = v4{0.55, 1.0, 0.55, 1.0};
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+        t := age / life;
+        if t >= 1 {
+            entity.destroy();
+            return;
+        }
+
+        bob := sin(t * PI * 4.0) * 0.12;
+        entity.set_local_position(start_pos + drift * t + v2{bob, 0});
+        scale := 0.75 + t * 0.3;
+        entity.set_local_scale(v2{scale, scale});
+
+        if sprite != null {
+            sprite.color = v4{0.55, 1.0, 0.55, 1.0 - t};
+        }
+    }
+}

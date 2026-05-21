@@ -1,0 +1,19 @@
+Spark_Generator :: class : Component {
+    sparks_per_minute: float @ao_serialize;
+    spawn_timer: float;
+    pulse_timer: float;
+    base_scale: v2;
+
+    ao_start :: method() {
+        sparks_per_minute = SPARKS_PER_MINUTE;
+        spawn_timer = 0;
+        pulse_timer = 0;
+        base_scale = entity.local_scale;
+    }
+
+    ao_update :: method(dt: float) {
+        pulse_timer += dt;
+        pulse := 1.0 + sin(pulse_timer * 5.0) * 0.04;
+        entity.set_local_scale(v2{base_scale.x * pulse, base_scale.y * pulse});
+    }
+}

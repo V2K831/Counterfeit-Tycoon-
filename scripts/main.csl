@@ -1,0 +1,135 @@
+import "core:ao"
+
+SPARKS_CURRENCY :: "Sparks";
+SPARKS_PER_MINUTE :: 500.0;
+SPARKS_PER_SECOND :: SPARKS_PER_MINUTE / 60.0;
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    // Called before the scene is loaded (economy registration etc...)
+    cash_icon := get_asset(Texture_Asset, "money 1_f6206d.png");
+    Economy.register_currency(SPARKS_CURRENCY, cash_icon);
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+// Per player state
+Player :: class : Player_Base {
+    spark_accumulator: float;
+    spark_fx_timer: float;
+    spark_fx_counter: s64;
+    cash_icon: Texture_Asset;
+    collect_sfx: SFX_Asset;
+
+    ao_start :: method() {
+        // Basically on awake/join
+        Economy.delete_save_data(this);
+        spark_accumulator = 0;
+        spark_fx_timer = 0;
+        spark_fx_counter = 0;
+        cash_icon = get_asset(Texture_Asset, "money 1_f6206d.png");
+        collect_sfx = get_asset(SFX_Asset, "collect_coin_9b5b9c.wav");
+    }
+
+    ao_update :: method(dt: float) {
+        // Every frame
+        spark_accumulator += SPARKS_PER_SECOND * dt;
+        amount := spark_accumulator.(s64);
+        if amount > 0 {
+            Economy.deposit_currency(this, SPARKS_CURRENCY, amount);
+            spark_accumulator -= amount.(float);
+        }
+
+        spark_fx_timer += dt;
+        if spark_fx_timer >= 2.0 {
+            spark_fx_timer = 0;
+            if is_local() {
+                spawn_cash_spark_fx(entity.local_position + v2{0, 0.9}, spark_fx_counter);
+                spark_fx_counter += 1;
+
+                desc := SFX.default_sfx_desc();
+                desc.entity_to_follow = entity.id;
+                desc.volume = 0.35;
+                desc.speed_perturb = 0.08;
+                SFX.play(collect_sfx, desc);
+            }
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        // After physics runs, all UI must be rendered from here
+        if is_local_or_server() {
+            draw_sparks_hud(this);
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}
+
+draw_sparks_hud :: proc(player: Player) {
+    UIK.begin(UIK.rect_topbar());
+
+    bar := UIK.panel_styled(.MODAL_TRANSP_BLACK);
+    bar.width = UIK.fit();
+    bar.height = UIK.fit();
+    bar.padding = v4{14, 8, 14, 8};
+    bar.gap = 10;
+    UIK.panel_begin(bar);
+
+    row := UIK.layout_row(UIK.fit(), UIK.fit(), 10);
+    row.cross_align = .CENTER;
+    UIK.panel_begin(row);
+
+    amount := Economy.get_balance(player, SPARKS_CURRENCY);
+    UIK.currency(player.cash_icon, amount, UIK.text_title());
+
+    rate_text := format_string("+500/min Sparks");
+    desc := UIK.text_body();
+    desc.size_multiplier = 0.85;
+    desc.color = v4{0.55, 1.0, 0.55, 1};
+    UIK.text(rate_text, desc);
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+}
+
+spawn_cash_spark_fx :: proc(origin: v2, counter: s64) {
+    for i: 0..3 {
+        e := Scene.create_entity();
+        x_wave := sin((counter * 17 + i * 9).(float)) * 0.45;
+        y_step := i.(float) * 0.08;
+        e.set_local_position(origin + v2{x_wave, y_step});
+        e.set_local_scale(v2{0.75, 0.75});
+        fx := e.add_component(Cash_Spark_Fx);
+        fx.life = 1.25;
+        fx.drift = v2{x_wave * 0.35, 1.15 + i.(float) * 0.16};
+    }
+}

@@ -1,0 +1,11 @@
+test_spark_generator_exists :: proc() {
+    Test.assert_entity_exists("spark generator printer exists", "Spark_Generator_Printer");
+    Test.assert_entity_exists("cash output stack exists", "Fake_Cash_Output_Stack");
+    Test.assert_entity_exists("cash looking spark sign exists", "Cash_Looking_Spark_Sign");
+}
+
+test_spark_generator_component :: proc() {
+    Test.assert_entity_count("one spark generator component", "Spark_Generator", 1);
+    Test.wait_seconds(0.2);
+    Test.assert_component_float("spark rate is 500 per minute", "Spark_Generator_Printer", "Spark_Generator.sparks_per_minute", 500.0, 0.01);
+}
