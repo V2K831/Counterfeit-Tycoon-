@@ -1,0 +1,86 @@
+import "core:ao"
+
+coin_texture: Texture_Asset;
+click_sfx: SFX_Asset;
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    coin_texture = get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    click_sfx = get_asset(SFX_Asset, "SFX_UI_Click_Buy_d664b5.wav");
+
+    Economy.register_currency("Coins", coin_texture);
+}
+
+ao_start :: proc() {
+    // Called after the scene loads.
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+draw_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{10, 16, 10, 16};
+    bar.gap = 12;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    UIK.currency(coin_texture, Economy.get_balance(player, "Coins"), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+// Per player state
+Player :: class : Player_Base {
+    counterfeit_last_print_time: float;
+    counterfeit_payout: s64;
+    counterfeit_cooldown: float;
+    counterfeit_level: s64;
+
+    ao_start :: method() {
+        Economy.delete_save_data(this);
+        counterfeit_last_print_time = -9999.0;
+        counterfeit_payout = 10;
+        counterfeit_cooldown = 0.4;
+        counterfeit_level = 0;
+    }
+
+    ao_update :: method(dt: float) {
+        // Every frame
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_hud(this);
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}

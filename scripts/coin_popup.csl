@@ -1,0 +1,28 @@
+Coin_Popup :: class : Component {
+    age: float;
+    life: float;
+    rise_speed: float;
+
+    ao_start :: method() {
+        age = 0;
+        life = 0.7;
+        rise_speed = 1.8;
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+
+        pos := entity.local_position;
+        entity.set_local_position({pos.x, pos.y + rise_speed * dt});
+
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite != null {
+            alpha := clamp(1.0 - age / life, 0.0, 1.0);
+            sprite.color = {1, 1, 1, alpha};
+        }
+
+        if age >= life {
+            entity.destroy();
+        }
+    }
+}

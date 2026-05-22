@@ -1,0 +1,37 @@
+Counterfeit_Press :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Print");
+        this.required_hold_time = 0.2;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return get_time() - player.counterfeit_last_print_time >= player.counterfeit_cooldown;
+    }
+
+    on_interact :: method(player: Player) {
+        now := get_time();
+        if now - player.counterfeit_last_print_time < player.counterfeit_cooldown {
+            return;
+        }
+
+        player.counterfeit_last_print_time = now;
+        Economy.deposit_currency(player, "Coins", player.counterfeit_payout);
+
+        popup := Scene.create_entity();
+        popup.set_local_position({entity.local_position.x, entity.local_position.y + 1.4});
+        popup.set_local_scale({0.6, 0.6});
+
+        sprite := popup.add_component(Sprite_Renderer);
+        sprite.set_texture(coin_texture);
+        sprite.layer = 20;
+        sprite.color = {1, 1, 1, 1};
+
+        popup.add_component(Coin_Popup);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.35;
+        SFX.play(click_sfx, desc);
+    }
+}
