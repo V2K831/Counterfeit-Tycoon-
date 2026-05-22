@@ -1,0 +1,9 @@
+test_bank_modal_opens :: proc() {
+    Test.teleport({-17, 7.5});
+    Test.wait_seconds(0.5);
+
+    Test.assert_can_interact("bank desk is usable", "Bank_Desk");
+    Test.interact_with("Bank_Desk");
+    Test.wait_seconds(0.5);
+    Test.screenshot("bank_modal_open");
+}

@@ -1,0 +1,106 @@
+import "core:ao"
+import "factory"
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    // Called before the scene is loaded (economy registration etc...)
+    factory_before_scene_load();
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+// Per player state
+Player :: class : Player_Base {
+    cash_on_hand: s64;
+    loan_balance: s64;
+    credit_score: s64;
+    reputation: s64;
+    collector_workers: s64;
+    technician_workers: s64;
+    driver_workers: s64;
+    security_workers: s64;
+    accountant_workers: s64;
+    manager_workers: s64;
+    day_count: s64;
+    expense_timer: float;
+    interest_timer: float;
+    automation_timer: float;
+    day_timer: float;
+    current_day_revenue: s64;
+    current_day_expenses: s64;
+    current_day_profit: s64;
+    market_demand: s64;
+    weather_state: s64;
+    delivery_hold_timer: float;
+    event_rng: u64;
+    truck_cash_pending: s64;
+    bank_ui_open: bool;
+    places_ui_open: bool;
+    reward_popup_active: bool;
+    reward_popup_start_time: float;
+    reward_popup_text: string;
+    reward_popup_icon: Texture_Asset;
+
+    ao_start :: method() {
+        // Basically on awake/join
+        factory_player_start(this);
+    }
+
+    ao_update :: method(dt: float) {
+        factory_player_update(this, dt);
+    }
+
+    ao_late_update :: method(dt: float) {
+        // After physics runs, all UI must be rendered from here
+        if is_local_or_server() {
+            factory_draw_hud(this);
+
+            if bank_ui_open {
+                factory_draw_bank_modal(this);
+            }
+
+            if places_ui_open {
+                factory_draw_places_modal(this);
+            }
+
+            factory_draw_reward_popup(this);
+
+            options := Inventory_Draw_Options.default();
+            options.hotbar_item_count = 5;
+            options.enable_use_from_hotbar = false;
+            options.scroll_item_selection = true;
+            options.keyboard_item_selection = true;
+            Items.draw_hotbar(this, default_inventory, options);
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+        factory_player_save(this);
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}

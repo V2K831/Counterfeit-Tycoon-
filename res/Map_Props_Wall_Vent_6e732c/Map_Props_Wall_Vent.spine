@@ -1,0 +1,63 @@
+{
+"skeleton": { "hash": "CnU5CpvCDIo", "spine": "4.0.64" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "map_props", "parent": "root" },
+	{ "name": "vent_side", "parent": "map_props" },
+	{ "name": "vent_front", "parent": "map_props" }
+],
+"slots": [
+	{ "name": "vent_front", "bone": "vent_front" },
+	{ "name": "vent_side", "bone": "vent_side" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"vent_front": {
+				"Map Props/external/Air Vent - Versions/Copy of AirVent_Front": { "width": 204, "height": 164 }
+			},
+			"vent_side": {
+				"Map Props/external/Air Vent - Versions/Copy of AirVent_Side": { "width": 31, "height": 345 }
+			}
+		}
+	}
+],
+"events": {
+	"Fire": {}
+},
+"animations": {
+	"wall_vent_front_idle": {
+		"slots": {
+			"vent_front": {
+				"attachment": [
+					{ "name": "Map Props/external/Air Vent - Versions/Copy of AirVent_Front" }
+				]
+			}
+		},
+		"bones": {
+			"vent_front": {
+				"translate": [
+					{ "time": 0.0417 }
+				]
+			}
+		}
+	},
+	"wall_vent_side_idle": {
+		"slots": {
+			"vent_side": {
+				"attachment": [
+					{ "name": "Map Props/external/Air Vent - Versions/Copy of AirVent_Side" }
+				]
+			}
+		},
+		"bones": {
+			"vent_side": {
+				"translate": [
+					{ "time": 0.0417 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,1424 @@
+wood_pallet_def: Item_Definition;
+paper_sheets_def: Item_Definition;
+ink_bottle_def: Item_Definition;
+cardboard_box_def: Item_Definition;
+printed_sheet_def: Item_Definition;
+finished_bundle_def: Item_Definition;
+
+g_coin_icon: Texture_Asset;
+g_cash_icon: Texture_Asset;
+g_trophy_icon: Texture_Asset;
+g_city_map_texture: Texture_Asset;
+g_map_marker_texture: Texture_Asset;
+g_reward_sfx: SFX_Asset;
+g_machine_sfx: SFX_Asset;
+
+STATION_BANK :: 0;
+STATION_PAPER_MILL :: 1;
+STATION_PRINTER :: 2;
+STATION_BUNDLER :: 3;
+STATION_DELIVERY :: 4;
+STATION_WORKBENCH :: 5;
+STATION_SECRET_GENERATOR :: 6;
+STATION_SUPPLY_STORE :: 7;
+
+WOOD_COST :: 50;
+INK_COST :: 75;
+BOX_COST :: 40;
+SUPPLY_PURCHASE_COUNT :: 8;
+BANK_WITHDRAW_AMOUNT :: 100;
+BANK_DEPOSIT_AMOUNT :: 100;
+LOAN_AMOUNT :: 500;
+REPAY_AMOUNT :: 500;
+REPAIR_COST :: 50;
+DELIVERY_PAYOUT :: 120;
+SPARKS_REWARD :: 25;
+EXPENSE_TICK_SECONDS :: 30.0;
+INTEREST_TICK_SECONDS :: 45.0;
+AUTOMATION_TICK_SECONDS :: 8.0;
+BUSINESS_DAY_SECONDS :: 60.0;
+HIRE_COLLECTOR_COST :: 150;
+HIRE_TECH_COST :: 220;
+HIRE_DRIVER_COST :: 260;
+HIRE_SECURITY_COST :: 200;
+HIRE_ACCOUNTANT_COST :: 240;
+HIRE_MANAGER_COST :: 320;
+
+HOME_TRAVEL_POS: v2 = {-30, 1.0};
+JAIL_TRAVEL_POS: v2 = {0, 1.0};
+EXTRA_TRAVEL_POS: v2 = {30, 1.0};
+WORK_TRAVEL_POS: v2 = {18, 4.0};
+
+factory_before_scene_load :: proc() {
+    Scene.set_auto_save_player_inventory(true);
+
+    g_coin_icon = get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon_b.png");
+    g_cash_icon = get_asset(Texture_Asset, "Money_stack_2_952029.png");
+    g_trophy_icon = get_asset(Texture_Asset, "$AO/ui/kit/Icons/trophies_rewards/trophy_gold.png");
+    g_city_map_texture = get_asset(Texture_Asset, "City Map_0dd5fd.png");
+    g_map_marker_texture = get_asset(Texture_Asset, "Glowing Waypoint Marker_92fa9b.png");
+    g_reward_sfx = get_asset(SFX_Asset, "$AO/sfx/character_emote_thumbs_up.wav");
+    g_machine_sfx = get_asset(SFX_Asset, "$AO/sfx/FUI Holo Mechanism Activate.wav");
+
+    wood_pallet_def = Items.register_item_definition(
+        {"wood_pallets", "Wood Pallets", get_asset(Texture_Asset, "wooden_pallet_1e57df.png"), 99, .COMMON}
+    );
+    paper_sheets_def = Items.register_item_definition(
+        {"paper_sheets", "Paper Sheets", get_asset(Texture_Asset, "paper_stack_731959.png"), 99, .COMMON}
+    );
+    ink_bottle_def = Items.register_item_definition(
+        {"ink_bottles", "Ink Bottles", get_asset(Texture_Asset, "ink_bottle_98ae79.png"), 99, .UNCOMMON}
+    );
+    cardboard_box_def = Items.register_item_definition(
+        {"cardboard_boxes", "Cardboard Boxes", get_asset(Texture_Asset, "cardboard box_533002.png"), 99, .COMMON}
+    );
+    printed_sheet_def = Items.register_item_definition(
+        {"printed_sheets", "Printed Sheets", get_asset(Texture_Asset, "paper stack_4d6a04.png"), 99, .UNCOMMON}
+    );
+    finished_bundle_def = Items.register_item_definition(
+        {"finished_bundles", "Finished Bundles", get_asset(Texture_Asset, "money_stack_3_7cea8d.png"), 99, .RARE}
+    );
+
+    Economy.register_currency("Coins", g_coin_icon);
+    Economy.register_currency("Sparks", g_coin_icon);
+}
+
+factory_player_start :: proc(player: Player) {
+    version := Save.get_int(player, "factory_save_version", 0);
+    if version < 2 {
+        player.cash_on_hand = 500;
+        player.loan_balance = 0;
+        player.credit_score = 650;
+        player.reputation = 10;
+        player.collector_workers = 0;
+        player.technician_workers = 0;
+        player.driver_workers = 0;
+        player.security_workers = 0;
+        player.accountant_workers = 0;
+        player.manager_workers = 0;
+        player.truck_cash_pending = 0;
+        Save.set_int(player, "factory_save_version", 3);
+    } else {
+        player.cash_on_hand = Save.get_int(player, "cash_on_hand", 500);
+        player.loan_balance = Save.get_int(player, "loan_balance", 0);
+        player.credit_score = Save.get_int(player, "credit_score", 650);
+        player.reputation = Save.get_int(player, "reputation", 10);
+        player.collector_workers = Save.get_int(player, "collector_workers", 0);
+        player.technician_workers = Save.get_int(player, "technician_workers", 0);
+        player.driver_workers = Save.get_int(player, "driver_workers", 0);
+        player.security_workers = Save.get_int(player, "security_workers", 0);
+        player.accountant_workers = Save.get_int(player, "accountant_workers", 0);
+        player.manager_workers = Save.get_int(player, "manager_workers", 0);
+        player.truck_cash_pending = Save.get_int(player, "truck_cash_pending", 0);
+    }
+
+    if version < 3 {
+        player.cash_on_hand = 500;
+        player.loan_balance = 0;
+        player.reputation = 0;
+        player.credit_score = 650;
+        Save.set_int(player, "reputation", 0);
+        Save.set_int(player, "factory_save_version", 3);
+    }
+
+    if player.cash_on_hand < 500 {
+        player.cash_on_hand = 500;
+    }
+
+    player.day_count = Save.get_int(player, "day_count", 1);
+    player.expense_timer = 0;
+    player.interest_timer = 0;
+    player.automation_timer = 0;
+    player.day_timer = 0;
+    player.current_day_revenue = 0;
+    player.current_day_expenses = 0;
+    player.current_day_profit = 0;
+    player.market_demand = 100;
+    player.weather_state = 0;
+    player.delivery_hold_timer = 0;
+    player.event_rng = rng_root_seed();
+    player.bank_ui_open = false;
+    player.reward_popup_active = false;
+    factory_player_save(player);
+}
+
+factory_player_save :: proc(player: Player) {
+    Save.set_int(player, "cash_on_hand", player.cash_on_hand);
+    Save.set_int(player, "loan_balance", player.loan_balance);
+    Save.set_int(player, "credit_score", player.credit_score);
+    Save.set_int(player, "reputation", player.reputation);
+    Save.set_int(player, "collector_workers", player.collector_workers);
+    Save.set_int(player, "technician_workers", player.technician_workers);
+    Save.set_int(player, "driver_workers", player.driver_workers);
+    Save.set_int(player, "security_workers", player.security_workers);
+    Save.set_int(player, "accountant_workers", player.accountant_workers);
+    Save.set_int(player, "manager_workers", player.manager_workers);
+    Save.set_int(player, "day_count", player.day_count);
+    Save.set_int(player, "truck_cash_pending", player.truck_cash_pending);
+}
+
+factory_refresh_daily_profit :: proc(player: Player) {
+    player.current_day_profit = player.current_day_revenue - player.current_day_expenses;
+}
+
+factory_weather_label :: proc(weather_state: s64) -> string {
+    switch weather_state {
+        case 1: {
+            return "Rain";
+        }
+        case 2: {
+            return "Storm";
+        }
+        default: {
+            return "Sunny";
+        }
+    }
+}
+
+factory_pay_business_cost :: proc(player: Player, amount: s64, label: string, icon: Texture_Asset) {
+    if amount <= 0 {
+        return;
+    }
+
+    remaining := amount;
+    bank := Economy.get_balance(player, "Coins");
+    if bank > 0 {
+        from_bank := min(bank, remaining);
+        Economy.withdraw_currency(player, "Coins", from_bank);
+        remaining -= from_bank;
+    }
+
+    if remaining > 0 && player.cash_on_hand > 0 {
+        from_cash := min(player.cash_on_hand, remaining);
+        player.cash_on_hand -= from_cash;
+        remaining -= from_cash;
+    }
+
+    if remaining > 0 {
+        player.loan_balance += remaining;
+        player.credit_score -= 3;
+        if player.credit_score < 300 {
+            player.credit_score = 300;
+        }
+    }
+
+    player.current_day_expenses += amount;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    factory_play_cash_popup(player, -amount, icon, label);
+}
+
+factory_jam_random_station :: proc(player: Player, popup_label: string) {
+    count: s64 = 0;
+    for station: component_iterator(Factory_Station) {
+        if station.station_type == STATION_BANK || station.station_type == STATION_WORKBENCH || station.station_type == STATION_SUPPLY_STORE {
+            continue;
+        }
+        count += 1;
+    }
+
+    if count <= 0 {
+        return;
+    }
+
+    target_index := rng_range_int(ref player.event_rng, 0, count - 1);
+    index: s64 = 0;
+    for station: component_iterator(Factory_Station) {
+        if station.station_type == STATION_BANK || station.station_type == STATION_WORKBENCH {
+            continue;
+        }
+        if index == target_index {
+            station.jammed = true;
+            station.use_count = 0;
+            station.set_text("Repair needed");
+            factory_play_cash_popup(player, 0, g_cash_icon, popup_label);
+            return;
+        }
+        index += 1;
+    }
+}
+
+factory_jam_all_stations :: proc(player: Player, popup_label: string) {
+    jammed_any := false;
+    for station: component_iterator(Factory_Station) {
+        if station.station_type == STATION_BANK || station.station_type == STATION_WORKBENCH || station.station_type == STATION_SUPPLY_STORE {
+            continue;
+        }
+        station.jammed = true;
+        station.use_count = 0;
+        station.set_text("Repair needed");
+        jammed_any = true;
+    }
+
+    if jammed_any {
+        factory_play_cash_popup(player, 0, g_cash_icon, popup_label);
+    }
+}
+
+factory_roll_market :: proc(player: Player) {
+    demand := 100 + (player.reputation / 6) + (player.manager_workers * 2) - (player.security_workers * 2);
+    demand += rng_range_int(ref player.event_rng, -12, 12);
+    if demand < 70 {
+        demand = 70;
+    }
+    if demand > 150 {
+        demand = 150;
+    }
+    player.market_demand = demand;
+
+    weather_roll := rng_range_int(ref player.event_rng, 0, 99);
+    if weather_roll < 64 {
+        player.weather_state = 0;
+    } else if weather_roll < 88 {
+        player.weather_state = 1;
+        if player.delivery_hold_timer < 4.0 {
+            player.delivery_hold_timer = 4.0;
+        }
+    } else {
+        player.weather_state = 2;
+        if player.delivery_hold_timer < 10.0 {
+            player.delivery_hold_timer = 10.0;
+        }
+        factory_jam_random_station(player, "Storm damage");
+    }
+}
+
+factory_apply_inspection :: proc(player: Player) {
+    if player.day_count % 3 != 0 {
+        return;
+    }
+
+    score := player.reputation + (player.security_workers * 5) + (player.accountant_workers * 3);
+    if score < 30 {
+        factory_pay_business_cost(player, 75, "Inspection fine", g_cash_icon);
+        player.reputation -= 2;
+        if player.reputation < 0 {
+            player.reputation = 0;
+        }
+        return;
+    }
+
+    if player.credit_score < 850 {
+        player.credit_score += 1;
+    }
+    if player.reputation < 999 {
+        player.reputation += 1;
+    }
+    factory_player_save(player);
+}
+
+factory_apply_theft :: proc(player: Player) {
+    theft_amount := 60 - (player.security_workers * 15);
+    if theft_amount < 20 {
+        theft_amount = 20;
+    }
+    truck_theft := 0;
+
+    if player.truck_cash_pending > 0 {
+        stolen_from_truck := min(player.truck_cash_pending, theft_amount);
+        player.truck_cash_pending -= stolen_from_truck;
+        theft_amount -= stolen_from_truck;
+        truck_theft = stolen_from_truck;
+    }
+
+    if theft_amount > 0 {
+        factory_pay_business_cost(player, theft_amount, "Security theft", g_cash_icon);
+    } else {
+        factory_play_cash_popup(player, 0, g_cash_icon, "Security theft stopped");
+    }
+
+    player.current_day_expenses += truck_theft;
+    factory_refresh_daily_profit(player);
+    player.reputation -= 1;
+    if player.reputation < 0 {
+        player.reputation = 0;
+    }
+    factory_player_save(player);
+}
+
+factory_finish_business_day :: proc(player: Player) {
+    report_day := player.day_count;
+    player.day_count += 1;
+
+    profit_before_tax := player.current_day_revenue - player.current_day_expenses;
+    if profit_before_tax > 0 {
+        tax := profit_before_tax / 10;
+        if tax < 10 {
+            tax = 10;
+        }
+        factory_pay_business_cost(player, tax, "Taxes paid", g_coin_icon);
+    }
+
+    factory_apply_inspection(player);
+
+    risk_roll := rng_range_int(ref player.event_rng, 0, 99);
+    if risk_roll < 18 - (player.security_workers * 4) {
+        factory_apply_theft(player);
+    } else if risk_roll < 32 {
+        factory_jam_all_stations(player, "Power outage");
+    } else if risk_roll < 46 {
+        factory_jam_random_station(player, "Machine breakdown");
+    } else if risk_roll < 58 {
+        player.delivery_hold_timer += 6.0;
+        factory_play_cash_popup(player, 0, g_coin_icon, "Traffic delay");
+    } else if risk_roll < 70 {
+        player.reputation -= 1;
+        if player.reputation < 0 {
+            player.reputation = 0;
+        }
+        factory_play_cash_popup(player, 0, g_trophy_icon, "Bad quality returns");
+    }
+
+    factory_roll_market(player);
+    factory_refresh_daily_profit(player);
+
+    report_profit := player.current_day_profit;
+    factory_play_cash_popup(player, report_profit, g_trophy_icon, format_string("Day % report", {report_day}));
+
+    player.current_day_revenue = 0;
+    player.current_day_expenses = 0;
+    player.current_day_profit = 0;
+    factory_player_save(player);
+}
+
+factory_player_update :: proc(player: Player, dt: float) {
+    if player.delivery_hold_timer > 0 {
+        player.delivery_hold_timer -= dt;
+        if player.delivery_hold_timer < 0 {
+            player.delivery_hold_timer = 0;
+        }
+    }
+
+    player.expense_timer += dt;
+    player.interest_timer += dt;
+    player.day_timer += dt;
+    if player.manager_workers > 0 {
+        player.automation_timer += dt * player.manager_workers.(float);
+    }
+
+    if player.expense_timer >= EXPENSE_TICK_SECONDS {
+        player.expense_timer -= EXPENSE_TICK_SECONDS;
+        factory_apply_expenses(player);
+    }
+
+    if player.interest_timer >= INTEREST_TICK_SECONDS {
+        player.interest_timer -= INTEREST_TICK_SECONDS;
+        factory_apply_interest(player);
+    }
+
+    while player.day_timer >= BUSINESS_DAY_SECONDS {
+        player.day_timer -= BUSINESS_DAY_SECONDS;
+        factory_finish_business_day(player);
+    }
+
+    if player.manager_workers > 0 {
+        factory_apply_automation(player);
+    }
+}
+
+factory_apply_expenses :: proc(player: Player) {
+    expense := 25 + (player.reputation / 10);
+    if expense < 25 {
+        expense = 25;
+    }
+
+    bank := Economy.get_balance(player, "Coins");
+    if bank >= expense {
+        Economy.withdraw_currency(player, "Coins", expense);
+        player.current_day_expenses += expense;
+        factory_refresh_daily_profit(player);
+        factory_player_save(player);
+        factory_play_cash_popup(player, -expense, g_coin_icon, "Bills paid");
+        return;
+    }
+
+    if bank > 0 {
+        Economy.withdraw_currency(player, "Coins", bank);
+        expense -= bank;
+    }
+
+    if player.cash_on_hand >= expense {
+        player.cash_on_hand -= expense;
+        player.current_day_expenses += expense;
+        factory_refresh_daily_profit(player);
+        factory_player_save(player);
+        factory_play_cash_popup(player, -expense, g_cash_icon, "Bills paid");
+        return;
+    }
+
+    if player.cash_on_hand > 0 {
+        expense -= player.cash_on_hand;
+        player.cash_on_hand = 0;
+    }
+
+    player.loan_balance += expense;
+    player.credit_score -= 3;
+    if player.credit_score < 300 {
+        player.credit_score = 300;
+    }
+    player.current_day_expenses += expense;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    factory_play_cash_popup(player, -expense, g_cash_icon, "Bills covered by loan");
+}
+
+factory_apply_interest :: proc(player: Player) {
+    if player.loan_balance > 0 {
+        interest := player.loan_balance / 100;
+        if interest < 1 {
+            interest = 1;
+        }
+        player.loan_balance += interest;
+        player.credit_score -= 1;
+        if player.credit_score < 300 {
+            player.credit_score = 300;
+        }
+        player.current_day_expenses += interest;
+        factory_refresh_daily_profit(player);
+        factory_player_save(player);
+        return;
+    }
+
+    if player.credit_score < 750 {
+        player.credit_score += 1;
+        factory_player_save(player);
+    }
+}
+
+factory_apply_automation :: proc(player: Player) {
+    if !#alive(player) {
+        return;
+    }
+
+    if player.automation_timer < AUTOMATION_TICK_SECONDS {
+        return;
+    }
+
+    while player.automation_timer >= AUTOMATION_TICK_SECONDS {
+        player.automation_timer -= AUTOMATION_TICK_SECONDS;
+        if factory_consume_item(player, wood_pallet_def, 1) {
+            factory_give_item(player, paper_sheets_def, 1, "Automated paper");
+        }
+        if factory_consume_item(player, paper_sheets_def, 1) && factory_consume_item(player, ink_bottle_def, 1) {
+            factory_give_item(player, printed_sheet_def, 1, "Automated print");
+        }
+        if factory_consume_item(player, printed_sheet_def, 2) && factory_consume_item(player, cardboard_box_def, 1) {
+            bundle_ok := factory_give_item(player, finished_bundle_def, 1, "Automated bundle");
+            if bundle_ok {
+                bonus := player.driver_workers * 8;
+                if bonus > 0 {
+                    Economy.deposit_currency(player, "Coins", bonus);
+                    player.current_day_revenue += bonus;
+                    factory_refresh_daily_profit(player);
+                    factory_play_cash_popup(player, bonus, g_coin_icon, "Driver bonus");
+                }
+            }
+        }
+        factory_auto_repair(player);
+    }
+}
+
+factory_auto_repair :: proc(player: Player) {
+    if player.technician_workers <= 0 {
+        return;
+    }
+
+    for station: component_iterator(Factory_Station) {
+        if !station.jammed {
+            continue;
+        }
+        station.jammed = false;
+        station.use_count = 0;
+        factory_play_cash_popup(player, 0, g_cash_icon, "Technician repaired a machine");
+        return;
+    }
+}
+
+factory_draw_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 12;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    bank_desc := UIK.text_body();
+    UIK.currency(g_coin_icon, Economy.get_balance(player, "Coins"), bank_desc);
+    UIK.currency(g_cash_icon, player.cash_on_hand, bank_desc);
+
+    finance_text := format_string("Loan: %  Credit: %  Rep: %", {player.loan_balance, player.credit_score, player.reputation});
+    market_text := format_string("Day % | Demand %0%% | %", {player.day_count, player.market_demand, factory_weather_label(player.weather_state)});
+    UIK.text(finance_text, UIK.text_body());
+    UIK.text(market_text, UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    open_places_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    open_places_desc.panel.height = UIK.pixels(52);
+    open_places_desc.panel.width = UIK.pixels(180);
+    open_places_handle := UIK.button("open_places", "Places", open_places_desc);
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(6));
+
+    open_bank_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    open_bank_desc.panel.height = UIK.pixels(52);
+    open_bank_desc.panel.width = UIK.pixels(180);
+    open_bank_handle := UIK.button("open_bank", "Bank", open_bank_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(open_bank_handle) {
+        player.bank_ui_open = true;
+    }
+    if UIK.clicked(open_places_handle) {
+        player.places_ui_open = true;
+    }
+
+    UIK.begin(UIK.window(UIK.rect_stats()));
+    status := UIK.layout_column();
+    status.width = UIK.flex(1);
+    status.height = UIK.flex(1);
+    status.padding = v4{8, 8, 8, 8};
+    status.gap = 4;
+    UIK.panel_begin(status);
+
+    UIK.text("Daily Report", UIK.text_body());
+    UIK.text(format_string("Revenue: %", {player.current_day_revenue}), UIK.text_body());
+    UIK.text(format_string("Expenses: %", {player.current_day_expenses}), UIK.text_body());
+    UIK.text(format_string("Profit: %", {player.current_day_profit}), UIK.text_body());
+    UIK.divider();
+    UIK.text(format_string("Materials: W% P% I% B%", {
+        factory_count_item(player, wood_pallet_def),
+        factory_count_item(player, paper_sheets_def),
+        factory_count_item(player, ink_bottle_def),
+        factory_count_item(player, cardboard_box_def),
+    }), UIK.text_body());
+    UIK.text(format_string("Output: Bundles %  Sparks %", {
+        factory_count_item(player, finished_bundle_def),
+        Economy.get_balance(player, "Sparks"),
+    }), UIK.text_body());
+    UIK.text(format_string("Truck Cash: %  Delay: %", {
+        player.truck_cash_pending,
+        format_float(player.delivery_hold_timer, decimals=0),
+    }), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+
+    UIK.begin(UIK.window(UIK.rect_sidebar_right()));
+    radar := UIK.layout_column();
+    radar.width = UIK.flex(1);
+    radar.height = UIK.flex(1);
+    radar.padding = v4{8, 8, 8, 8};
+    radar.gap = 6;
+    UIK.panel_begin(radar);
+
+    UIK.text("City Radar", UIK.text_body());
+
+    map_panel := UIK.panel_styled(.BUTTON_BASIC_GREY);
+    map_panel.width = UIK.pixels(220);
+    map_panel.height = UIK.pixels(220);
+    map_panel.padding = v4{8, 8, 8, 8};
+    map_panel.gap = 4;
+    UIK.panel_begin(map_panel);
+    UIK.image_fitted(g_city_map_texture, UIK.image_desc(.COVER));
+    UIK.image_fitted(g_map_marker_texture, UIK.image_desc(.CONTAIN));
+    UIK.panel_end();
+
+    UIK.text(format_string("Demand %%% | Weather %", {player.market_demand, factory_weather_label(player.weather_state)}), UIK.text_body());
+    UIK.text("Missions: Bank • Factory • Delivery", UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+factory_travel_to :: proc(player: Player, destination: v2) {
+    if !#alive(player) {
+        return;
+    }
+
+    player.entity.set_local_position(destination);
+}
+
+factory_deposit_truck_cash :: proc(player: Player) {
+    if player.truck_cash_pending <= 0 {
+        return;
+    }
+
+    if player.delivery_hold_timer > 0 {
+        factory_play_cash_popup(player, 0, g_coin_icon, "Traffic delay");
+        return;
+    }
+
+    payout := player.truck_cash_pending;
+    player.truck_cash_pending = 0;
+    Economy.deposit_currency(player, "Coins", payout);
+    player.current_day_revenue += payout;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    factory_play_cash_popup(player, payout, g_coin_icon, "Truck cash delivered");
+}
+
+factory_draw_places_modal :: proc(player: Player) {
+    UIK.begin(UIK.modal(UIK.rect_window_small(), 20));
+
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.padding = v4{16, 16, 16, 16};
+    shell.gap = 10;
+    UIK.panel_begin(shell);
+
+    exit_handle := UIK.title_area(UIK.title_area_desc("Places"));
+
+    UIK.text("Pick a place to go.", UIK.text_body());
+    UIK.divider();
+
+    home_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    home_desc.panel.width = UIK.flex(1);
+    home_desc.panel.height = UIK.pixels(56);
+    home_handle := UIK.button("travel_home", "Home", home_desc);
+
+    jail_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+    jail_desc.panel.width = UIK.flex(1);
+    jail_desc.panel.height = UIK.pixels(56);
+    jail_handle := UIK.button("travel_jail", "Jail", jail_desc);
+
+    extra_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    extra_desc.panel.width = UIK.flex(1);
+    extra_desc.panel.height = UIK.pixels(56);
+    extra_handle := UIK.button("travel_extra", "Extra", extra_desc);
+
+    work_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    work_desc.panel.width = UIK.flex(1);
+    work_desc.panel.height = UIK.pixels(56);
+    work_handle := UIK.button("travel_work", "Work", work_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(exit_handle) {
+        player.places_ui_open = false;
+    }
+    if UIK.clicked(home_handle) {
+        factory_travel_to(player, HOME_TRAVEL_POS);
+        player.places_ui_open = false;
+    }
+    if UIK.clicked(jail_handle) {
+        factory_travel_to(player, JAIL_TRAVEL_POS);
+        player.places_ui_open = false;
+    }
+    if UIK.clicked(extra_handle) {
+        factory_travel_to(player, EXTRA_TRAVEL_POS);
+        player.places_ui_open = false;
+    }
+    if UIK.clicked(work_handle) {
+        factory_travel_to(player, WORK_TRAVEL_POS);
+        player.places_ui_open = false;
+    }
+}
+
+factory_draw_bank_modal :: proc(player: Player) {
+    UIK.begin(UIK.modal(UIK.rect_window(), 20));
+
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.padding = v4{16, 16, 16, 16};
+    shell.gap = 12;
+    UIK.panel_begin(shell);
+
+    exit_handle := UIK.title_area(UIK.title_area_desc("Print Empire Bank"));
+
+    summary := format_string("Business Account: %0", {Economy.get_balance(player, "Coins")});
+    cash := format_string("Cash on Hand: %0", {player.cash_on_hand});
+    loan := format_string("Loan Balance: %0", {player.loan_balance});
+    credit := format_string("Credit Score: %0", {player.credit_score});
+    rep := format_string("Factory Reputation: %0", {player.reputation});
+
+    UIK.text(summary, UIK.text_body());
+    UIK.text(cash, UIK.text_body());
+    UIK.text(format_string("Sparks Balance: %", {Economy.get_balance(player, "Sparks")}), UIK.text_body());
+    UIK.text(loan, UIK.text_body());
+    UIK.text(credit, UIK.text_body());
+    UIK.text(rep, UIK.text_body());
+    UIK.text("Auto Bill Pay: Enabled", UIK.text_body());
+    UIK.text(format_string("Truck Cash On Route: %", {player.truck_cash_pending}), UIK.text_body());
+
+    UIK.divider();
+
+    unload_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    unload_desc.panel.width = UIK.flex(1);
+    unload_desc.panel.height = UIK.pixels(58);
+    unload_handle := UIK.button("unload_truck_cash", "Unload Truck Cash", unload_desc);
+
+    UIK.divider();
+
+    row1 := UIK.layout_row(UIK.flex(1), UIK.fit(), 8);
+    UIK.panel_begin(row1);
+
+    withdraw_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    withdraw_desc.panel.width = UIK.flex(1);
+    withdraw_desc.panel.height = UIK.pixels(60);
+    withdraw_handle := UIK.button("withdraw_100", "Withdraw 100", withdraw_desc);
+
+    deposit_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    deposit_desc.panel.width = UIK.flex(1);
+    deposit_desc.panel.height = UIK.pixels(60);
+    deposit_handle := UIK.button("deposit_100", "Deposit 100", deposit_desc);
+
+    loan_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    loan_desc.panel.width = UIK.flex(1);
+    loan_desc.panel.height = UIK.pixels(60);
+    loan_handle := UIK.button("take_loan", "Take Loan 500", loan_desc);
+
+    repay_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+    repay_desc.panel.width = UIK.flex(1);
+    repay_desc.panel.height = UIK.pixels(60);
+    repay_handle := UIK.button("repay_loan", "Repay 500", repay_desc);
+
+    UIK.panel_end();
+
+    row2 := UIK.layout_row(UIK.flex(1), UIK.fit(), 8);
+    UIK.panel_begin(row2);
+
+    wood_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    wood_desc.panel.width = UIK.flex(1);
+    wood_desc.panel.height = UIK.pixels(60);
+    wood_handle := UIK.button("buy_wood", "Starter Supplies", wood_desc);
+
+    ink_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    ink_desc.panel.width = UIK.flex(1);
+    ink_desc.panel.height = UIK.pixels(60);
+    ink_handle := UIK.button("buy_ink", "Buy Ink 75", ink_desc);
+
+    box_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    box_desc.panel.width = UIK.flex(1);
+    box_desc.panel.height = UIK.pixels(60);
+    box_handle := UIK.button("buy_boxes", "Buy Boxes 40", box_desc);
+
+    repair_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+    repair_desc.panel.width = UIK.flex(1);
+    repair_desc.panel.height = UIK.pixels(60);
+    repair_handle := UIK.button("repair_all", "Repair All 50", repair_desc);
+
+    UIK.panel_end();
+
+    UIK.text(format_string("Collectors: %  Technicians: %  Drivers: %", {player.collector_workers, player.technician_workers, player.driver_workers}), UIK.text_body());
+    UIK.text(format_string("Security: %  Accountants: %  Managers: %", {player.security_workers, player.accountant_workers, player.manager_workers}), UIK.text_body());
+
+    hire_row := UIK.layout_row(UIK.flex(1), UIK.fit(), 8);
+    UIK.panel_begin(hire_row);
+
+    collector_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    collector_desc.panel.width = UIK.flex(1);
+    collector_desc.panel.height = UIK.pixels(54);
+    hire_collector_handle := UIK.button("hire_collector", "Collector 150", collector_desc);
+
+    tech_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    tech_desc.panel.width = UIK.flex(1);
+    tech_desc.panel.height = UIK.pixels(54);
+    hire_tech_handle := UIK.button("hire_tech", "Technician 220", tech_desc);
+
+    driver_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    driver_desc.panel.width = UIK.flex(1);
+    driver_desc.panel.height = UIK.pixels(54);
+    hire_driver_handle := UIK.button("hire_driver", "Driver 260", driver_desc);
+
+    UIK.panel_end();
+
+    hire_row2 := UIK.layout_row(UIK.flex(1), UIK.fit(), 8);
+    UIK.panel_begin(hire_row2);
+
+    security_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    security_desc.panel.width = UIK.flex(1);
+    security_desc.panel.height = UIK.pixels(54);
+    hire_security_handle := UIK.button("hire_security", "Security 200", security_desc);
+
+    accountant_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    accountant_desc.panel.width = UIK.flex(1);
+    accountant_desc.panel.height = UIK.pixels(54);
+    hire_accountant_handle := UIK.button("hire_accountant", "Accountant 240", accountant_desc);
+
+    manager_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    manager_desc.panel.width = UIK.flex(1);
+    manager_desc.panel.height = UIK.pixels(54);
+    hire_manager_handle := UIK.button("hire_manager", "Manager 320", manager_desc);
+
+    UIK.panel_end();
+
+    UIK.spacer(UIK.pixels(1), UIK.flex(1));
+
+    close_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+    close_desc.panel.width = UIK.flex(1);
+    close_desc.panel.height = UIK.pixels(56);
+    close_bank_handle := UIK.button("bank_close", "Close Bank", close_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(exit_handle) {
+        player.bank_ui_open = false;
+    }
+    if UIK.clicked(withdraw_handle) {
+        factory_withdraw_to_cash(player, BANK_WITHDRAW_AMOUNT);
+    }
+    if UIK.clicked(deposit_handle) {
+        factory_deposit_from_cash(player, BANK_DEPOSIT_AMOUNT);
+    }
+    if UIK.clicked(loan_handle) {
+        factory_take_loan(player, LOAN_AMOUNT);
+    }
+    if UIK.clicked(repay_handle) {
+        factory_repay_loan(player, REPAY_AMOUNT);
+    }
+    if UIK.clicked(unload_handle) {
+        factory_deposit_truck_cash(player);
+    }
+    if UIK.clicked(wood_handle) {
+        factory_buy_starter_supplies(player);
+    }
+    if UIK.clicked(ink_handle) {
+        factory_buy_supply(player, ink_bottle_def, INK_COST, "Ink");
+    }
+    if UIK.clicked(box_handle) {
+        factory_buy_supply(player, cardboard_box_def, BOX_COST, "Boxes");
+    }
+    if UIK.clicked(repair_handle) {
+        factory_repair_all_machines(player);
+    }
+    if UIK.clicked(hire_collector_handle) {
+        factory_hire_worker(player, .COLLECTOR);
+    }
+    if UIK.clicked(hire_tech_handle) {
+        factory_hire_worker(player, .TECHNICIAN);
+    }
+    if UIK.clicked(hire_driver_handle) {
+        factory_hire_worker(player, .DRIVER);
+    }
+    if UIK.clicked(hire_security_handle) {
+        factory_hire_worker(player, .SECURITY);
+    }
+    if UIK.clicked(hire_accountant_handle) {
+        factory_hire_worker(player, .ACCOUNTANT);
+    }
+    if UIK.clicked(hire_manager_handle) {
+        factory_hire_worker(player, .MANAGER);
+    }
+    if UIK.clicked(close_bank_handle) {
+        player.bank_ui_open = false;
+    }
+}
+
+factory_draw_reward_popup :: proc(player: Player) {
+    if !player.reward_popup_active {
+        return;
+    }
+
+    elapsed := get_time() - player.reward_popup_start_time;
+    if elapsed >= 1.0 {
+        player.reward_popup_active = false;
+        return;
+    }
+
+    t := elapsed / 1.0;
+    offset_y := -90.0 + (t * 60.0);
+
+    panel := UIK.panel_styled(.BUTTON_BASIC_GREEN);
+    panel.width = UIK.pixels(300);
+    panel.height = UIK.pixels(78);
+    panel.padding = v4{10, 12, 10, 12};
+    panel.gap = 10;
+    panel.opacity = 1.0 - t;
+    panel.tint = {1, 1, 1, 1};
+
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+    UIK.overlay_begin(.TOP_RIGHT, panel, { -18, offset_y }, .END, .END);
+    UIK.panel_begin(panel);
+
+    UIK.image_fitted(player.reward_popup_icon, UIK.image_desc(.CONTAIN));
+
+    UIK.text(player.reward_popup_text, UIK.text_body());
+
+    UIK.panel_end();
+    UIK.overlay_end();
+    UIK.end();
+}
+
+factory_play_cash_popup :: proc(player: Player, amount: s64, icon: Texture_Asset, label: string) {
+    player.reward_popup_active = true;
+    player.reward_popup_start_time = get_time();
+    player.reward_popup_icon = icon;
+    player.reward_popup_text = format_string("%: %", {label, amount});
+
+    desc := SFX.default_sfx_desc();
+    desc.volume = 0.45;
+    desc.speed_perturb = 0.08;
+    SFX.play(g_reward_sfx, desc);
+}
+
+factory_show_item_reward :: proc(player: Player, item_name: string, icon: Texture_Asset, amount: s64) {
+    player.reward_popup_active = true;
+    player.reward_popup_start_time = get_time();
+    player.reward_popup_icon = icon;
+    player.reward_popup_text = format_string("+% x %", {amount, item_name});
+
+    desc := SFX.default_sfx_desc();
+    desc.volume = 0.45;
+    desc.speed_perturb = 0.08;
+    SFX.play(g_reward_sfx, desc);
+}
+
+factory_count_item :: proc(player: Player, defn: Item_Definition) -> s64 {
+    total: s64 = 0;
+    target_id := defn.get_id();
+    for i: 0..player.default_inventory.capacity - 1 {
+        item := player.default_inventory.get_item(i);
+        if item == null {
+            continue;
+        }
+        if item.get_definition().get_id() != target_id {
+            continue;
+        }
+        total += item.quantity;
+    }
+    return total;
+}
+
+factory_consume_item :: proc(player: Player, defn: Item_Definition, amount: s64) -> bool {
+    remaining := amount;
+    target_id := defn.get_id();
+
+    for i: 0..player.default_inventory.capacity - 1 {
+        item := player.default_inventory.get_item(i);
+        if item == null {
+            continue;
+        }
+        if item.get_definition().get_id() != target_id {
+            continue;
+        }
+
+        if item.quantity <= remaining {
+            remaining -= item.quantity;
+            Items.remove_item_from_inventory(item, player.default_inventory);
+        } else {
+            Items.destroy_item_instance(item, remaining);
+            remaining = 0;
+        }
+
+        if remaining <= 0 {
+            break;
+        }
+    }
+
+    return remaining <= 0;
+}
+
+factory_give_item :: proc(player: Player, defn: Item_Definition, amount: s64, popup_label: string) -> bool {
+    moved: s64 = 0;
+    for i: 0..amount - 1 {
+        item := Items.create_item_instance(defn, 1);
+        will_destroy: bool;
+        if !Items.can_move_item_to_inventory(item, player.default_inventory, ref will_destroy) {
+            Items.destroy_item_instance(item);
+            break;
+        }
+
+        Items.move_item_to_inventory(item, player.default_inventory);
+        moved += 1;
+    }
+
+    if moved <= 0 {
+        return false;
+    }
+
+    if moved < amount {
+        log_info("Could only move % of % item(s) into inventory", {moved, amount});
+        return false;
+    }
+
+    factory_show_item_reward(player, popup_label, defn.get_icon(), amount);
+    return true;
+}
+
+factory_buy_supply :: proc(player: Player, defn: Item_Definition, cost: s64, label: string) {
+    actual_cost := (cost * player.market_demand) / 100;
+    if actual_cost < 1 {
+        actual_cost = cost;
+    }
+
+    if player.cash_on_hand < actual_cost {
+        return;
+    }
+
+    if !factory_give_item(player, defn, SUPPLY_PURCHASE_COUNT, label) {
+        return;
+    }
+
+    player.cash_on_hand -= actual_cost;
+    player.current_day_expenses += actual_cost;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    log_info("Bought supply % for cost %", {label, actual_cost});
+    factory_play_cash_popup(player, -actual_cost, g_cash_icon, format_string("Bought %", {label}));
+}
+
+factory_buy_starter_supplies :: proc(player: Player) {
+    log_info("Starter supplies requested");
+    wood_cost := (WOOD_COST * player.market_demand) / 100;
+    ink_cost := (INK_COST * player.market_demand) / 100;
+    box_cost := (BOX_COST * player.market_demand) / 100;
+    total_cost := wood_cost + ink_cost + box_cost;
+    if total_cost < 1 {
+        total_cost = WOOD_COST + INK_COST + BOX_COST;
+    }
+
+    if player.cash_on_hand < total_cost {
+        log_info("Not enough cash for starter supplies");
+        return;
+    }
+
+    if !factory_give_item(player, wood_pallet_def, SUPPLY_PURCHASE_COUNT, "Wood") {
+        log_info("Starter supplies wood grant failed");
+        return;
+    }
+    if !factory_give_item(player, ink_bottle_def, SUPPLY_PURCHASE_COUNT, "Ink") {
+        log_info("Starter supplies ink grant failed");
+        return;
+    }
+    if !factory_give_item(player, cardboard_box_def, SUPPLY_PURCHASE_COUNT, "Boxes") {
+        log_info("Starter supplies box grant failed");
+        return;
+    }
+
+    player.cash_on_hand -= total_cost;
+    player.current_day_expenses += total_cost;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    log_info("Bought starter supplies for cost %", {total_cost});
+    factory_play_cash_popup(player, -total_cost, g_cash_icon, "Starter supplies");
+}
+
+factory_withdraw_to_cash :: proc(player: Player, amount: s64) {
+    if !Economy.can_withdraw_currency(player, "Coins", amount) {
+        return;
+    }
+
+    Economy.withdraw_currency(player, "Coins", amount);
+    player.cash_on_hand += amount;
+    factory_player_save(player);
+    log_info("Withdrew % cash", {amount});
+    factory_play_cash_popup(player, amount, g_cash_icon, "Cash withdrawn");
+}
+
+factory_deposit_from_cash :: proc(player: Player, amount: s64) {
+    if player.cash_on_hand < amount {
+        return;
+    }
+
+    player.cash_on_hand -= amount;
+    Economy.deposit_currency(player, "Coins", amount);
+    factory_player_save(player);
+    log_info("Deposited % cash", {amount});
+    factory_play_cash_popup(player, amount, g_coin_icon, "Cash deposited");
+}
+
+factory_take_loan :: proc(player: Player, amount: s64) {
+    player.loan_balance += amount;
+    Economy.deposit_currency(player, "Coins", amount);
+    player.credit_score += 4;
+    if player.credit_score > 850 {
+        player.credit_score = 850;
+    }
+    factory_player_save(player);
+    log_info("Loan approved for %", {amount});
+    factory_play_cash_popup(player, amount, g_coin_icon, "Loan approved");
+}
+
+factory_repay_loan :: proc(player: Player, amount: s64) {
+    repay := amount;
+    if player.loan_balance < repay {
+        repay = player.loan_balance;
+    }
+    if repay <= 0 {
+        return;
+    }
+
+    bank := Economy.get_balance(player, "Coins");
+    if bank < repay {
+        return;
+    }
+
+    Economy.withdraw_currency(player, "Coins", repay);
+    player.loan_balance -= repay;
+    player.credit_score += 2;
+    if player.credit_score > 850 {
+        player.credit_score = 850;
+    }
+    factory_player_save(player);
+    log_info("Loan repaid %", {repay});
+    factory_play_cash_popup(player, -repay, g_coin_icon, "Loan repaid");
+}
+
+factory_repair_all_machines :: proc(player: Player) {
+    if player.cash_on_hand < REPAIR_COST {
+        return;
+    }
+
+    player.cash_on_hand -= REPAIR_COST;
+
+    repaired: s64 = 0;
+    for station: component_iterator(Factory_Station) {
+        if station.jammed {
+            station.jammed = false;
+            station.use_count = 0;
+            repaired += 1;
+        }
+    }
+
+    player.current_day_expenses += REPAIR_COST;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    factory_play_cash_popup(player, -REPAIR_COST, g_cash_icon, format_string("Repaired % stations", {repaired}));
+}
+
+Worker_Type :: enum {
+    COLLECTOR;
+    TECHNICIAN;
+    DRIVER;
+    SECURITY;
+    ACCOUNTANT;
+    MANAGER;
+}
+
+factory_hire_worker :: proc(player: Player, worker_type: Worker_Type) {
+    cost: s64 = 0;
+    switch worker_type {
+        case .COLLECTOR: { cost = HIRE_COLLECTOR_COST; }
+        case .TECHNICIAN: { cost = HIRE_TECH_COST; }
+        case .DRIVER: { cost = HIRE_DRIVER_COST; }
+        case .SECURITY: { cost = HIRE_SECURITY_COST; }
+        case .ACCOUNTANT: { cost = HIRE_ACCOUNTANT_COST; }
+        case .MANAGER: { cost = HIRE_MANAGER_COST; }
+    }
+
+    if player.cash_on_hand < cost {
+        return;
+    }
+
+    player.cash_on_hand -= cost;
+    switch worker_type {
+        case .COLLECTOR: { player.collector_workers += 1; }
+        case .TECHNICIAN: { player.technician_workers += 1; }
+        case .DRIVER: { player.driver_workers += 1; }
+        case .SECURITY: { player.security_workers += 1; }
+        case .ACCOUNTANT: { player.accountant_workers += 1; }
+        case .MANAGER: { player.manager_workers += 1; }
+    }
+
+    player.current_day_expenses += cost;
+    factory_refresh_daily_profit(player);
+    factory_player_save(player);
+    factory_play_cash_popup(player, -cost, g_cash_icon, "Worker hired");
+}
+
+Factory_Station :: class : Interactable {
+    station_type: s64 @ao_serialize;
+    use_count: s64;
+    jammed: bool;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        required_hold_time = 0;
+        jammed = false;
+        use_count = 0;
+
+        switch station_type {
+            case STATION_BANK: {
+                this.set_text("Open bank");
+            }
+            case STATION_SUPPLY_STORE: {
+                this.set_text("Buy supplies");
+            }
+            case STATION_PAPER_MILL: {
+                this.set_text("Make paper");
+            }
+            case STATION_PRINTER: {
+                this.set_text("Print sheets");
+            }
+            case STATION_BUNDLER: {
+                this.set_text("Bundle sheets");
+            }
+            case STATION_DELIVERY: {
+                this.set_text("Load truck");
+            }
+            case STATION_WORKBENCH: {
+                this.set_text("Repair machines");
+            }
+            case STATION_SECRET_GENERATOR: {
+                this.set_text("Secret generator");
+            }
+            default: {
+                this.set_text("Interact");
+            }
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if jammed && station_type != STATION_WORKBENCH && station_type != STATION_BANK {
+            this.set_text("Repair needed");
+            return true;
+        }
+
+        switch station_type {
+            case STATION_BANK: {
+                this.set_text("Open bank");
+            }
+            case STATION_SUPPLY_STORE: {
+                this.set_text("Buy supplies");
+            }
+            case STATION_PAPER_MILL: {
+                this.set_text("Make paper");
+            }
+            case STATION_PRINTER: {
+                this.set_text("Print sheets");
+            }
+            case STATION_BUNDLER: {
+                this.set_text("Bundle sheets");
+            }
+            case STATION_DELIVERY: {
+                this.set_text("Load truck");
+            }
+            case STATION_WORKBENCH: {
+                this.set_text("Repair machines");
+            }
+            case STATION_SECRET_GENERATOR: {
+                this.set_text("Secret generator");
+            }
+        }
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if jammed && station_type != STATION_WORKBENCH && station_type != STATION_BANK {
+            if player.cash_on_hand < REPAIR_COST {
+                return;
+            }
+            player.cash_on_hand -= REPAIR_COST;
+            jammed = false;
+            use_count = 0;
+            factory_player_save(player);
+            factory_play_cash_popup(player, -REPAIR_COST, g_cash_icon, "Machine repaired");
+            desc := SFX.default_sfx_desc();
+            desc.volume = 0.35;
+            desc.speed_perturb = 0.05;
+            SFX.play(g_machine_sfx, desc);
+            return;
+        }
+
+        switch station_type {
+            case STATION_BANK: {
+                log_info("Bank station used");
+                factory_deposit_truck_cash(player);
+                player.bank_ui_open = true;
+            }
+            case STATION_SUPPLY_STORE: {
+                log_info("Supply store used");
+                factory_buy_starter_supplies(player);
+            }
+            case STATION_PAPER_MILL: {
+                if factory_consume_item(player, wood_pallet_def, 1) {
+                    if factory_give_item(player, paper_sheets_def, 1, "Paper Sheets") {
+                        log_info("Paper mill produced paper");
+                        use_count += 1;
+                        factory_play_station_sound();
+                        factory_maybe_jam(player, this);
+                    }
+                }
+            }
+            case STATION_PRINTER: {
+                if factory_consume_item(player, paper_sheets_def, 1) && factory_consume_item(player, ink_bottle_def, 1) {
+                    if factory_give_item(player, printed_sheet_def, 1, "Printed Sheets") {
+                        log_info("Printer produced printed sheets");
+                        use_count += 1;
+                        factory_play_station_sound();
+                        factory_maybe_jam(player, this);
+                    }
+                }
+            }
+            case STATION_BUNDLER: {
+                if factory_consume_item(player, printed_sheet_def, 2) && factory_consume_item(player, cardboard_box_def, 1) {
+                    if factory_give_item(player, finished_bundle_def, 1, "Finished Bundle") {
+                        log_info("Bundler produced finished bundle");
+                        use_count += 1;
+                        factory_play_station_sound();
+                        factory_maybe_jam(player, this);
+                    }
+                }
+            }
+            case STATION_DELIVERY: {
+                bundles := factory_count_item(player, finished_bundle_def);
+                if bundles <= 0 {
+                    return;
+                }
+
+                if !factory_consume_item(player, finished_bundle_def, bundles) {
+                    return;
+                }
+
+                payout := bundles * DELIVERY_PAYOUT;
+                payout = (payout * player.market_demand) / 100;
+                if player.weather_state == 1 {
+                    payout = (payout * 90) / 100;
+                } else if player.weather_state == 2 {
+                    payout = (payout * 80) / 100;
+                }
+                payout += player.reputation * 2;
+                player.truck_cash_pending += payout;
+                player.reputation += bundles;
+                if player.reputation > 999 {
+                    player.reputation = 999;
+                }
+                factory_player_save(player);
+                log_info("Delivery truck loaded payout %", {payout});
+                factory_play_cash_popup(player, payout, g_coin_icon, "Truck cash loaded");
+                use_count += 1;
+                factory_play_station_sound();
+                factory_maybe_jam(player, this);
+            }
+            case STATION_WORKBENCH: {
+                factory_repair_all_machines(player);
+            }
+            case STATION_SECRET_GENERATOR: {
+                Economy.deposit_currency(player, "Sparks", SPARKS_REWARD);
+                player.current_day_revenue += SPARKS_REWARD;
+                factory_refresh_daily_profit(player);
+                factory_player_save(player);
+                log_info("Secret generator awarded sparks");
+                factory_play_cash_popup(player, SPARKS_REWARD, g_coin_icon, "Secret sparks");
+                use_count += 1;
+                factory_play_station_sound();
+            }
+        }
+    }
+}
+
+factory_play_station_sound :: proc() {
+    desc := SFX.default_sfx_desc();
+    desc.volume = 0.3;
+    desc.speed_perturb = 0.07;
+    SFX.play(g_machine_sfx, desc);
+}
+
+factory_maybe_jam :: proc(player: Player, station: Factory_Station) {
+    if station.use_count >= 5 {
+        station.jammed = true;
+        station.set_text("Repair needed");
+        player.credit_score -= 1;
+        if player.credit_score < 300 {
+            player.credit_score = 300;
+        }
+        factory_player_save(player);
+        factory_play_cash_popup(player, 0, g_cash_icon, "Machine jammed");
+    }
+}

@@ -1,0 +1,56 @@
+test_delivery_chain_earnings :: proc() {
+    Test.teleport({8.8, 4.4});
+    Test.wait_seconds(0.5);
+
+    Test.assert_can_interact("supply store usable", "Supply_Store");
+    Test.interact_with("Supply_Store");
+    Test.wait_seconds(0.5);
+
+    Test.assert_player_item_count("wood purchased", "wood_pallets", 8);
+    Test.assert_player_item_count("ink purchased", "ink_bottles", 8);
+    Test.assert_player_item_count("boxes purchased", "cardboard_boxes", 8);
+
+    Test.teleport({-6.5, 0.25});
+    Test.wait_seconds(1.0);
+    Test.assert_can_interact("paper mill usable", "Paper_Machine");
+    Test.interact_with("Paper_Machine");
+    Test.wait_seconds(1.0);
+    Test.assert_player_item_count("paper created", "paper_sheets", 1);
+
+    Test.teleport({2, -0.8});
+    Test.wait_seconds(1.0);
+    Test.assert_can_interact("printer usable", "Main_Conveyor");
+    Test.interact_with("Main_Conveyor");
+    Test.wait_seconds(1.0);
+    Test.assert_player_item_count("printed created", "printed_sheets", 1);
+
+    Test.teleport({-6.5, 0.25});
+    Test.wait_seconds(1.0);
+    Test.interact_with("Paper_Machine");
+    Test.wait_seconds(1.0);
+    Test.teleport({2, -0.8});
+    Test.wait_seconds(1.0);
+    Test.interact_with("Main_Conveyor");
+    Test.wait_seconds(1.0);
+    Test.assert_player_item_count("printed created twice", "printed_sheets", 2);
+
+    Test.teleport({3.8, -2});
+    Test.wait_seconds(1.0);
+    Test.assert_can_interact("bundler usable", "Storage_Box_1");
+    Test.interact_with("Storage_Box_1");
+    Test.wait_seconds(1.0);
+    Test.assert_player_item_count("bundle created", "finished_bundles", 1);
+
+    Test.teleport({9, -4.2});
+    Test.wait_seconds(1.0);
+    Test.assert_can_interact("delivery truck usable", "Delivery_Truck");
+    Test.interact_with("Delivery_Truck");
+    Test.wait_seconds(1.0);
+    Test.teleport({-17, 7.5});
+    Test.wait_seconds(1.0);
+    Test.assert_can_interact("bank usable again", "Bank_Desk");
+    Test.interact_with("Bank_Desk");
+    Test.wait_seconds(1.0);
+
+    Test.screenshot("delivery_chain_complete");
+}
