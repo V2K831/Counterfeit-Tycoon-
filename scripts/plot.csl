@@ -1,0 +1,82 @@
+Plot :: class : Component {
+    plot_index: s64 @ao_serialize;
+
+    spawn_entity: Entity;
+    printer_entity: Entity;
+    conveyor_entity: Entity;
+    vault_entity: Entity;
+
+    owner: Player;
+    num_printers: s64;
+    cash_per_print: s64;
+    print_interval: float;
+    payout_multiplier: s64;
+    print_timer: float;
+
+    ao_start :: method() {
+        reset_state();
+        cache_children();
+        g_plots.append(this);
+    }
+
+    cache_children :: method() {
+        prefix := format_string("Plot_%", {plot_index + 1});
+        spawn_entity    = Scene.get_entity_by_name(format_string("%_Spawn", {prefix}));
+        printer_entity  = Scene.get_entity_by_name(format_string("%_Printer", {prefix}));
+        conveyor_entity = Scene.get_entity_by_name(format_string("%_Conveyor", {prefix}));
+        vault_entity    = Scene.get_entity_by_name(format_string("%_Vault", {prefix}));
+    }
+
+    ao_end :: method() {
+        g_plots.unordered_remove_by_value(this);
+    }
+
+    reset_state :: method() {
+        num_printers = 1;
+        cash_per_print = 1;
+        print_interval = 2.0;
+        payout_multiplier = 1;
+        print_timer = 0;
+    }
+
+    spawn_world_position :: method() -> v2 {
+        if #alive(spawn_entity) {
+            return spawn_entity.world_position;
+        }
+        return entity.world_position;
+    }
+
+    printer_world_position :: method() -> v2 {
+        if #alive(printer_entity) {
+            return printer_entity.world_position;
+        }
+        return entity.world_position;
+    }
+
+    vault_world_position :: method() -> v2 {
+        if #alive(vault_entity) {
+            return vault_entity.world_position;
+        }
+        return entity.world_position;
+    }
+
+    refresh_visuals :: method() {
+    }
+
+    ao_update :: method(dt: float) {
+        if owner == null return;
+        if !#alive(owner) {
+            owner = null;
+            reset_state();
+            return;
+        }
+
+        print_timer += dt;
+        if print_timer >= print_interval {
+            print_timer = 0;
+            for i: 0..num_printers - 1 {
+                spawn_cash_for_plot(this, i);
+            }
+        }
+    }
+}

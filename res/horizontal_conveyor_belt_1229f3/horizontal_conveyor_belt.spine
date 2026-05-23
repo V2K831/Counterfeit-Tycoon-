@@ -1,0 +1,62 @@
+{
+"skeleton": { "hash": "IPP6eUxafuc", "spine": "4.0.47", "x": -211, "y": -48.5, "width": 422, "height": 97 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "speed", "parent": "root" }
+],
+"slots": [
+	{ "name": "conveyor_horizontal", "bone": "root", "attachment": "conveyor_horizontal" },
+	{ "name": "clip", "bone": "root", "attachment": "clip" },
+	{ "name": "speed_horizontal", "bone": "speed", "attachment": "speed_horizontal" },
+	{ "name": "speed_horizontal2", "bone": "speed", "attachment": "speed_horizontal" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"clip": {
+				"clip": {
+					"type": "clipping",
+					"end": "clip",
+					"vertexCount": 4,
+					"vertices": [ -209.99, 41.76, -210, -47.49, 210.01, -47.53, 210.05, 47.52 ]
+				}
+			},
+			"conveyor_horizontal": {
+				"conveyor_horizontal": { "width": 422, "height": 97 }
+			},
+			"speed_horizontal": {
+				"speed_horizontal": { "x": 428.41, "y": -3.03, "width": 410, "height": 83 }
+			},
+			"speed_horizontal2": {
+				"speed_horizontal": { "x": -6.14, "y": -3.03, "width": 410, "height": 83 }
+			}
+		}
+	}
+],
+"animations": {
+	"left": {
+		"bones": {
+			"speed": {
+				"translate": [
+					{},
+					{ "time": 0.8333, "x": -434.96 }
+				]
+			}
+		}
+	},
+	"right": {
+		"bones": {
+			"speed": {
+				"translate": [
+					{ "x": -12.09 },
+					{ "time": 0.8333, "x": 422.87 }
+				],
+				"scale": [
+					{ "x": -1 }
+				]
+			}
+		}
+	}
+}
+}

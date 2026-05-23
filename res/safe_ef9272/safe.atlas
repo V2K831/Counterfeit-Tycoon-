@@ -1,0 +1,72 @@
+ef927207cbc86508.png
+	size: 2500, 2500
+	filter: Linear, Linear
+money explosion/frame_1
+	bounds: 1909, 1015, 335, 527
+	offsets: 1, 1, 337, 529
+money explosion/frame_2
+	bounds: 1550, 231, 503, 369
+	offsets: 1, 1, 505, 371
+money explosion/frame_3
+	bounds: 967, 96, 581, 504
+	offsets: 1, 1, 584, 506
+money explosion/frame_4
+	bounds: 2, 2, 736, 680
+	offsets: 1, 1, 738, 682
+money explosion/frame_5
+	bounds: 2, 684, 848, 819
+	offsets: 1, 1, 850, 821
+	rotate: 90
+money explosion/frame_6
+	bounds: 969, 602, 938, 940
+	offsets: 1, 1, 940, 942
+money explosion/frame_7
+	bounds: 969, 1544, 951, 950
+	offsets: 1, 1, 953, 952
+	rotate: 90
+money explosion/frame_8
+	bounds: 2, 1534, 965, 961
+	offsets: 1, 1, 967, 963
+money/bill_1
+	bounds: 897, 772, 86, 67
+	offsets: 1, 1, 88, 69
+	rotate: 90
+money/bill_2
+	bounds: 823, 860, 91, 77
+	offsets: 1, 1, 93, 79
+	rotate: 90
+money/bill_3
+	bounds: 897, 686, 65, 84
+	offsets: 1, 1, 67, 86
+money/bill_4
+	bounds: 823, 1195, 92, 83
+	offsets: 1, 1, 94, 85
+	rotate: 90
+money/coin
+	bounds: 823, 684, 58, 64
+	offsets: 1, 1, 60, 66
+	rotate: 90
+safe/IOU
+	bounds: 823, 744, 114, 72
+	offsets: 1, 1, 116, 74
+	rotate: 90
+safe/door closed
+	bounds: 740, 248, 203, 178
+	rotate: 90
+safe/door open
+	bounds: 823, 1289, 138, 243
+safe/money
+	bounds: 740, 69, 177, 169
+	offsets: 1, 1, 179, 171
+	rotate: 90
+safe/safe back
+	bounds: 740, 453, 225, 229
+	offsets: 1, 1, 227, 230
+safe/safe front
+	bounds: 1909, 762, 251, 280
+	offsets: 1, 1, 253, 282
+	rotate: 90
+safe/shadow
+	bounds: 823, 953, 240, 82
+	offsets: 1, 1, 242, 84
+	rotate: 90

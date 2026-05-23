@@ -1,0 +1,131 @@
+Blaster_Shop :: class : Interactable {
+    blaster_cost: s64 @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.required_hold_time = 0.0;
+        if blaster_cost <= 0 { blaster_cost = 200; }
+        this.set_text(format_string("Buy Confetti Blaster ($%)", {blaster_cost}));
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if player.has_blaster return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if !Economy.can_withdraw_currency(player, "Cash", blaster_cost) {
+            Notifier.notify(player, "Not enough cash for a blaster!");
+            return;
+        }
+        Economy.withdraw_currency(player, "Cash", blaster_cost);
+        player.has_blaster = true;
+        spawn_blaster_visual(player);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.5;
+        SFX.play(get_asset(SFX_Asset, "upgrade_4edfe6.wav"), desc);
+
+        Notifier.notify(player, "Confetti Blaster acquired! Tap the screen to fire!");
+    }
+}
+
+spawn_blaster_visual :: proc(player: Player) {
+    if #alive(player.blaster_visual) {
+        player.blaster_visual.destroy();
+    }
+    e := Scene.create_entity();
+    e.set_parent(player.entity, true);
+    e.set_local_position({0.6, 0.1});
+    e.set_local_scale({1.5, 1.5});
+
+    sprite := e.add_component(Sprite_Renderer);
+    sprite.set_texture(get_asset(Texture_Asset, "nerf_gun_3cc4f3.png"));
+    sprite.layer = 2;
+
+    player.blaster_visual = e;
+}
+
+Confetti :: class : Component {
+    lifetime: float;
+    elapsed: float;
+    velocity: v2;
+
+    ao_start :: method() {
+        lifetime = 1.2;
+    }
+
+    ao_update :: method(dt: float) {
+        elapsed += dt;
+        if elapsed >= lifetime {
+            entity.destroy();
+            return;
+        }
+
+        pos := entity.local_position;
+        pos.x += velocity.x * dt;
+        pos.y += velocity.y * dt;
+        entity.set_local_position(pos);
+
+        rot := entity.local_rotation + 360 * dt;
+        entity.set_local_rotation(rot);
+    }
+}
+
+g_confetti_rng: u64;
+
+handle_blaster_fire :: proc(player: Player) {
+    if !player.has_blaster return;
+    if get_time() - player.last_fire_time < 1.2 return;
+
+    facing_dir := v2{1, 0};
+    vel := player.agent.velocity;
+    if length(vel) > 0.5 {
+        facing_dir = normalize(vel);
+    } else if player.entity.local_scale.x < 0 {
+        facing_dir = v2{-1, 0};
+    }
+
+    player.last_fire_time = get_time();
+    fire_confetti_blaster(player, facing_dir);
+}
+
+fire_confetti_blaster :: proc(player: Player, direction: v2) {
+    if g_confetti_rng == 0 { g_confetti_rng = rng_root_seed(); }
+
+    origin := player.entity.world_position;
+    origin.x += 0.6;
+    origin.y += 0.1;
+
+    colors: [5]v4;
+    colors[0] = v4{1.0, 0.3, 0.3, 1.0};
+    colors[1] = v4{0.3, 1.0, 0.4, 1.0};
+    colors[2] = v4{0.3, 0.5, 1.0, 1.0};
+    colors[3] = v4{1.0, 0.9, 0.2, 1.0};
+    colors[4] = v4{1.0, 0.4, 1.0, 1.0};
+
+    for i: 0..7 {
+        e := Scene.create_entity();
+        e.set_local_position(origin);
+        e.set_local_scale({0.25, 0.25});
+
+        sprite := e.add_component(Sprite_Renderer);
+        sprite.set_texture(get_asset(Texture_Asset, "dollar_bill_2_0c0e39.png"));
+        sprite.color = colors[i % 5];
+        sprite.layer = 3;
+
+        c := e.add_component(Confetti);
+        angle_jitter := rng_range_float(ref g_confetti_rng, -0.5, 0.5);
+        spread := v2{direction.x + angle_jitter, direction.y + angle_jitter};
+        spread_n := normalize(spread);
+        speed := rng_range_float(ref g_confetti_rng, 4, 7);
+        c.velocity = v2{spread_n.x * speed, spread_n.y * speed};
+    }
+
+    desc := SFX.default_sfx_desc();
+    desc.entity_to_follow = player.entity.id;
+    desc.volume = 0.4;
+    desc.speed_perturb = 0.2;
+    SFX.play(get_asset(SFX_Asset, "money_pickup_c5ab40.wav"), desc);
+}

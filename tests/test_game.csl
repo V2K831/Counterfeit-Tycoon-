@@ -1,0 +1,38 @@
+test_game_setup :: proc() {
+    Test.wait_seconds(1);
+    Test.assert_entity_exists("plot 1 exists", "Plot_1");
+    Test.assert_entity_exists("printer 1 exists", "Plot_1_Printer");
+    Test.assert_entity_exists("vault 1 exists", "Plot_1_Vault");
+    Test.assert_entity_exists("upgrade exists", "Plot_1_Upgrade_0");
+    Test.assert_entity_exists("car police exists", "Car_Police");
+    Test.assert_entity_exists("train exists", "Transport_Train");
+    Test.assert_entity_exists("fountain exists", "Park_Fountain");
+    Test.assert_entity_exists("barn exists", "Farm_Barn");
+    Test.screenshot("game_start");
+}
+
+test_factory_view :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({-18, 5});
+    Test.wait_seconds(0.5);
+    Test.screenshot("factory_plot_1_close");
+    Test.wait_seconds(3);
+    Test.screenshot("factory_plot_1_cash_flowing");
+    Test.assert_entity_exists("printer still here", "Plot_1_Printer");
+}
+
+test_world_overview :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({0, -8});
+    Test.wait_seconds(0.5);
+    Test.screenshot("city_center_view");
+    Test.assert_entity_exists("city center reached", "Farm_Barn");
+}
+
+test_upgrade_interaction :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({-18, 2.5});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("can interact with printer-upgrade", "Plot_1_Upgrade_0");
+    Test.screenshot("upgrade_prompt_visible");
+}

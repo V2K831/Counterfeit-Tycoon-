@@ -1,0 +1,10 @@
+4097f35c100c77df.png
+	size: 280, 224
+	filter: Linear, Linear
+images/boost_trail
+	bounds: 3, 3, 257, 217
+	offsets: 13, 6, 272, 228
+images/speed_line_particle
+	bounds: 263, 97, 123, 11
+	offsets: 3, 1, 129, 13
+	rotate: 90

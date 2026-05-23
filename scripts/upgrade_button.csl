@@ -1,0 +1,95 @@
+Upgrade_Button :: class : Interactable {
+    upgrade_kind: s64 @ao_serialize;
+    base_cost: s64 @ao_serialize;
+    level: s64;
+    plot: Plot;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.required_hold_time = 0.0;
+        find_plot();
+        refresh_label();
+    }
+
+    find_plot :: method() {
+        p := entity.get_parent();
+        if p != null {
+            plot = p.get_component(Plot);
+        }
+    }
+
+    refresh_label :: method() {
+        label := "Upgrade";
+        switch upgrade_kind {
+            case 0: label = "+1 Printer";
+            case 1: label = "Faster Printing";
+            case 2: label = "Cash Tier Up";
+            case 3: label = "Payout Boost";
+            default: label = "Upgrade";
+        }
+        this.set_text(format_string("% (%)", {label, format_currency(current_cost())}));
+    }
+
+    current_cost :: method() -> s64 {
+        cost := base_cost;
+        for i: 0..level - 1 {
+            cost = (cost * 2).(s64);
+        }
+        return cost;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if plot == null || !#alive(plot) return false;
+        if plot.owner != player return false;
+        if level >= max_level() return false;
+        return true;
+    }
+
+    max_level :: method() -> s64 {
+        switch upgrade_kind {
+            case 0: return 3;
+            case 1: return 5;
+            case 2: return 5;
+            case 3: return 5;
+            default: return 1;
+        }
+    }
+
+    on_interact :: method(player: Player) {
+        cost := current_cost();
+        if !Economy.can_withdraw_currency(player, "Cash", cost) {
+            Notifier.notify(player, "Not enough cash!");
+            return;
+        }
+        Economy.withdraw_currency(player, "Cash", cost);
+        apply_upgrade(this);
+        level += 1;
+        refresh_label();
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.6;
+        SFX.play(get_asset(SFX_Asset, "upgrade_4edfe6.wav"), desc);
+    }
+}
+
+apply_upgrade :: proc(button: Upgrade_Button) {
+    plot := button.plot;
+    if plot == null || !#alive(plot) return;
+    switch button.upgrade_kind {
+        case 0: plot.num_printers += 1;
+        case 1: plot.print_interval *= 0.75;
+        case 2: plot.cash_per_print = (plot.cash_per_print * 2).(s64);
+        case 3: plot.payout_multiplier = (plot.payout_multiplier + 1).(s64);
+    }
+}
+
+format_currency :: proc(amount: s64) -> string {
+    if amount >= 1000000 {
+        return format_string("$%M", {format_float(amount.(float) / 1000000.0, decimals=1)});
+    }
+    if amount >= 1000 {
+        return format_string("$%K", {format_float(amount.(float) / 1000.0, decimals=1)});
+    }
+    return format_string("$%", {amount});
+}

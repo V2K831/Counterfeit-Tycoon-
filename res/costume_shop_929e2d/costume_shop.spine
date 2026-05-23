@@ -1,0 +1,31 @@
+{
+"skeleton": { "hash": "p1qWURHUhYw", "spine": "4.0.64", "x": -480.9, "y": -278.89, "width": 984, "height": 806 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "costume_shop", "parent": "root" }
+],
+"slots": [
+	{ "name": "costume_shop", "bone": "costume_shop", "attachment": "costume_shop" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"costume_shop": {
+				"costume_shop": { "x": 11.1, "y": 124.11, "width": 984, "height": 806 }
+			}
+		}
+	}
+],
+"animations": {
+	"Costume_Shop_Idle": {
+		"slots": {
+			"costume_shop": {
+				"attachment": [
+					{ "name": "costume_shop" }
+				]
+			}
+		}
+	}
+}
+}

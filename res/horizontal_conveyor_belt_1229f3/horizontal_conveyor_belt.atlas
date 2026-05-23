@@ -1,0 +1,9 @@
+1229f3ad2dcd9eb1.png
+	size: 424, 182
+	filter: Linear, Linear
+conveyor_horizontal
+	bounds: 2, 85, 420, 95
+	offsets: 1, 1, 422, 97
+speed_horizontal
+	bounds: 2, 2, 404, 81
+	offsets: 3, 1, 410, 83

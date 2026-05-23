@@ -1,0 +1,38 @@
+test_final_shops_exist :: proc() {
+    Test.wait_seconds(1);
+    Test.assert_entity_exists("burger pad", "Burger_Shop_Pad");
+    Test.assert_entity_exists("pizza pad", "Pizza_Shop_Pad");
+    Test.assert_entity_exists("dress pad", "Dress_Shop_Pad");
+    Test.assert_entity_exists("dress building", "Dress_Shop_Building");
+    Test.assert_entity_exists("bitcoin generator", "Bitcoin_Generator_Building");
+    Test.assert_entity_exists("bitcoin pad", "Bitcoin_Generator_Pad");
+    Test.assert_entity_exists("car dealership", "Car_Dealership_Pad");
+    Test.assert_entity_exists("blaster shop", "Blaster_Shop_Pad");
+    Test.assert_entity_exists("police 1", "Police_1");
+    Test.assert_entity_exists("citizen 1", "Citizen_1");
+    Test.screenshot("final_world");
+}
+
+test_final_dress_shop :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({22, -9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("dress shop reachable", "Dress_Shop_Pad");
+    Test.screenshot("at_dress_shop");
+}
+
+test_final_diner :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({3, 9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("diner reachable", "Burger_Shop_Pad");
+    Test.screenshot("at_diner");
+}
+
+test_final_bitcoin_generator :: proc() {
+    Test.wait_seconds(0.5);
+    Test.teleport({-5, -9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("generator reachable", "Bitcoin_Generator_Pad");
+    Test.screenshot("at_bitcoin_generator");
+}

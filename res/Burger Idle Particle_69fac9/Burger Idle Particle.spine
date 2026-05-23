@@ -1,0 +1,32 @@
+{
+"skeleton": { "hash": "vTxhxndJXkQ", "spine": "4.0.64", "x": -98, "y": -90.5, "width": 196, "height": 181 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "position", "parent": "root" },
+	{ "name": "burger", "parent": "position" }
+],
+"slots": [
+	{ "name": "images/burger rain", "bone": "burger", "attachment": "images/burger rain" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"images/burger rain": {
+				"images/burger rain": { "width": 196, "height": 181 }
+			}
+		}
+	}
+],
+"animations": {
+	"burger_particle_idle": {
+		"bones": {
+			"burger": {
+				"translate": [
+					{ "time": 0.0667 }
+				]
+			}
+		}
+	}
+}
+}

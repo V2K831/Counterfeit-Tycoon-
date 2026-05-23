@@ -1,0 +1,1675 @@
+12b53cdf9d72c3d4.png
+	size: 2048, 2048
+	filter: Linear, Linear
+MWSD116/CM_eating_noodles/frame2/body
+	bounds: 516, 154, 144, 199
+	offsets: 1, 1, 146, 200
+	rotate: 90
+MWSD116/CM_eating_noodles/frame2/mouth
+	bounds: 547, 1194, 94, 75
+	offsets: 1, 1, 96, 77
+MWSD116/CM_eating_noodles/frame2/stick_hand
+	bounds: 1363, 1084, 80, 97
+	offsets: 1, 1, 82, 98
+	rotate: 90
+MWSD116/CM_eating_noodles/frame3/mouth
+	bounds: 1933, 1078, 81, 83
+	offsets: 1, 1, 83, 85
+	rotate: 90
+MWSD116/CM_eating_noodles/frame4/hand_stick
+	bounds: 1351, 992, 115, 84
+	offsets: 1, 1, 117, 86
+MWSD116/CM_eating_noodles/frame4/mouths
+	bounds: 899, 1182, 76, 80
+	offsets: 1, 1, 78, 81
+	rotate: 90
+VFX/Stunned/stunned_ring
+	bounds: 625, 2006, 151, 36
+	offsets: 1, 1, 153, 38
+VFX/Stunned/stunned_star
+	bounds: 782, 2004, 41, 38
+	offsets: 1, 1, 43, 40
+VFX/acid/acid_dissolve/acid_dissolve_f1
+	bounds: 1190, 545, 162, 120
+	offsets: 1, 1, 164, 122
+VFX/acid/acid_dissolve/acid_dissolve_f2
+	bounds: 189, 182, 166, 135
+	offsets: 1, 1, 168, 137
+VFX/acid/acid_dissolve/acid_dissolve_f6
+	bounds: 168, 590, 189, 114
+	offsets: 1, 1, 191, 116
+VFX/acid/acid_dissolve/acid_dissolve_f7
+	bounds: 1463, 1624, 226, 61
+	offsets: 1, 1, 228, 63
+VFX/acid/acid_dissolve/acid_dissolve_f8
+	bounds: 1767, 1996, 224, 46
+	offsets: 1, 1, 226, 48
+VFX/acid/skel_body
+	bounds: 1229, 671, 115, 135
+	offsets: 1, 1, 117, 137
+	rotate: 90
+VFX/acid/skel_head
+	bounds: 986, 796, 108, 105
+	offsets: 1, 1, 111, 107
+VFX/beartrap/shadow
+	bounds: 238, 2009, 136, 33
+	offsets: 1, 1, 138, 35
+VFX/beartrap/spurt1
+	bounds: 770, 1568, 77, 63
+	offsets: 1, 1, 79, 65
+VFX/beartrap/spurt2
+	bounds: 1466, 1082, 120, 80
+	offsets: 1, 1, 122, 82
+VFX/beartrap/spurt3
+	bounds: 403, 1112, 105, 78
+	offsets: 1, 1, 107, 80
+VFX/beartrap/spurt4
+	bounds: 1036, 1827, 55, 95
+	offsets: 1, 1, 57, 97
+	rotate: 90
+VFX/beartrap/spurt5
+	bounds: 153, 1841, 54, 110
+	offsets: 1, 1, 56, 112
+	rotate: 90
+VFX/beartrap/trap_triggered
+	bounds: 172, 28, 178, 148
+VFX/blood_n_viscera/particles/bone_piece_a
+	bounds: 914, 1891, 51, 63
+	offsets: 1, 1, 53, 65
+	rotate: 90
+VFX/blood_n_viscera/particles/bone_piece_c
+	bounds: 1496, 1998, 55, 44
+	offsets: 1, 1, 57, 46
+VFX/blood_n_viscera/particles/brain_particle_a
+	bounds: 6, 1512, 66, 65
+	offsets: 1, 1, 68, 67
+VFX/blood_n_viscera/particles/viscera_particle_a
+	bounds: 1773, 1621, 85, 62
+	offsets: 1, 1, 87, 64
+VFX/blood_n_viscera/particles/viscera_particle_b
+	bounds: 1585, 1941, 50, 64
+	offsets: 1, 1, 52, 66
+	rotate: 90
+VFX/blood_n_viscera/particles/visor_piece_a
+	bounds: 1217, 1885, 53, 57
+	offsets: 1, 1, 55, 59
+	rotate: 90
+VFX/blood_n_viscera/particles/visor_piece_b
+	bounds: 1426, 1883, 54, 56
+	offsets: 1, 1, 56, 58
+	rotate: 90
+VFX/explosion/Smoke1
+	bounds: 800, 1100, 80, 82
+	offsets: 1, 1, 82, 84
+	rotate: 90
+VFX/explosion/convert_smoke1
+	bounds: 948, 681, 132, 109
+	offsets: 1, 1, 134, 111
+VFX/explosion/convert_smoke2
+	bounds: 1420, 1253, 80, 74
+	offsets: 1, 1, 82, 76
+VFX/explosion/convert_smoke3
+	bounds: 1472, 990, 111, 86
+	offsets: 1, 1, 113, 88
+VFX/fart/SmallFartCould_A
+	bounds: 660, 1349, 83, 70
+	offsets: 1, 1, 85, 72
+VFX/fart/SmallFartCould_B
+	bounds: 1280, 1885, 53, 54
+	offsets: 1, 1, 55, 56
+	rotate: 90
+VFX/fart/fart0000
+	bounds: 1589, 988, 88, 87
+	offsets: 1, 1, 90, 89
+VFX/fart/fart0001
+	bounds: 1568, 534, 129, 120
+	offsets: 1, 1, 131, 122
+VFX/fart/fart0002
+	bounds: 1341, 127, 154, 146
+	offsets: 1, 1, 156, 148
+VFX/fire_burnup/ashes/ashes_1
+	bounds: 199, 710, 173, 107
+	offsets: 1, 1, 175, 109
+VFX/fire_burnup/ashes/ashes_2
+	bounds: 1376, 780, 163, 103
+	offsets: 1, 1, 165, 106
+VFX/fire_burnup/ashes/ashes_3
+	bounds: 6, 469, 136, 121
+	offsets: 1, 1, 138, 123
+VFX/fire_burnup/ashes/ashes_4
+	bounds: 898, 557, 118, 156
+	offsets: 1, 1, 120, 159
+	rotate: 90
+VFX/fire_burnup/ashes/ashes_5
+	bounds: 781, 685, 108, 161
+	offsets: 1, 1, 110, 163
+	rotate: 90
+VFX/fire_burnup/ashes/ashes_6
+	bounds: 1752, 654, 112, 181
+	offsets: 1, 1, 114, 183
+	rotate: 90
+VFX/fire_burnup/crew_blasted2
+	bounds: 492, 578, 114, 263
+	offsets: 1, 1, 116, 264
+	rotate: 90
+VFX/fire_burnup/crew_blasted3
+	bounds: 1100, 792, 101, 270
+	offsets: 1, 1, 103, 271
+	rotate: 90
+VFX/fire_burnup/crew_blasted4
+	bounds: 1138, 899, 87, 298
+	offsets: 1, 0, 89, 298
+	rotate: 90
+VFX/fire_burnup/crew_blasted5
+	bounds: 1488, 1882, 52, 286
+	offsets: 1, 1, 54, 288
+	rotate: 90
+VFX/frozen/crew_frozen_shatter
+	bounds: 1655, 1941, 64, 50
+	offsets: 1, 45, 292, 153
+VFX/frozen/crew_frozen_shatter2
+	bounds: 113, 1286, 86, 72
+	offsets: 126, 80, 292, 153
+VFX/frozen/crew_frozen_shatter3
+	bounds: 1147, 1946, 49, 76
+	offsets: 242, 30, 292, 153
+	rotate: 90
+VFX/frozen/crew_frozen_shatter4
+	bounds: 70, 1960, 57, 47
+	offsets: 100, 1, 292, 153
+VFX/generic/hit_spark_1
+	bounds: 378, 701, 124, 107
+	offsets: 10, 4, 136, 114
+VFX/generic/swipe_trail_1
+	bounds: 1703, 530, 118, 203
+	rotate: 90
+VFX/hair_on_fire/hair_fire_1
+	bounds: 6, 336, 122, 138
+	offsets: 1, 1, 124, 140
+	rotate: 90
+VFX/hair_on_fire/hair_fire_2
+	bounds: 626, 304, 126, 147
+	offsets: 1, 1, 128, 149
+	rotate: 90
+VFX/hair_on_fire/hair_fire_3
+	bounds: 150, 334, 124, 146
+	offsets: 1, 1, 126, 148
+	rotate: 90
+VFX/hair_on_fire/hair_fire_4
+	bounds: 1624, 403, 121, 153
+	offsets: 1, 1, 123, 155
+	rotate: 90
+VFX/head pop/exploded_head1
+	bounds: 584, 922, 98, 90
+	offsets: 1, 1, 100, 92
+VFX/head pop/exploded_head2
+	bounds: 514, 1110, 78, 100
+	offsets: 1, 1, 80, 102
+	rotate: 90
+VFX/head pop/pop_vfx
+	bounds: 794, 913, 140, 89
+	offsets: 1, 1, 143, 91
+VFX/losevote_angrycloud
+	bounds: 99, 1037, 92, 81
+	offsets: 1, 1, 94, 83
+VFX/rubble/dirt_divot
+	bounds: 228, 1957, 243, 46
+	offsets: 1, 1, 245, 48
+VFX/rubble/rubble1
+	bounds: 888, 1097, 116, 78
+	offsets: 1, 1, 118, 80
+VFX/rubble/rubble2
+	bounds: 114, 829, 101, 122
+	offsets: 1, 1, 103, 124
+	rotate: 90
+VFX/rubble/rubble3
+	bounds: 779, 299, 139, 126
+	offsets: 1, 1, 141, 128
+VFX/shocked/electric_3
+	bounds: 508, 698, 267, 105
+	offsets: 1, 1, 269, 107
+VFX/vomit/eaten_spine
+	bounds: 1240, 1088, 117, 79
+	offsets: 1, 1, 119, 81
+VFX/vomit/eaten_visor
+	bounds: 618, 1952, 93, 48
+	offsets: 1, 1, 95, 50
+VFX/vomit/puddle
+	bounds: 1725, 1940, 191, 50
+	offsets: 1, 1, 193, 52
+VFX/vomit/vomit stream 1
+	bounds: 920, 1264, 112, 72
+	offsets: 1, 1, 114, 74
+VFX/vomit/vomit stream 2
+	bounds: 1129, 1259, 112, 72
+	offsets: 1, 1, 114, 74
+VFX/vomit/vomit stream 3
+	bounds: 1506, 1250, 112, 74
+	offsets: 1, 1, 114, 76
+VFX/vomit/vomit stream_end1
+	bounds: 1800, 1755, 85, 58
+	offsets: 1, 1, 87, 60
+VFX/vomit/vomit stream_end2
+	bounds: 6, 1962, 58, 46
+	offsets: 1, 1, 60, 48
+VFX/water/bubbles
+	bounds: 134, 2011, 44, 31
+VFX/water/peak
+	bounds: 1060, 552, 119, 124
+	offsets: 1, 1, 121, 126
+	rotate: 90
+VFX/water/spray_1
+	bounds: 1008, 2001, 133, 41
+	offsets: 1, 2, 135, 44
+VFX/water/spray_2
+	bounds: 1147, 2001, 133, 41
+	offsets: 1, 1, 135, 43
+VFX/water/spray_3
+	bounds: 874, 2002, 128, 40
+	offsets: 1, 1, 130, 42
+VFX/water/sweat
+	bounds: 47, 2014, 28, 40
+	offsets: 1, 1, 30, 41
+	rotate: 90
+VFX/water/water_outline
+	bounds: 6, 1364, 285, 68
+	offsets: 1, 1, 287, 70
+VFX/water/water_outline top
+	bounds: 196, 1901, 285, 50
+	offsets: 1, 1, 287, 70
+VFX/water/water_shadow
+	bounds: 1613, 887, 259, 94
+VFX/water/water_wake
+	bounds: 1504, 1409, 116, 69
+	offsets: 1, 1, 118, 71
+bench
+	bounds: 1683, 987, 86, 108
+	offsets: 1, 1, 88, 110
+	rotate: 90
+crewmate/full pose/body_katana_bottom
+	bounds: 242, 823, 143, 101
+	offsets: 1, 1, 145, 103
+crewmate/full pose/body_katana_top_ground
+	bounds: 1086, 677, 137, 109
+	offsets: 1, 1, 139, 111
+crewmate/full pose/crew_bottomhalf
+	bounds: 361, 174, 142, 149
+	offsets: 1, 1, 144, 151
+	rotate: 90
+crewmate/full pose/crew_bottomhalf_floor
+	bounds: 1733, 249, 179, 132
+	offsets: 1, 1, 181, 134
+crewmate/full pose/crew_crushed
+	bounds: 6, 718, 187, 105
+	offsets: 1, 1, 189, 107
+crewmate/full pose/crewmate_exploded_bottom
+	bounds: 721, 149, 149, 144
+	offsets: 1, 1, 151, 146
+crewmate/full pose/crewmate_exploded_fallen
+	bounds: 924, 293, 158, 127
+	offsets: 1, 1, 160, 129
+crewmate/full pose/head
+	bounds: 1088, 283, 130, 179
+	offsets: 2, 2, 133, 182
+	rotate: 90
+crewmate/full pose/torsohalf
+	bounds: 1912, 514, 129, 134
+	offsets: 1, 2, 132, 137
+crewmate/hands/hand_L_L
+	bounds: 1878, 883, 100, 97
+	offsets: 1, 1, 102, 99
+crewmate/hands/hand_L_angryfist
+	bounds: 1293, 1558, 73, 64
+	offsets: 1, 1, 75, 66
+crewmate/hands/hand_L_backhurt
+	bounds: 455, 1776, 57, 80
+	offsets: 1, 1, 59, 82
+	rotate: 90
+crewmate/hands/hand_L_carry
+	bounds: 1891, 1754, 58, 72
+	offsets: 1, 1, 60, 74
+	rotate: 90
+crewmate/hands/hand_L_claw
+	bounds: 6, 1038, 81, 87
+	offsets: 1, 1, 83, 89
+	rotate: 90
+crewmate/hands/hand_L_clutch
+	bounds: 1695, 1622, 72, 62
+	offsets: 1, 1, 74, 64
+crewmate/hands/hand_L_fist
+	bounds: 1864, 1620, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate/hands/hand_L_flat
+	bounds: 1922, 1940, 100, 50
+	offsets: 1, 1, 102, 52
+crewmate/hands/hand_L_grab_bucket
+	bounds: 940, 907, 92, 93
+	offsets: 1, 1, 94, 95
+	rotate: 90
+crewmate/hands/hand_L_heartattack
+	bounds: 1626, 1407, 87, 69
+	offsets: 1, 1, 89, 71
+crewmate/hands/hand_L_hip
+	bounds: 1567, 1330, 75, 71
+	offsets: 1, 1, 77, 73
+crewmate/hands/hand_L_hold
+	bounds: 1719, 1406, 72, 69
+	offsets: 1, 1, 74, 71
+crewmate/hands/hand_L_holdprojectile
+	bounds: 399, 1024, 97, 82
+	offsets: 1, 1, 99, 84
+crewmate/hands/hand_L_inair
+	bounds: 461, 1196, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate/hands/hand_L_insane
+	bounds: 838, 1267, 73, 76
+	offsets: 1, 1, 75, 78
+	rotate: 90
+crewmate/hands/hand_L_point2
+	bounds: 610, 1428, 94, 68
+	offsets: 1, 1, 96, 70
+crewmate/hands/hand_L_reachout
+	bounds: 1944, 1620, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate/hands/hand_L_shock
+	bounds: 1038, 1263, 85, 73
+	offsets: 1, 2, 87, 76
+crewmate/hands/hand_L_shock2
+	bounds: 927, 1565, 89, 63
+	offsets: 1, 1, 91, 65
+crewmate/hands/hand_L_throw
+	bounds: 541, 1773, 87, 57
+	offsets: 1, 1, 89, 59
+crewmate/hands/hand_L_throwdown
+	bounds: 1018, 1492, 64, 79
+	offsets: 1, 1, 66, 81
+	rotate: 90
+crewmate/hands/hand_L_wave
+	bounds: 1797, 987, 86, 92
+	offsets: 1, 1, 88, 93
+	rotate: 90
+crewmate/hands/hand_L_wave2
+	bounds: 502, 1021, 83, 96
+	offsets: 1, 1, 85, 98
+	rotate: 90
+crewmate/hands/hand_L_wave3
+	bounds: 1154, 1090, 82, 80
+	offsets: 1, 1, 84, 82
+	rotate: 90
+crewmate/hands/hand_R_fist
+	bounds: 259, 1648, 69, 61
+	offsets: 1, 1, 71, 63
+crewmate/hands/hand_R_fist_4
+	bounds: 1624, 1249, 74, 74
+	offsets: 1, 1, 76, 76
+crewmate/hands/hand_R_fist_angry
+	bounds: 983, 1889, 68, 52
+	offsets: 1, 1, 70, 54
+crewmate/hands/hand_R_flat
+	bounds: 1780, 1881, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate/hands/hand_R_gun
+	bounds: 710, 1425, 89, 68
+	offsets: 1, 1, 91, 70
+crewmate/hands/hand_R_hip
+	bounds: 6, 1439, 68, 67
+	offsets: 1, 1, 70, 69
+crewmate/hands/hand_R_hold
+	bounds: 647, 1190, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate/hands/hand_R_inair
+	bounds: 1704, 1248, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate/hands/hand_R_insane
+	bounds: 205, 1286, 74, 72
+	offsets: 1, 1, 77, 74
+crewmate/hands/hand_R_point
+	bounds: 1454, 1484, 86, 65
+	offsets: 1, 1, 88, 67
+crewmate/hands/hand_R_point2
+	bounds: 1195, 1559, 92, 63
+	offsets: 1, 1, 94, 65
+crewmate/hands/hand_R_reach
+	bounds: 620, 1106, 84, 78
+	offsets: 1, 1, 86, 80
+crewmate/hands/hand_R_reachout
+	bounds: 285, 1280, 87, 72
+	offsets: 1, 1, 89, 74
+crewmate/hands/hand_R_scared
+	bounds: 1418, 1170, 77, 81
+	offsets: 1, 1, 79, 83
+	rotate: 90
+crewmate/hands/hand_R_slap_down
+	bounds: 335, 1714, 59, 83
+	offsets: 1, 1, 62, 86
+	rotate: 90
+crewmate/hands/hand_R_slap_up
+	bounds: 805, 1423, 68, 79
+	offsets: 2, 1, 71, 80
+	rotate: 90
+crewmate/hands/hand_R_splayed
+	bounds: 1137, 1826, 71, 56
+	offsets: 1, 1, 73, 58
+crewmate/hands/hand_R_throw
+	bounds: 1791, 1247, 83, 74
+	offsets: 1, 1, 85, 76
+crewmate/hands/hand_R_walkingstick
+	bounds: 1557, 1691, 72, 60
+	offsets: 1, 1, 74, 62
+crewmate/hands/hand_R_wary2
+	bounds: 80, 1439, 67, 82
+	offsets: 1, 1, 69, 83
+	rotate: 90
+crewmate/hands/hand_R_wave
+	bounds: 306, 1027, 83, 87
+	offsets: 1, 1, 85, 89
+	rotate: 90
+crewmate/mouths/KissyLips
+	bounds: 717, 1950, 50, 56
+	offsets: 1, 1, 52, 58
+	rotate: 90
+crewmate/mouths/Tongue
+	bounds: 424, 1711, 97, 59
+	offsets: 1, 1, 99, 61
+crewmate/mouths/mouth_closed
+	bounds: 1286, 1999, 73, 43
+crewmate/mouths/mouth_open
+	bounds: 779, 1950, 73, 48
+crewmate/mouths/mouth_puff
+	bounds: 1229, 1944, 99, 49
+crewmate/mouths/mouth_vomit
+	bounds: 1214, 1823, 66, 56
+crewmate/run/leg_L_run1
+	bounds: 634, 1771, 81, 57
+	offsets: 1, 1, 83, 59
+crewmate/run/leg_L_run2
+	bounds: 749, 1347, 95, 70
+	offsets: 1, 1, 97, 72
+crewmate/run/leg_L_run3
+	bounds: 1286, 1823, 62, 56
+	offsets: 1, 1, 64, 58
+crewmate/run/leg_L_run4
+	bounds: 1557, 1997, 64, 45
+	offsets: 1, 1, 66, 47
+crewmate/run/leg_R_run1
+	bounds: 527, 1708, 78, 59
+	offsets: 1, 1, 80, 61
+crewmate/run/leg_R_run2
+	bounds: 6, 1904, 78, 50
+	offsets: 1, 1, 80, 52
+crewmate/run/leg_R_run3
+	bounds: 6, 1844, 74, 54
+	offsets: 1, 1, 76, 56
+crewmate/run/leg_R_run4
+	bounds: 86, 1843, 54, 61
+	offsets: 1, 1, 56, 62
+	rotate: 90
+crewmate/search/body
+	bounds: 6, 596, 116, 156
+	offsets: 1, 1, 118, 158
+	rotate: 90
+crewmate/search/pack
+	bounds: 197, 1030, 81, 103
+	offsets: 1, 1, 83, 105
+	rotate: 90
+crewmate/shadow
+	bounds: 380, 2009, 136, 33
+	offsets: 1, 1, 138, 35
+crewmate/stand/body_stand
+	bounds: 148, 464, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/body_stand
+	bounds: 148, 464, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate/stand/hat_attach
+	bounds: 6, 2041, 1, 1
+crewmate/stand/leg_L_stand_M
+	bounds: 721, 1771, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+crewmate/stand/leg_R_stand_M
+	bounds: 611, 1706, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/eren/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/gojo/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/goku/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/luffy/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/naruto/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/ssj3/stand/pack
+	bounds: 1685, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/eren/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/goku/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/ichigo/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/luffy/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/naruto/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/saitama/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+skins/ssj3/stand/visor
+	bounds: 1101, 1562, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_angry2
+	bounds: 1461, 1555, 97, 63
+	offsets: 1, 1, 99, 65
+crewmate/visors/visor_angry3
+	bounds: 985, 1181, 96, 76
+	offsets: 1, 1, 98, 78
+crewmate/visors/visor_begging_2
+	bounds: 1501, 114, 146, 173
+	offsets: 75, 0, 221, 173
+	rotate: 90
+crewmate/visors/visor_broken2
+	bounds: 1564, 1555, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_closed
+	bounds: 1658, 1553, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_cold
+	bounds: 133, 1959, 89, 46
+	offsets: 1, 1, 91, 48
+crewmate/visors/visor_constipated
+	bounds: 1505, 1168, 97, 76
+	offsets: 1, 1, 99, 78
+crewmate/visors/visor_cracked
+	bounds: 1752, 1552, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_cracked2
+	bounds: 700, 1706, 87, 59
+	offsets: 1, 1, 89, 61
+crewmate/visors/visor_cry
+	bounds: 378, 1279, 96, 72
+	offsets: 1, 1, 98, 74
+crewmate/visors/visor_destroyed
+	bounds: 1846, 1551, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_disgust
+	bounds: 141, 1715, 94, 58
+	offsets: 1, 1, 96, 60
+crewmate/visors/visor_drained
+	bounds: 1880, 1247, 104, 74
+	offsets: 1, 1, 106, 76
+crewmate/visors/visor_eyelid
+	bounds: 1940, 1551, 92, 63
+	offsets: 1, 1, 102, 65
+crewmate/visors/visor_flinch
+	bounds: 1704, 1165, 94, 76
+	offsets: 1, 1, 96, 78
+crewmate/visors/visor_happy
+	bounds: 687, 1639, 96, 61
+	offsets: 1, 1, 98, 63
+crewmate/visors/visor_joke
+	bounds: 850, 1346, 92, 70
+	offsets: 1, 1, 94, 72
+crewmate/visors/visor_joke2
+	bounds: 1608, 1167, 90, 76
+	offsets: 1, 1, 92, 78
+crewmate/visors/visor_sad
+	bounds: 6, 1207, 94, 74
+	offsets: 1, 1, 96, 76
+crewmate/visors/visor_sad2
+	bounds: 1797, 1405, 97, 69
+	offsets: 1, 1, 99, 71
+crewmate/visors/visor_sad2_blink1
+	bounds: 1900, 1404, 97, 69
+	offsets: 1, 1, 99, 71
+crewmate/visors/visor_sad2_blink2
+	bounds: 297, 1358, 97, 69
+	offsets: 1, 1, 99, 71
+crewmate/visors/visor_scared
+	bounds: 363, 579, 123, 116
+	offsets: 1, 1, 125, 118
+crewmate/visors/visor_squint
+	bounds: 728, 1011, 91, 83
+	offsets: 1, 1, 93, 85
+crewmate/visors/visor_squint2
+	bounds: 84, 1581, 98, 62
+	offsets: 1, 1, 100, 64
+crewmate/visors/visor_squint3
+	bounds: 1546, 1484, 90, 65
+	offsets: 1, 1, 92, 67
+crewmate/visors/visor_squinting
+	bounds: 78, 1512, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_squinting_blink
+	bounds: 172, 1511, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_strain
+	bounds: 391, 819, 102, 105
+	offsets: 1, 1, 104, 106
+	rotate: 90
+crewmate/visors/visor_weary
+	bounds: 443, 1505, 107, 63
+	offsets: 1, 1, 109, 65
+crewmate/visors/visor_worry
+	bounds: 825, 1008, 116, 83
+	offsets: 1, 1, 118, 87
+crewmate_twochsia/hands/hand_L_angryfist
+	bounds: 845, 1497, 73, 64
+	offsets: 1, 1, 75, 66
+crewmate_twochsia/hands/hand_L_backhurt
+	bounds: 795, 1769, 57, 80
+	offsets: 1, 1, 59, 82
+	rotate: 90
+crewmate_twochsia/hands/hand_L_clutch
+	bounds: 6, 1583, 72, 62
+	offsets: 1, 1, 74, 64
+crewmate_twochsia/hands/hand_L_fist
+	bounds: 188, 1580, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate_twochsia/hands/hand_L_flat
+	bounds: 90, 1903, 100, 50
+	offsets: 1, 1, 102, 52
+crewmate_twochsia/hands/hand_L_grab_bucket
+	bounds: 1039, 907, 92, 93
+	offsets: 1, 1, 94, 95
+	rotate: 90
+crewmate_twochsia/hands/hand_L_grip
+	bounds: 890, 1422, 79, 68
+	offsets: 1, 1, 81, 70
+crewmate_twochsia/hands/hand_L_gun
+	bounds: 168, 1438, 79, 67
+	offsets: 1, 1, 81, 69
+crewmate_twochsia/hands/hand_L_heartattack
+	bounds: 400, 1357, 87, 69
+	offsets: 1, 1, 89, 71
+crewmate_twochsia/hands/hand_L_hip
+	bounds: 1648, 1329, 75, 71
+	offsets: 1, 1, 77, 73
+crewmate_twochsia/hands/hand_L_hold
+	bounds: 493, 1355, 72, 69
+	offsets: 1, 1, 74, 71
+crewmate_twochsia/hands/hand_L_inair
+	bounds: 730, 1188, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate_twochsia/hands/hand_L_insane
+	bounds: 1247, 1256, 73, 76
+	offsets: 1, 1, 75, 78
+	rotate: 90
+crewmate_twochsia/hands/hand_L_reachout
+	bounds: 268, 1580, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate_twochsia/hands/hand_L_shock
+	bounds: 1329, 1255, 85, 73
+	offsets: 1, 2, 87, 76
+crewmate_twochsia/hands/hand_L_throw
+	bounds: 1029, 1764, 87, 57
+	offsets: 1, 1, 89, 59
+crewmate_twochsia/hands/hand_L_throwdown
+	bounds: 1103, 1492, 64, 79
+	offsets: 1, 1, 66, 81
+	rotate: 90
+crewmate_twochsia/hands/hand_L_wave
+	bounds: 1895, 986, 86, 92
+	offsets: 1, 1, 88, 93
+	rotate: 90
+crewmate_twochsia/hands/hand_R_fist
+	bounds: 789, 1637, 69, 61
+	offsets: 1, 1, 71, 63
+crewmate_twochsia/hands/hand_R_fist_4
+	bounds: 106, 1206, 74, 74
+	offsets: 1, 1, 76, 76
+crewmate_twochsia/hands/hand_R_fist_angry
+	bounds: 1057, 1889, 68, 52
+	offsets: 1, 1, 70, 54
+crewmate_twochsia/hands/hand_R_flat
+	bounds: 1881, 1881, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate_twochsia/hands/hand_R_gun
+	bounds: 975, 1418, 89, 68
+	offsets: 1, 1, 91, 70
+crewmate_twochsia/hands/hand_R_hip
+	bounds: 253, 1438, 68, 67
+	offsets: 1, 1, 70, 69
+crewmate_twochsia/hands/hand_R_hold
+	bounds: 816, 1186, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate_twochsia/hands/hand_R_inair
+	bounds: 186, 1206, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate_twochsia/hands/hand_R_insane
+	bounds: 480, 1277, 74, 72
+	offsets: 1, 1, 77, 74
+crewmate_twochsia/hands/hand_R_point
+	bounds: 1642, 1482, 86, 65
+	offsets: 1, 1, 88, 67
+crewmate_twochsia/hands/hand_R_reach
+	bounds: 710, 1104, 84, 78
+	offsets: 1, 1, 86, 80
+crewmate_twochsia/hands/hand_R_reachout
+	bounds: 560, 1275, 87, 72
+	offsets: 1, 1, 89, 74
+crewmate_twochsia/hands/hand_R_slap_down
+	bounds: 1027, 1699, 59, 83
+	offsets: 1, 1, 62, 86
+	rotate: 90
+crewmate_twochsia/hands/hand_R_slap_up
+	bounds: 1070, 1418, 68, 79
+	offsets: 2, 1, 71, 80
+	rotate: 90
+crewmate_twochsia/hands/hand_R_supportgun
+	bounds: 1122, 1763, 76, 57
+	offsets: 1, 1, 78, 59
+crewmate_twochsia/hands/hand_R_throw
+	bounds: 273, 1200, 83, 74
+	offsets: 1, 1, 85, 76
+crewmate_twochsia/hands/hand_R_walkingstick
+	bounds: 1635, 1691, 72, 60
+	offsets: 1, 1, 74, 62
+crewmate_twochsia/hands/hand_R_wave
+	bounds: 947, 1005, 83, 87
+	offsets: 1, 1, 85, 89
+	rotate: 90
+crewmate_twochsia/mouths/mouth_closed
+	bounds: 1365, 1999, 73, 43
+crewmate_twochsia/mouths/mouth_open
+	bounds: 858, 1948, 73, 48
+crewmate_twochsia/mouths/mouth_puff
+	bounds: 1334, 1944, 99, 49
+crewmate_twochsia/mouths/mouth_vomit
+	bounds: 1354, 1823, 66, 56
+crewmate_twochsia/run/leg_L_run1
+	bounds: 1204, 1760, 81, 57
+	offsets: 1, 1, 83, 59
+crewmate_twochsia/run/leg_L_run2
+	bounds: 948, 1342, 95, 70
+	offsets: 1, 1, 97, 72
+crewmate_twochsia/run/leg_L_run3
+	bounds: 1426, 1820, 62, 56
+	offsets: 1, 1, 64, 58
+crewmate_twochsia/run/leg_L_run4
+	bounds: 1627, 1997, 64, 45
+	offsets: 1, 1, 66, 47
+crewmate_twochsia/run/leg_R_run1
+	bounds: 793, 1704, 78, 59
+	offsets: 1, 1, 80, 61
+crewmate_twochsia/run/leg_R_run2
+	bounds: 487, 1899, 78, 50
+	offsets: 1, 1, 80, 52
+crewmate_twochsia/run/leg_R_run3
+	bounds: 269, 1841, 74, 54
+	offsets: 1, 1, 76, 56
+crewmate_twochsia/run/leg_R_run4
+	bounds: 349, 1841, 54, 61
+	offsets: 1, 1, 56, 62
+	rotate: 90
+crewmate_twochsia/stand/body_stand
+	bounds: 312, 453, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate_twochsia/stand/leg_L_stand_M
+	bounds: 881, 1768, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+crewmate_twochsia/stand/leg_R_stand_M
+	bounds: 1204, 1695, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate_twochsia/stand/pack
+	bounds: 1809, 1079, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate_twochsia/visors/visor_angry2
+	bounds: 266, 1511, 97, 63
+	offsets: 1, 1, 99, 65
+crewmate_twochsia/visors/visor_angry3
+	bounds: 1804, 1165, 96, 76
+	offsets: 1, 1, 98, 78
+crewmate_twochsia/visors/visor_closed
+	bounds: 556, 1503, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate_twochsia/visors/visor_eyelid
+	bounds: 650, 1502, 92, 63
+	offsets: 1, 1, 102, 65
+crewmate_twochsia/visors/visor_flinch
+	bounds: 1906, 1165, 94, 76
+	offsets: 1, 1, 96, 78
+crewmate_twochsia/visors/visor_squint3
+	bounds: 1734, 1481, 90, 65
+	offsets: 1, 1, 92, 67
+crewmate_twochsia/visors/visor_strain
+	bounds: 502, 814, 102, 105
+	offsets: 1, 1, 104, 106
+	rotate: 90
+onigiri/full_onigiri
+	bounds: 871, 799, 109, 102
+	offsets: 1, 1, 111, 104
+onigiri/half_onigiri
+	bounds: 688, 914, 91, 100
+	offsets: 1, 1, 93, 101
+	rotate: 90
+onigiri/rice_piece_1
+	bounds: 13, 2016, 26, 28
+	offsets: 1, 1, 28, 30
+	rotate: 90
+onigiri/rice_piece_2
+	bounds: 93, 2013, 29, 35
+	offsets: 1, 1, 31, 37
+	rotate: 90
+onigiri/rice_piece_3
+	bounds: 522, 2009, 33, 42
+	offsets: 1, 1, 35, 44
+	rotate: 90
+projectiles/grenade
+	bounds: 6, 944, 87, 92
+	offsets: 1, 1, 89, 94
+	rotate: 90
+props/flame
+	bounds: 184, 2011, 31, 48
+	offsets: 1, 1, 33, 49
+	rotate: 90
+props/lighter
+	bounds: 211, 1117, 98, 77
+	offsets: 1, 1, 100, 79
+ramen_bowl/back_noodle_bowl
+	bounds: 1869, 1688, 151, 60
+	offsets: 1, 1, 153, 62
+ramen_bowl/bowl_hand
+	bounds: 1545, 778, 165, 103
+	offsets: 1, 1, 167, 105
+ramen_bowl/front_noodle_hand
+	bounds: 1442, 889, 165, 93
+	offsets: 1, 1, 167, 95
+saliva_particle_a
+	bounds: 829, 2004, 39, 38
+	offsets: 1, 1, 41, 40
+saliva_particle_b
+	bounds: 570, 2008, 49, 34
+	offsets: 1, 1, 51, 36
+saliva_particle_c
+	bounds: 1444, 1999, 46, 43
+	offsets: 1, 1, 48, 45
+search/items/item1
+	bounds: 1969, 1754, 72, 58
+	offsets: 1, 1, 74, 60
+search/shine_finditem
+	bounds: 356, 17, 151, 151
+skins/eren/run/leg_L_run1
+	bounds: 1291, 1760, 84, 57
+	offsets: 1, 1, 86, 59
+skins/eren/run/leg_L_run2
+	bounds: 1150, 1337, 102, 70
+	offsets: 1, 1, 104, 72
+skins/eren/run/leg_L_run3
+	bounds: 1494, 1820, 68, 56
+	offsets: 1, 1, 70, 58
+skins/eren/run/leg_L_run4
+	bounds: 937, 1948, 64, 48
+	offsets: 1, 1, 66, 50
+skins/eren/run/leg_R_run1
+	bounds: 1116, 1698, 82, 59
+	offsets: 1, 1, 84, 61
+skins/eren/run/leg_R_run2
+	bounds: 571, 1896, 82, 50
+	offsets: 1, 1, 84, 52
+skins/eren/run/leg_R_run3
+	bounds: 483, 1839, 74, 54
+	offsets: 1, 1, 76, 56
+skins/eren/run/leg_R_run4
+	bounds: 877, 1703, 59, 60
+	offsets: 1, 1, 61, 62
+	rotate: 90
+skins/eren/stand/body_stand
+	bounds: 476, 452, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/eren/stand/hair
+	bounds: 300, 930, 139, 88
+	offsets: 1, 1, 141, 90
+skins/eren/stand/leg_L_stand_M
+	bounds: 371, 1577, 62, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+skins/eren/stand/leg_R_stand_M
+	bounds: 1780, 1689, 60, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+skins/gojo/run/leg_L_run1
+	bounds: 1381, 1757, 82, 57
+	offsets: 1, 1, 84, 59
+skins/gojo/run/leg_L_run2
+	bounds: 1258, 1335, 101, 70
+	offsets: 1, 1, 103, 72
+skins/gojo/run/leg_L_run3
+	bounds: 1568, 1820, 67, 56
+	offsets: 1, 1, 69, 58
+skins/gojo/run/leg_L_run4
+	bounds: 1007, 1947, 64, 48
+	offsets: 1, 1, 66, 50
+skins/gojo/run/leg_R_run1
+	bounds: 1293, 1695, 81, 59
+	offsets: 1, 1, 83, 61
+skins/gojo/run/leg_R_run2
+	bounds: 659, 1894, 81, 50
+	offsets: 1, 1, 83, 52
+skins/gojo/run/leg_R_run3
+	bounds: 563, 1836, 74, 54
+	offsets: 1, 1, 76, 56
+skins/gojo/run/leg_R_run4
+	bounds: 1713, 1690, 61, 60
+	offsets: 1, 1, 63, 62
+skins/gojo/stand/body_skin
+	bounds: 876, 142, 145, 149
+	offsets: 67, 81, 284, 301
+	rotate: 90
+skins/gojo/stand/body_stand
+	bounds: 640, 436, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/gojo/stand/hair
+	bounds: 302, 323, 157, 124
+	offsets: 1, 1, 159, 126
+skins/gojo/stand/leg_L_stand_M
+	bounds: 445, 1574, 62, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+skins/gojo/stand/leg_R_stand_M
+	bounds: 6, 1651, 60, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+skins/gojo/stand/visor
+	bounds: 748, 1499, 91, 63
+	offsets: 1, 1, 93, 65
+skins/goku/run/leg_L_run1
+	bounds: 1188, 1489, 89, 64
+	offsets: 1, 1, 91, 66
+skins/ssj3/run/leg_L_run1
+	bounds: 1188, 1489, 89, 64
+	offsets: 1, 1, 91, 66
+skins/goku/run/leg_L_run2
+	bounds: 1729, 1328, 101, 71
+	offsets: 1, 1, 103, 73
+skins/ssj3/run/leg_L_run2
+	bounds: 1729, 1328, 101, 71
+	offsets: 1, 1, 103, 73
+skins/goku/run/leg_L_run3
+	bounds: 1641, 1820, 65, 56
+	offsets: 1, 1, 67, 58
+skins/ssj3/run/leg_L_run3
+	bounds: 1641, 1820, 65, 56
+	offsets: 1, 1, 67, 58
+skins/goku/run/leg_L_run4
+	bounds: 1439, 1943, 65, 49
+	offsets: 1, 1, 67, 51
+skins/ssj3/run/leg_L_run4
+	bounds: 1439, 1943, 65, 49
+	offsets: 1, 1, 67, 51
+skins/goku/run/leg_R_run1
+	bounds: 936, 1634, 82, 61
+	offsets: 1, 1, 84, 63
+skins/ssj3/run/leg_R_run1
+	bounds: 936, 1634, 82, 61
+	offsets: 1, 1, 84, 63
+skins/goku/run/leg_R_run2
+	bounds: 1340, 1885, 80, 53
+	offsets: 1, 1, 82, 55
+skins/ssj3/run/leg_R_run2
+	bounds: 1340, 1885, 80, 53
+	offsets: 1, 1, 82, 55
+skins/goku/run/leg_R_run3
+	bounds: 1469, 1757, 76, 57
+	offsets: 1, 1, 78, 59
+skins/ssj3/run/leg_R_run3
+	bounds: 1469, 1757, 76, 57
+	offsets: 1, 1, 78, 59
+skins/goku/run/leg_R_run4
+	bounds: 6, 1718, 58, 62
+	offsets: 1, 1, 60, 64
+	rotate: 90
+skins/ssj3/run/leg_R_run4
+	bounds: 6, 1718, 58, 62
+	offsets: 1, 1, 60, 64
+	rotate: 90
+skins/goku/stand/body_stand
+	bounds: 804, 431, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/ssj3/stand/body_stand
+	bounds: 804, 431, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/goku/stand/hair
+	bounds: 1680, 96, 231, 147
+	offsets: 1, 1, 233, 149
+skins/goku/stand/hair_front
+	bounds: 1922, 1479, 109, 66
+	offsets: 1, 1, 111, 68
+skins/goku/stand/leg_L_stand_M
+	bounds: 1155, 1415, 68, 68
+	offsets: 33, 14, 135, 114
+skins/ssj3/stand/leg_L_stand_M
+	bounds: 1155, 1415, 68, 68
+	offsets: 33, 14, 135, 114
+skins/goku/stand/leg_R_stand_M
+	bounds: 571, 1353, 69, 83
+	offsets: 43, 28, 157, 144
+	rotate: 90
+skins/ssj3/stand/leg_R_stand_M
+	bounds: 571, 1353, 69, 83
+	offsets: 43, 28, 157, 144
+	rotate: 90
+skins/ichigo/run/leg_L_run1
+	bounds: 1283, 1487, 81, 65
+	offsets: 1, 1, 83, 67
+skins/ichigo/run/leg_L_run2
+	bounds: 1049, 1342, 95, 70
+	offsets: 1, 1, 97, 72
+skins/ichigo/run/leg_L_run3
+	bounds: 1780, 1819, 67, 56
+	offsets: 1, 1, 69, 58
+skins/ichigo/run/leg_L_run4
+	bounds: 1853, 1819, 64, 56
+	offsets: 1, 1, 66, 58
+skins/ichigo/run/leg_R_run1
+	bounds: 1024, 1632, 78, 61
+	offsets: 1, 1, 80, 63
+skins/ichigo/run/leg_R_run2
+	bounds: 95, 1649, 78, 60
+	offsets: 1, 1, 80, 62
+skins/ichigo/run/leg_R_run3
+	bounds: 179, 1649, 74, 60
+	offsets: 1, 1, 76, 62
+skins/ichigo/run/leg_R_run4
+	bounds: 74, 1717, 58, 61
+	offsets: 1, 1, 60, 62
+	rotate: 90
+skins/ichigo/stand/body_stand
+	bounds: 968, 426, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/ichigo/stand/hair
+	bounds: 1370, 661, 166, 113
+	offsets: 1, 1, 168, 115
+skins/ichigo/stand/leg_L_stand_M
+	bounds: 1229, 1413, 73, 68
+	offsets: 30, 14, 135, 114
+skins/ichigo/stand/leg_R_stand_M
+	bounds: 653, 1271, 72, 83
+	offsets: 43, 28, 157, 144
+	rotate: 90
+skins/ichigo/stand/pack
+	bounds: 465, 322, 124, 155
+	offsets: 42, 33, 197, 191
+	rotate: 90
+skins/luffy/run/leg_L_run1
+	bounds: 1108, 1631, 84, 61
+	offsets: 1, 1, 86, 63
+skins/luffy/run/leg_L_run2
+	bounds: 1836, 1327, 96, 71
+	offsets: 1, 1, 98, 73
+skins/luffy/run/leg_L_run3
+	bounds: 1923, 1818, 65, 56
+	offsets: 1, 1, 67, 58
+skins/luffy/run/leg_L_run4
+	bounds: 1077, 1947, 64, 48
+	offsets: 1, 1, 66, 50
+skins/luffy/run/leg_R_run1
+	bounds: 334, 1648, 80, 60
+	offsets: 1, 1, 82, 62
+skins/luffy/run/leg_R_run2
+	bounds: 643, 1834, 79, 54
+	offsets: 1, 1, 81, 56
+skins/luffy/run/leg_R_run3
+	bounds: 150, 1779, 75, 56
+	offsets: 1, 1, 77, 58
+skins/luffy/run/leg_R_run4
+	bounds: 416, 1841, 54, 61
+	offsets: 1, 1, 56, 63
+	rotate: 90
+skins/luffy/stand/body_stand
+	bounds: 1132, 419, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/luffy/stand/hair
+	bounds: 1716, 777, 155, 104
+	offsets: 1, 1, 157, 106
+skins/luffy/stand/hat
+	bounds: 1358, 538, 204, 116
+	offsets: 1, 1, 206, 118
+skins/luffy/stand/hat_front
+	bounds: 1542, 660, 204, 111
+	offsets: 1, 1, 206, 113
+skins/luffy/stand/leg_L_stand_M
+	bounds: 853, 1567, 63, 68
+	offsets: 36, 14, 135, 114
+	rotate: 90
+skins/luffy/stand/leg_R_stand_M
+	bounds: 1372, 1556, 63, 83
+	offsets: 46, 28, 157, 144
+	rotate: 90
+skins/naruto/run/leg_L_run1
+	bounds: 1551, 1757, 81, 57
+	offsets: 1, 1, 83, 59
+skins/naruto/run/leg_L_run2
+	bounds: 1365, 1334, 95, 70
+	offsets: 1, 1, 97, 72
+skins/naruto/run/leg_L_run3
+	bounds: 6, 1782, 63, 56
+	offsets: 1, 1, 65, 58
+skins/naruto/run/leg_L_run4
+	bounds: 548, 1955, 64, 47
+	offsets: 1, 1, 66, 49
+skins/naruto/run/leg_R_run1
+	bounds: 943, 1701, 78, 59
+	offsets: 1, 1, 80, 61
+skins/naruto/run/leg_R_run2
+	bounds: 746, 1894, 78, 50
+	offsets: 1, 1, 80, 52
+skins/naruto/run/leg_R_run3
+	bounds: 728, 1834, 74, 54
+	offsets: 1, 1, 76, 56
+skins/naruto/run/leg_R_run4
+	bounds: 1982, 1880, 54, 60
+	offsets: 1, 1, 56, 62
+	rotate: 90
+skins/naruto/stand/body_skin
+	bounds: 1031, 132, 145, 149
+	offsets: 67, 81, 284, 301
+	rotate: 90
+skins/naruto/stand/body_stand
+	bounds: 1296, 412, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/naruto/stand/hair
+	bounds: 6, 194, 177, 134
+	offsets: 1, 1, 179, 136
+skins/naruto/stand/leg_L_stand_M
+	bounds: 591, 1572, 62, 68
+	offsets: 35, 14, 135, 114
+	rotate: 90
+skins/naruto/stand/leg_R_stand_M
+	bounds: 1198, 1628, 61, 83
+	offsets: 47, 28, 157, 144
+	rotate: 90
+skins/red/run/leg_L_run1
+	bounds: 1638, 1757, 81, 57
+	offsets: 1, 1, 83, 59
+skins/red/run/leg_L_run2
+	bounds: 1466, 1333, 95, 70
+	offsets: 1, 1, 97, 72
+skins/red/run/leg_L_run3
+	bounds: 1712, 1820, 62, 56
+	offsets: 1, 1, 64, 58
+skins/red/run/leg_L_run4
+	bounds: 1697, 1997, 64, 45
+	offsets: 1, 1, 66, 47
+skins/red/run/leg_R_run1
+	bounds: 1380, 1692, 78, 59
+	offsets: 1, 1, 80, 61
+skins/red/run/leg_R_run2
+	bounds: 830, 1892, 78, 50
+	offsets: 1, 1, 80, 52
+skins/red/run/leg_R_run3
+	bounds: 808, 1832, 74, 54
+	offsets: 1, 1, 76, 56
+skins/red/run/leg_R_run4
+	bounds: 888, 1831, 54, 61
+	offsets: 1, 1, 56, 62
+	rotate: 90
+skins/red/stand/Hat
+	bounds: 445, 927, 133, 88
+	offsets: 1, 1, 135, 90
+skins/red/stand/body_skin
+	bounds: 6, 41, 147, 160
+	offsets: 67, 70, 284, 301
+	rotate: 90
+skins/red/stand/leg_L_stand_M
+	bounds: 955, 1766, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+skins/red/stand/leg_R_stand_M
+	bounds: 420, 1645, 60, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+skins/red/stand/pack
+	bounds: 604, 1018, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_L
+	bounds: 6, 837, 99, 102
+	offsets: 1, 1, 101, 104
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_angryfist
+	bounds: 327, 1433, 73, 67
+	offsets: 1, 1, 75, 69
+skins/sailor moon/hands/hands/hand_L_carry
+	bounds: 1370, 1485, 65, 78
+	offsets: 1, 1, 67, 80
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_claw
+	bounds: 104, 942, 89, 87
+	offsets: 1, 1, 91, 89
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_fist
+	bounds: 1938, 1327, 74, 71
+	offsets: 1, 1, 76, 73
+skins/sailor moon/hands/hands/hand_L_holdprojectile
+	bounds: 197, 936, 97, 88
+	offsets: 1, 1, 99, 90
+skins/sailor moon/hands/hands/hand_L_inair
+	bounds: 1240, 1174, 83, 76
+	offsets: 1, 1, 85, 78
+skins/sailor moon/hands/hands/hand_L_point2
+	bounds: 406, 1432, 101, 67
+	offsets: 1, 1, 103, 69
+skins/sailor moon/hands/hands/hand_L_shock2
+	bounds: 742, 1269, 90, 72
+	offsets: 1, 1, 92, 74
+skins/sailor moon/hands/hands/hand_L_wave
+	bounds: 1247, 997, 85, 98
+	offsets: 1, 1, 88, 100
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_wave2
+	bounds: 1040, 1005, 83, 102
+	offsets: 1, 1, 85, 104
+	rotate: 90
+skins/sailor moon/hands/hands/hand_L_wave3
+	bounds: 1592, 1081, 87, 80
+	offsets: 1, 1, 89, 82
+skins/sailor moon/hands/hands/hand_R_fist_angry
+	bounds: 1725, 1756, 69, 57
+	offsets: 1, 1, 71, 59
+skins/sailor moon/hands/hands/hand_R_hold
+	bounds: 315, 1116, 82, 77
+	offsets: 1, 1, 84, 79
+skins/sailor moon/hands/hands/hand_R_inair
+	bounds: 1329, 1173, 83, 76
+	offsets: 1, 1, 85, 78
+skins/sailor moon/hands/hands/hand_R_point
+	bounds: 1308, 1411, 93, 68
+	offsets: 1, 1, 95, 70
+skins/sailor moon/hands/hands/hand_R_point2
+	bounds: 665, 1571, 99, 62
+	offsets: 1, 1, 102, 64
+skins/sailor moon/hands/hands/hand_R_scared
+	bounds: 6, 1125, 76, 88
+	offsets: 1, 1, 78, 90
+	rotate: 90
+skins/sailor moon/hands/hands/hand_R_splayed
+	bounds: 509, 1642, 77, 60
+	offsets: 1, 1, 79, 62
+skins/sailor moon/hands/hands/hand_R_throw
+	bounds: 362, 1199, 93, 74
+	offsets: 1, 1, 95, 76
+skins/sailor moon/hands/hands/hand_R_wary2
+	bounds: 1407, 1410, 68, 91
+	offsets: 1, 1, 70, 93
+	rotate: 90
+skins/sailor moon/hands/hands/hand_R_wave
+	bounds: 1148, 999, 83, 93
+	offsets: 1, 1, 85, 95
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/run/leg_L_run1
+	bounds: 513, 1430, 91, 67
+	offsets: 1, 1, 93, 69
+skins/sailor moon/sailor_moon_skin/run/leg_L_run2
+	bounds: 100, 1124, 105, 76
+	offsets: 1, 1, 107, 78
+skins/sailor moon/sailor_moon_skin/run/leg_L_run3
+	bounds: 519, 1574, 66, 62
+	offsets: 1, 1, 68, 64
+skins/sailor moon/sailor_moon_skin/run/leg_L_run4
+	bounds: 75, 1781, 69, 56
+	offsets: 1, 1, 71, 58
+skins/sailor moon/sailor_moon_skin/run/leg_R_run1
+	bounds: 1830, 1480, 86, 65
+	offsets: 1, 1, 88, 67
+skins/sailor moon/sailor_moon_skin/run/leg_R_run2
+	bounds: 241, 1715, 88, 58
+	offsets: 1, 1, 90, 60
+skins/sailor moon/sailor_moon_skin/run/leg_R_run3
+	bounds: 231, 1779, 79, 56
+	offsets: 1, 1, 81, 58
+skins/sailor moon/sailor_moon_skin/run/leg_R_run4
+	bounds: 864, 1636, 61, 66
+	offsets: 1, 1, 63, 68
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/leg_L_stand_M
+	bounds: 1022, 1563, 63, 73
+	offsets: 38, 9, 135, 114
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/leg_R_stand_M
+	bounds: 1464, 1692, 59, 87
+	offsets: 49, 24, 157, 144
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/pack
+	bounds: 761, 562, 117, 131
+	offsets: 38, 34, 197, 191
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/visor
+	bounds: 924, 1496, 88, 63
+	offsets: 1, 1, 90, 65
+skins/saitama/run/leg_L_run1
+	bounds: 592, 1640, 89, 60
+	offsets: 1, 1, 91, 62
+skins/saitama/run/leg_L_run2
+	bounds: 6, 1287, 101, 71
+	offsets: 1, 1, 103, 73
+skins/saitama/run/leg_L_run3
+	bounds: 316, 1779, 66, 56
+	offsets: 1, 1, 68, 58
+skins/saitama/run/leg_L_run4
+	bounds: 477, 1957, 65, 46
+	offsets: 1, 1, 67, 48
+skins/saitama/run/leg_R_run1
+	bounds: 1287, 1628, 81, 61
+	offsets: 1, 1, 83, 63
+skins/saitama/run/leg_R_run2
+	bounds: 1131, 1888, 80, 52
+	offsets: 1, 1, 82, 54
+skins/saitama/run/leg_R_run3
+	bounds: 955, 1829, 75, 54
+	offsets: 1, 1, 77, 56
+skins/saitama/run/leg_R_run4
+	bounds: 388, 1779, 56, 61
+	offsets: 1, 1, 58, 63
+	rotate: 90
+skins/saitama/stand/body_skin
+	bounds: 1186, 128, 145, 149
+	offsets: 67, 81, 284, 301
+	rotate: 90
+skins/saitama/stand/body_stand
+	bounds: 1460, 408, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+skins/saitama/stand/leg_L_stand_M
+	bounds: 369, 1506, 65, 68
+	offsets: 36, 14, 135, 114
+	rotate: 90
+skins/saitama/stand/leg_R_stand_M
+	bounds: 1374, 1625, 61, 83
+	offsets: 48, 28, 157, 144
+	rotate: 90
+skins/saitama/stand/pack
+	bounds: 1877, 772, 105, 135
+	offsets: 52, 18, 197, 191
+	rotate: 90
+skins/ssj3/stand/bangs
+	bounds: 1510, 1942, 49, 69
+	offsets: 1, 1, 51, 71
+	rotate: 90
+skins/ssj3/stand/hair
+	bounds: 1551, 266, 176, 131
+	offsets: 1, 1, 178, 133
+weapons/assault_rifle
+	bounds: 1273, 279, 272, 123
+	offsets: 1, 1, 274, 125
+weapons/flashlight
+	bounds: 1010, 1094, 138, 78
+	offsets: 1, 1, 140, 80
+weapons/muzzle_flash_2
+	bounds: 1087, 1178, 75, 147
+	offsets: 0, 0, 75, 148
+	rotate: 90
+weapons/pistol
+	bounds: 1783, 387, 146, 121
+	offsets: 1, 1, 148, 123
+weapons/sword
+	bounds: 613, 809, 98, 252
+	offsets: 1, 1, 100, 254
+	rotate: 90
+
+69f2b7a8bdcb9456.png
+	size: 2048, 2048
+	filter: Linear, Linear
+VFX/acid/acid splash/splash1
+	bounds: 1028, 656, 232, 188
+	offsets: 1, 1, 234, 190
+	rotate: 90
+VFX/acid/acid splash/splash2
+	bounds: 915, 1217, 405, 261
+	offsets: 1, 1, 407, 263
+	rotate: 90
+VFX/acid/acid splash/splash3
+	bounds: 6, 398, 467, 300
+	offsets: 1, 1, 469, 302
+VFX/acid/acid_dissolve/acid_dissolve_f4
+	bounds: 1002, 279, 173, 178
+	offsets: 1, 1, 175, 179
+VFX/acid/body_skel_liedown
+	bounds: 1537, 1090, 210, 163
+	offsets: 1, 1, 212, 165
+	rotate: 90
+VFX/beartrap/trap_set
+	bounds: 1021, 463, 201, 187
+	offsets: 1, 1, 203, 189
+VFX/blood splat/bloot_splat2
+	bounds: 1709, 1242, 329, 154
+	offsets: 1, 1, 331, 156
+VFX/blood splat/bloot_splat3
+	bounds: 558, 672, 464, 193
+	offsets: 1, 1, 466, 195
+VFX/blood splat/bloot_splat4
+	bounds: 479, 279, 517, 195
+	offsets: 1, 1, 519, 197
+VFX/blood splat/bloot_splat5
+	bounds: 479, 480, 536, 186
+	offsets: 1, 1, 538, 188
+VFX/blood_n_viscera/blood/blood_puddle
+	bounds: 387, 62, 354, 211
+	offsets: 1, 1, 356, 213
+VFX/blood_n_viscera/blood/circular_blood_spurt_1
+	bounds: 747, 22, 274, 251
+	offsets: 1, 1, 276, 253
+VFX/blood_n_viscera/blood/circular_blood_spurt_2
+	bounds: 1709, 1402, 306, 281
+	offsets: 1, 1, 308, 283
+	rotate: 90
+VFX/blood_n_viscera/blood/circular_blood_spurt_3
+	bounds: 883, 894, 317, 292
+	offsets: 1, 1, 319, 294
+	rotate: 90
+VFX/blood_n_viscera/blood/directional_blood_spurt_1
+	bounds: 1536, 895, 189, 163
+	offsets: 1, 1, 191, 165
+	rotate: 90
+VFX/blood_n_viscera/blood/upwards_blood_spurt_1
+	bounds: 1538, 453, 273, 200
+	offsets: 1, 1, 275, 202
+	rotate: 90
+VFX/blood_n_viscera/blood/upwards_blood_spurt_2
+	bounds: 1228, 458, 304, 210
+	offsets: 1, 1, 306, 212
+VFX/blood_n_viscera/blood/upwards_blood_spurt_3
+	bounds: 1181, 239, 317, 213
+	offsets: 1, 1, 319, 215
+VFX/explode/cracked_floor
+	bounds: 6, 1628, 1143, 410
+	offsets: 1, 1, 1145, 412
+VFX/explosion/Ex_Orange
+	bounds: 1155, 1674, 364, 411
+	rotate: 90
+VFX/explosion/Ex_Red
+	bounds: 6, 704, 546, 615
+	offsets: 1, 2, 551, 623
+VFX/explosion/Ex_Yellow
+	bounds: 1744, 496, 251, 283
+VFX/explosion/ExplosionResidue
+	bounds: 558, 871, 448, 319
+	offsets: 3, 31, 465, 361
+	rotate: 90
+VFX/explosion/UP_SmokeLine
+	bounds: 6, 1325, 903, 297
+VFX/fire_burnup/fire2
+	bounds: 1480, 24, 204, 285
+	offsets: 1, 1, 206, 287
+	rotate: 90
+VFX/fire_burnup/fire3
+	bounds: 1181, 26, 207, 293
+	offsets: 1, 1, 209, 295
+	rotate: 90
+VFX/fire_burnup/fire4
+	bounds: 1705, 785, 208, 287
+	offsets: 1, 1, 210, 289
+	rotate: 90
+VFX/frozen/crew_frozen
+	bounds: 1182, 1096, 349, 178
+	offsets: 1, 1, 351, 180
+VFX/frozen/crew_frozen_cracks
+	bounds: 1181, 912, 349, 178
+	offsets: 1, 1, 351, 180
+VFX/frozen/crew_frozen_dust
+	bounds: 1222, 674, 303, 232
+	offsets: 12, 9, 329, 249
+VFX/shocked/electric_1
+	bounds: 1504, 234, 213, 246
+	offsets: 1, 1, 215, 247
+	rotate: 90
+VFX/shocked/electrocute_1
+	bounds: 6, 28, 375, 364
+	offsets: 10, 48, 400, 460
+VFX/shocked/electrocute_2
+	bounds: 1572, 1714, 324, 434
+	offsets: 0, 39, 355, 500
+	rotate: 90
+VFX/shocked/electrocute_3
+	bounds: 1182, 1280, 338, 388
+	offsets: 19, 17, 357, 450
+VFX/shocked/electrocute_crew
+	bounds: 1771, 47, 192, 247
+	offsets: 0, 1, 192, 248
+	rotate: 90
+VFX/water/splash
+	bounds: 1526, 1306, 177, 362
+	offsets: 1, 1, 179, 363
+crewmate/full pose/body_katana_top
+	bounds: 1027, 106, 148, 167
+	offsets: 1, 1, 150, 169
+crewmate/full pose/crew_fallen
+	bounds: 1756, 245, 245, 222
+	offsets: 1, 1, 247, 224
+	rotate: 90
+skins/sailor moon/sailor_moon_skin/stand/body_skin
+	bounds: 1531, 732, 157, 168
+	offsets: 60, 62, 284, 301
+	rotate: 90
+weapons/swipe
+	bounds: 1706, 999, 319, 237
+
+6c34ef2a649a54c0.png
+	size: 1024, 1024
+	filter: Linear, Linear
+VFX/acid/acid_dissolve/acid_dissolve_f3
+	bounds: 6, 6, 175, 157
+	offsets: 1, 1, 177, 159
+	rotate: 90
+VFX/acid/acid_dissolve/acid_dissolve_f5
+	bounds: 203, 357, 171, 163
+	offsets: 1, 1, 173, 165
+VFX/blood splat/bloot_splat1
+	bounds: 599, 851, 229, 167
+	offsets: 1, 1, 231, 169
+VFX/blood_n_viscera/blood/directional_blood_spurt_2
+	bounds: 546, 362, 197, 157
+	offsets: 1, 1, 199, 159
+VFX/blood_n_viscera/blood/directional_blood_spurt_3
+	bounds: 559, 525, 199, 153
+	offsets: 1, 1, 201, 155
+VFX/fire_burnup/crew_blasted1
+	bounds: 599, 684, 161, 221
+	offsets: 1, 1, 163, 223
+	rotate: 90
+VFX/fire_burnup/crew_burning1
+	bounds: 564, 157, 155, 199
+	offsets: 1, 1, 157, 201
+VFX/fire_burnup/crew_burning2
+	bounds: 203, 526, 155, 209
+	offsets: 1, 1, 157, 211
+VFX/fire_burnup/fire1
+	bounds: 6, 741, 200, 277
+	offsets: 1, 1, 202, 279
+VFX/generic/hit_spark_2
+	bounds: 749, 351, 170, 165
+	offsets: 13, 16, 197, 198
+VFX/shocked/electric_2
+	bounds: 6, 454, 191, 281
+	offsets: 1, 1, 193, 283
+VFX/shocked/electrocute_crew_3
+	bounds: 401, 773, 192, 245
+	offsets: 0, 2, 192, 248
+crewmate/full pose/crew_poop_ball
+	bounds: 380, 358, 186, 160
+	offsets: 1, 1, 188, 162
+	rotate: 90
+crewmate/full pose/crew_poop_pile
+	bounds: 826, 683, 189, 157
+	offsets: 1, 1, 191, 159
+crewmate/visors/visor_begging_1
+	bounds: 399, 166, 159, 186
+	offsets: 72, 0, 231, 186
+props/voting_sign
+	bounds: 212, 757, 183, 261
+	offsets: 1, 1, 185, 263
+props/voting_sign_pass
+	bounds: 6, 187, 183, 261
+	offsets: 1, 1, 185, 263
+skins/eren/stand/body_skin
+	bounds: 337, 6, 154, 158
+	offsets: 64, 72, 284, 301
+	rotate: 90
+skins/goku/stand/body_skin
+	bounds: 169, 6, 154, 162
+	offsets: 64, 68, 284, 301
+	rotate: 90
+skins/ssj3/stand/body_skin
+	bounds: 169, 6, 154, 162
+	offsets: 64, 68, 284, 301
+	rotate: 90
+skins/ichigo/stand/body_skin
+	bounds: 764, 522, 155, 171
+	offsets: 65, 59, 284, 301
+	rotate: 90
+skins/luffy/stand/body_skin
+	bounds: 725, 184, 155, 161
+	offsets: 61, 69, 284, 301
+skins/sailor moon/sailor_moon_skin/stand/hair
+	bounds: 195, 166, 198, 185
+	offsets: 1, 1, 200, 187
+skins/ssj3/stand/hair_back
+	bounds: 834, 846, 172, 182
+	offsets: 1, 1, 174, 184
+	rotate: 90
+weapons/flashlight_glow
+	bounds: 364, 550, 189, 201
+	offsets: 5, 4, 206, 209

@@ -1,0 +1,95 @@
+4e5d9304c10c3f16.png
+	size: 1932, 1932
+	filter: Linear, Linear
+_images/Train/Big wheel 1
+	bounds: 414, 1647, 215, 212
+	offsets: 1, 1, 217, 214
+_images/Train/Big wheel 2
+	bounds: 631, 1640, 215, 212
+	offsets: 1, 1, 217, 214
+_images/Train/Big wheel 3
+	bounds: 848, 1629, 215, 212
+	offsets: 1, 1, 217, 214
+_images/Train/Big wheel 4
+	bounds: 1065, 1621, 215, 212
+	offsets: 1, 1, 217, 214
+_images/Train/Cart 1
+	bounds: 2, 1088, 443, 386
+	offsets: 1, 1, 445, 388
+_images/Train/Cart 2
+	bounds: 447, 1088, 449, 386
+	offsets: 1, 1, 451, 388
+_images/Train/Cart 3
+	bounds: 898, 1088, 449, 386
+	offsets: 1, 1, 451, 388
+_images/Train/Lil wheel 1
+	bounds: 1276, 1835, 93, 96
+	offsets: 1, 1, 95, 98
+	rotate: 90
+_images/Train/Lil wheel 2
+	bounds: 1374, 1835, 93, 96
+	offsets: 1, 1, 95, 98
+	rotate: 90
+_images/Train/Lil wheel 3
+	bounds: 1472, 1835, 93, 96
+	offsets: 1, 1, 95, 98
+	rotate: 90
+_images/Train/Lil wheel 4
+	bounds: 1570, 1835, 93, 96
+	offsets: 1, 1, 95, 98
+	rotate: 90
+_images/Train/Smoke poof 1
+	bounds: 1782, 1791, 143, 137
+	offsets: 1, 1, 145, 139
+_images/Train/Smoke poof 2
+	bounds: 1668, 1819, 112, 109
+	offsets: 1, 1, 114, 111
+_images/Train/Smoke poof 3
+	bounds: 891, 1846, 82, 84
+	offsets: 1, 1, 84, 85
+	rotate: 90
+_images/Train/Spark 1
+	bounds: 539, 1861, 145, 67
+	offsets: 1, 1, 147, 70
+_images/Train/Spark 2
+	bounds: 977, 1843, 297, 85
+	offsets: 1, 1, 299, 87
+_images/Train/Spark 3
+	bounds: 30, 1898, 30, 41
+	offsets: 5, 1, 36, 43
+	rotate: 90
+_images/Train/Spark 4
+	bounds: 13, 1914, 14, 15
+	offsets: 1, 1, 16, 16
+	rotate: 90
+_images/Train/Spark 5
+	bounds: 2, 1920, 9, 8
+	offsets: 1, 1, 11, 10
+_images/Train/Spark 6
+	bounds: 686, 1856, 109, 72
+	offsets: 2, 1, 112, 74
+_images/Train/Spark 7
+	bounds: 351, 1877, 186, 51
+	offsets: 1, 1, 188, 53
+_images/Train/Spark 8
+	bounds: 73, 1897, 48, 31
+	offsets: 1, 1, 50, 33
+_images/Train/Spinner
+	bounds: 123, 1888, 226, 40
+	offsets: 1, 1, 228, 42
+_images/Train/Step
+	bounds: 797, 1854, 92, 74
+	offsets: 1, 1, 94, 76
+_images/Train/Train Eye L
+	bounds: 231, 1744, 131, 181
+	rotate: 90
+_images/Train/Train Eye R
+	bounds: 2, 1766, 120, 227
+	rotate: 90
+_images/Train/Train Front
+	bounds: 1349, 806, 668, 563
+	offsets: 1, 1, 670, 565
+	rotate: 90
+_images/Train/Train Shadow
+	bounds: 2, 1476, 1926, 143
+	offsets: 1, 1, 1928, 145

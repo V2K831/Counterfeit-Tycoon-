@@ -1,0 +1,114 @@
+Food_Shop :: class : Interactable {
+    food_name: string @ao_serialize;
+    food_cost: s64 @ao_serialize;
+    speed_buff_duration: float @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.required_hold_time = 0.0;
+        if food_cost <= 0 { food_cost = 50; }
+        if speed_buff_duration <= 0 { speed_buff_duration = 20; }
+        if food_name == "" { food_name = "Meal"; }
+        this.set_text(format_string("Eat % ($%)", {food_name, food_cost}));
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if !Economy.can_withdraw_currency(player, "Cash", food_cost) {
+            Notifier.notify(player, "Not enough cash for food!");
+            return;
+        }
+        Economy.withdraw_currency(player, "Cash", food_cost);
+        apply_food_buff(player, speed_buff_duration);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.5;
+        SFX.play(get_asset(SFX_Asset, "money_pickup_c5ab40.wav"), desc);
+
+        Notifier.notify(player, format_string("Enjoyed %! Speed boost active.", {food_name}));
+    }
+}
+
+apply_food_buff :: proc(player: Player, duration: float) {
+    player.fed_until = get_time() + duration;
+    if !player.driving {
+        player.agent.movement_speed = 6.0;
+    }
+}
+
+update_food_buff :: proc(player: Player) {
+    if player.fed_until > 0 && get_time() >= player.fed_until {
+        player.fed_until = 0;
+        if !player.driving {
+            player.agent.movement_speed = 4.0;
+        }
+    }
+}
+
+Dress_Shop :: class : Interactable {
+    cost: s64 @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.required_hold_time = 0.0;
+        if cost <= 0 { cost = 250; }
+        this.set_text(format_string("Buy New Outfit ($%)", {cost}));
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if !Economy.can_withdraw_currency(player, "Cash", cost) {
+            Notifier.notify(player, "Not enough cash for a new outfit!");
+            return;
+        }
+        Economy.withdraw_currency(player, "Cash", cost);
+        cycle_player_outfit(player);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.5;
+        SFX.play(get_asset(SFX_Asset, "upgrade_4edfe6.wav"), desc);
+
+        Notifier.notify(player, "Looking great in your new outfit!");
+    }
+}
+
+cycle_player_outfit :: proc(player: Player) {
+    player.outfit_index = (player.outfit_index + 1) % 6;
+    spawn_outfit_sparkles(player);
+}
+
+spawn_outfit_sparkles :: proc(player: Player) {
+    pos := player.entity.world_position;
+    pos.y += 0.5;
+
+    colors: [6]v4;
+    colors[0] = v4{1.0, 0.4, 0.6, 1.0};
+    colors[1] = v4{1.0, 0.9, 0.3, 1.0};
+    colors[2] = v4{0.5, 0.9, 1.0, 1.0};
+    colors[3] = v4{0.9, 0.6, 1.0, 1.0};
+    colors[4] = v4{0.4, 1.0, 0.6, 1.0};
+    colors[5] = v4{1.0, 0.7, 0.4, 1.0};
+
+    for i: 0..5 {
+        e := Scene.create_entity();
+        offset := v2{cos(i.(float) * 1.0472) * 0.6, sin(i.(float) * 1.0472) * 0.6};
+        e.set_local_position({pos.x + offset.x, pos.y + offset.y});
+        e.set_local_scale({0.3, 0.3});
+
+        sprite := e.add_component(Sprite_Renderer);
+        sprite.set_texture(get_asset(Texture_Asset, "icon_lightning_bolt_258eea.png"));
+        sprite.color = colors[i];
+        sprite.layer = 3;
+
+        fx := e.add_component(Particle_Fader);
+        fx.lifetime = 1.2;
+    }
+}

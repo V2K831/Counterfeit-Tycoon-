@@ -1,0 +1,104 @@
+Cash_Item :: class : Component {
+    plot: Plot;
+    speed: float;
+    travel_end_x: float;
+    spawn_y: float;
+    spawn_time: float;
+    bob_phase: float;
+
+    ao_start :: method() {
+        speed = 2.0;
+        spawn_time = get_time();
+        bob_phase = rng_range_float(ref g_cash_rng, 0, 6.28);
+        spawn_y = entity.local_position.y;
+    }
+
+    ao_update :: method(dt: float) {
+        if plot == null || !#alive(plot) {
+            entity.destroy();
+            return;
+        }
+
+        pos := entity.local_position;
+        pos.x += speed * dt;
+        pos.y = spawn_y + sin((get_time() - spawn_time) * 8 + bob_phase) * 0.1;
+        entity.set_local_position(pos);
+
+        if pos.x >= travel_end_x {
+            collect_cash(this);
+        }
+    }
+}
+
+g_cash_rng: u64;
+
+spawn_cash_for_plot :: proc(plot: Plot, printer_index: s64) {
+    if g_cash_rng == 0 { g_cash_rng = rng_root_seed(); }
+
+    printer_pos := plot.printer_world_position();
+    vault_pos := plot.vault_world_position();
+
+    y_offset := 0.0;
+    if printer_index > 0 {
+        y_offset = -1.2;
+    }
+
+    spawn_x := printer_pos.x + 0.6;
+    spawn_y := printer_pos.y + y_offset;
+
+    e := Scene.create_entity();
+    e.set_local_position({spawn_x, spawn_y});
+    e.set_local_scale({0.6, 0.6});
+
+    sprite := e.add_component(Sprite_Renderer);
+    sprite.set_texture(get_asset(Texture_Asset, "dollar_bill_2_0c0e39.png"));
+    sprite.layer = 1;
+
+    cash := e.add_component(Cash_Item);
+    cash.plot = plot;
+    cash.travel_end_x = vault_pos.x - 0.3;
+}
+
+collect_cash :: proc(cash: Cash_Item) {
+    plot := cash.plot;
+    if plot != null && #alive(plot) && plot.owner != null && #alive(plot.owner) {
+        amount := (plot.cash_per_print * plot.payout_multiplier).(s64);
+        Economy.deposit_currency(plot.owner, "Cash", amount);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = plot.vault_entity.id;
+        desc.volume = 0.4;
+        desc.speed_perturb = 0.1;
+        SFX.play(get_asset(SFX_Asset, "money_pickup_c5ab40.wav"), desc);
+
+        if plot.owner.is_local() {
+            spawn_collect_particle(plot.vault_world_position());
+        }
+    }
+    cash.entity.destroy();
+}
+
+spawn_collect_particle :: proc(pos: v2) {
+    e := Scene.create_entity();
+    e.set_local_position(pos);
+    e.set_local_scale({0.8, 0.8});
+    anim := e.add_component(Spine_Animator);
+    anim.awaken();
+    anim.set_skeleton(get_asset(Spine_Asset, "money_7f4e46/money.spine"));
+    anim.set_animation("gain_money", false, 0);
+
+    fx := e.add_component(Particle_Fader);
+    fx.lifetime = 0.8;
+}
+
+Particle_Fader :: class : Component {
+    lifetime: float;
+    elapsed: float;
+
+    ao_update :: method(dt: float) {
+        elapsed += dt;
+        if elapsed >= lifetime {
+            entity.destroy();
+        }
+    }
+}

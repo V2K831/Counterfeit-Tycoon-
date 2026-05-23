@@ -1,0 +1,101 @@
+import "core:ao"
+
+g_plots: [..]Plot;
+
+ao_before_scene_load :: proc() {
+    Economy.register_currency("Cash", get_asset(Texture_Asset, "dollar_bill_2_0c0e39.png"));
+    Economy.register_currency("Sparks", get_asset(Texture_Asset, "icon_lightning_bolt_258eea.png"));
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+assign_plot_to_player :: proc(player: Player) {
+    for plot: g_plots {
+        if plot.owner == null {
+            plot.owner = player;
+            player.assigned_plot = plot;
+            plot.refresh_visuals();
+            return;
+        }
+    }
+}
+
+release_plot_for_player :: proc(player: Player) {
+    if player.assigned_plot != null {
+        player.assigned_plot.owner = null;
+        player.assigned_plot.reset_state();
+        player.assigned_plot = null;
+    }
+}
+
+Player :: class : Player_Base {
+    assigned_plot: Plot;
+    show_help: bool;
+
+    driving: bool;
+    drive_end_time: float;
+    car_visual: Entity;
+
+    has_blaster: bool;
+    blaster_visual: Entity;
+    last_fire_time: float;
+
+    miner_level: s64;
+    miner_timer: float;
+
+    fed_until: float;
+    outfit_index: s64;
+
+    ao_start :: method() {
+        assign_plot_to_player(this);
+        if assigned_plot != null {
+            entity.set_local_position(assigned_plot.spawn_world_position());
+        }
+        show_help = true;
+
+        if has_blaster && !#alive(blaster_visual) {
+            spawn_blaster_visual(this);
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        if driving && get_time() >= drive_end_time {
+            stop_driving(this);
+        }
+
+        if has_blaster && is_local() {
+            handle_blaster_fire(this);
+        }
+
+        update_miner(this, dt);
+        update_food_buff(this);
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_hud(this);
+        }
+    }
+
+    ao_end :: method() {
+        release_plot_for_player(this);
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

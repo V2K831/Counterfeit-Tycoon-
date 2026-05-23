@@ -1,0 +1,36 @@
+test_car_dealership_exists :: proc() {
+    Test.wait_seconds(1);
+    Test.assert_entity_exists("dealership", "Car_Dealership_Building");
+    Test.assert_entity_exists("display car", "Dealership_Display_Car");
+    Test.assert_entity_exists("blaster shop", "Blaster_Shop_Building");
+    Test.assert_entity_exists("road exists", "Road_5");
+    Test.assert_entity_exists("bush exists", "Bush_1");
+    Test.assert_entity_exists("city tree", "Tree_City_1");
+    Test.screenshot("world_overview_with_shops");
+}
+
+test_buy_car :: proc() {
+    Test.wait_seconds(2);
+    Test.teleport({14, -9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("at dealership", "Car_Dealership_Pad");
+    Test.screenshot("at_dealership");
+    Test.interact_with("Car_Dealership_Pad");
+    Test.wait_seconds(2);
+    Test.screenshot("driving_car");
+}
+
+test_buy_blaster :: proc() {
+    Test.wait_seconds(2);
+    Test.teleport({-10, -9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("at blaster shop", "Blaster_Shop_Pad");
+    Test.screenshot("at_blaster_shop");
+    Test.interact_with("Blaster_Shop_Pad");
+    Test.wait_seconds(2);
+    Test.screenshot("blaster_acquired");
+    Test.move({1, 0});
+    Test.wait_seconds(2);
+    Test.stop_moving();
+    Test.screenshot("blaster_firing_while_moving");
+}

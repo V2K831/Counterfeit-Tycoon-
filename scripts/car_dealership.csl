@@ -1,0 +1,66 @@
+Car_Dealership :: class : Interactable {
+    drive_duration: float @ao_serialize;
+    drive_cost: s64 @ao_serialize;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.required_hold_time = 0.0;
+        if drive_duration <= 0 { drive_duration = 30; }
+        if drive_cost <= 0 { drive_cost = 100; }
+        this.set_text(format_string("Rent Car ($%)", {drive_cost}));
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if player.driving return false;
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if !Economy.can_withdraw_currency(player, "Cash", drive_cost) {
+            Notifier.notify(player, "Not enough cash for a car!");
+            return;
+        }
+        Economy.withdraw_currency(player, "Cash", drive_cost);
+        start_driving(player, drive_duration);
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = entity.id;
+        desc.volume = 0.5;
+        SFX.play(get_asset(SFX_Asset, "upgrade_4edfe6.wav"), desc);
+    }
+}
+
+start_driving :: proc(player: Player, duration: float) {
+    player.driving = true;
+    player.drive_end_time = get_time() + duration;
+    player.agent.movement_speed = 9.0;
+    spawn_car_visual(player);
+}
+
+stop_driving :: proc(player: Player) {
+    player.driving = false;
+    player.agent.movement_speed = 4.0;
+    if #alive(player.car_visual) {
+        player.car_visual.destroy();
+    }
+    player.car_visual = null;
+}
+
+spawn_car_visual :: proc(player: Player) {
+    if #alive(player.car_visual) {
+        player.car_visual.destroy();
+    }
+    e := Scene.create_entity();
+    e.set_parent(player.entity, true);
+    e.set_local_position({0, 0});
+    e.set_local_scale({0.8, 0.8});
+
+    anim := e.add_component(Spine_Animator);
+    anim.awaken();
+    anim.set_skeleton(get_asset(Spine_Asset, "Car_68367c/Car.spine"));
+    anim.set_skin("ferrari");
+    anim.refresh_skins();
+    anim.set_animation("move", true, 0);
+
+    player.car_visual = e;
+}

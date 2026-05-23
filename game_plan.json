@@ -1,0 +1,105 @@
+{
+  "game": "City Tycoon",
+  "description": "Kid-friendly open-world city sim. Players own a factory plot in the Industrial District and grow their business by collecting cash from printers, while a living city of NPCs, vehicles, downtown, parks, farms, and transport surrounds them. Plot-based multiplayer.",
+  "scene_epics": [
+    {
+      "name": "World Foundation - Districts",
+      "status": "in_progress",
+      "tasks": [
+        { "name": "Lay full ground tile coverage across world bounds", "done": true },
+        { "name": "Place city skyline backdrop along the north edge", "done": true },
+        { "name": "Mark out 5 district zones: Industrial (center), Downtown, Park, Farm, Transport Hub", "done": false },
+        { "name": "Add road network connecting districts", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Industrial District (4 Player Plots)",
+      "status": "pending",
+      "tasks": [
+        { "name": "Place 4 player plots in a 2x2 layout with fence dividers", "done": false },
+        { "name": "Each plot has a spawn pad, printer, conveyor lane, vault", "done": false },
+        { "name": "Each plot has 4 upgrade button pads", "done": false },
+        { "name": "Plot signposts labeled per plot", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Downtown District",
+      "status": "pending",
+      "tasks": [
+        { "name": "Place skyscrapers and shop buildings", "done": false },
+        { "name": "Park cars on the street", "done": false }
+      ],
+      "verified": false
+    },
+    {
+      "name": "Park, Farm and Transport Districts",
+      "status": "pending",
+      "tasks": [
+        { "name": "Park: trees, benches, fountain, lawn", "done": false },
+        { "name": "Farm: crop fields, barn, farm animals", "done": false },
+        { "name": "Transport Hub: train station, train, planes/runway feel", "done": false }
+      ],
+      "verified": false
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "Plot Assignment",
+      "status": "pending",
+      "tasks": [
+        { "name": "Plot component tracking owner and index", "done": false },
+        { "name": "Plot_Manager assigns next free plot on join", "done": false },
+        { "name": "Teleport joining players to their plot", "done": false }
+      ],
+      "gate_test": "test_gate_plot_assignment",
+      "gate_passed": false
+    },
+    {
+      "name": "Cash Production",
+      "status": "pending",
+      "tasks": [
+        { "name": "Register Cash currency", "done": false },
+        { "name": "Printer spawns cash entities onto conveyor with owner tag", "done": false },
+        { "name": "Conveyor moves cash along its length", "done": false },
+        { "name": "Cash auto-collects at vault end with SFX + particle juice", "done": false }
+      ],
+      "gate_test": "test_gate_cash_production",
+      "gate_passed": false
+    },
+    {
+      "name": "Upgrade Buttons",
+      "status": "pending",
+      "tasks": [
+        { "name": "Upgrade_Button interactable verifies owner and spends currency", "done": false },
+        { "name": "Tiered upgrades: more printers, faster rate, higher cash value, bigger payout", "done": false },
+        { "name": "Tactile SFX, particle burst, visible state change on purchase", "done": false }
+      ],
+      "gate_test": "test_gate_upgrades",
+      "gate_passed": false
+    },
+    {
+      "name": "Living City - NPCs and Vehicles",
+      "status": "pending",
+      "tasks": [
+        { "name": "NPC_Citizen component walks between waypoints around the city", "done": false },
+        { "name": "Vehicle_Mover drives cars along road waypoints", "done": false },
+        { "name": "Vary citizen and vehicle visuals for life", "done": false }
+      ],
+      "gate_test": "test_gate_living_city",
+      "gate_passed": false
+    },
+    {
+      "name": "Day/Night and HUD",
+      "status": "pending",
+      "tasks": [
+        { "name": "Day/night tint cycle modulating global ambient", "done": false },
+        { "name": "HUD topbar: Cash balance + time-of-day indicator", "done": false },
+        { "name": "Teleport-to-my-plot button on UIK sidebar", "done": false }
+      ],
+      "gate_test": "test_gate_hud",
+      "gate_passed": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+14
+377957122049
+3261810079
+{
+  "name": "Farm_Wheat_1",
+  "local_enabled": true,
+  "local_position": {
+    "X": 2,
+    "Y": -10
+  },
+  "local_rotation": 0,
+  "local_scale": {
+    "X": 1.5000000000000000,
+    "Y": 1.5000000000000000
+  },
+  "previous_sibling": 3259046626,
+  "next_sibling": 3262462193
+},
+{
+  "cid": 1,
+  "aoid": 3258102999,
+  "component_type": "Internal_Component",
+  "internal_component_type": "Spine_Animator",
+  "data": {
+    "skeleton_data_asset": "Animated Farm Wheat Plot_Plant_f3d2b2/Animated Farm Wheat Plot_Plant.spine",
+    "ordered_skins": [
+      "premium"
+    ],
+    "initial_animation": "idle",
+    "loop_initial_animation": true
+  }
+}

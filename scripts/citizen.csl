@@ -1,0 +1,60 @@
+Citizen :: class : Component {
+    waypoints: [4]v2 @ao_serialize;
+    waypoint_count: s64 @ao_serialize;
+    speed: float @ao_serialize;
+    current_index: s64;
+
+    ao_start :: method() {
+        if speed <= 0 { speed = 1.0; }
+    }
+
+    ao_update :: method(dt: float) {
+        if waypoint_count <= 0 return;
+        target := waypoints[current_index];
+        pos := entity.local_position;
+        dir := target - pos;
+        dist := length(dir);
+        if dist < 0.1 {
+            current_index = (current_index + 1) % waypoint_count;
+            return;
+        }
+        normalized := normalize(dir);
+        new_pos := pos + normalized * speed * dt;
+        entity.set_local_position(new_pos);
+    }
+}
+
+Vehicle_Mover :: class : Component {
+    point_a: v2 @ao_serialize;
+    point_b: v2 @ao_serialize;
+    speed: float @ao_serialize;
+    going_to_b: bool;
+
+    ao_start :: method() {
+        if speed <= 0 { speed = 2.5; }
+        going_to_b = true;
+    }
+
+    ao_update :: method(dt: float) {
+        target: v2;
+        if going_to_b { target = point_b; }
+        else { target = point_a; }
+
+        pos := entity.local_position;
+        dir := target - pos;
+        dist := length(dir);
+        if dist < 0.2 {
+            going_to_b = !going_to_b;
+            return;
+        }
+        normalized := normalize(dir);
+        new_pos := pos + normalized * speed * dt;
+        entity.set_local_position(new_pos);
+
+        if normalized.x < -0.1 {
+            entity.set_local_scale({-abs(entity.local_scale.x), entity.local_scale.y});
+        } else if normalized.x > 0.1 {
+            entity.set_local_scale({abs(entity.local_scale.x), entity.local_scale.y});
+        }
+    }
+}

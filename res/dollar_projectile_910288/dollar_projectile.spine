@@ -1,0 +1,43 @@
+{
+"skeleton": {
+	"hash": "1eIrA8HpaVc",
+	"spine": "4.0.64",
+	"x": -58,
+	"y": -34.5,
+	"width": 117,
+	"height": 70,
+	"fps": 24,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "dollar", "parent": "root" }
+],
+"slots": [
+	{ "name": "dollar", "bone": "dollar", "attachment": "cash projectile" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"dollar": {
+				"cash projectile": { "x": 0.5, "y": 0.5, "width": 117, "height": 70 }
+			}
+		}
+	}
+],
+"animations": {
+	"spinning_loop": {
+		"bones": {
+			"dollar": {
+				"rotate": [
+					{},
+					{ "time": 0.3303, "value": -360, "curve": "stepped" },
+					{ "time": 0.3333 }
+				]
+			}
+		}
+	}
+}
+}

@@ -1,0 +1,6 @@
+910288fe0cd220ba.png
+	size: 128, 128
+	filter: Linear, Linear
+cash projectile
+	bounds: 6, 53, 115, 68
+	offsets: 1, 1, 117, 70
