@@ -1,0 +1,133 @@
+EVENT_SECONDS :: 18.0;
+EVENT_RADIUS :: 2.25;
+COIN_FLOAT_SECONDS :: 1.0;
+
+Event_Zone :: class : Component {
+    zone_id: int @ao_serialize;
+    reward_amount: int @ao_serialize;
+    inactive_scale: v2 @ao_serialize;
+    active_scale: v2 @ao_serialize;
+    coin_texture_path: string @ao_serialize;
+    collect_sfx_path: string @ao_serialize;
+
+    sprite: Sprite_Renderer;
+    coin_texture: Texture_Asset;
+    collect_sfx: SFX_Asset;
+    current_cycle: int;
+    was_active: bool;
+
+    ao_start :: method() {
+        if reward_amount <= 0 reward_amount = 1;
+        if inactive_scale.x == 0 inactive_scale = entity.local_scale;
+        if active_scale.x == 0 active_scale = v2{inactive_scale.x * 1.25, inactive_scale.y * 1.25};
+        if coin_texture_path.count == 0 coin_texture_path = "coin-1_bf80a2.png";
+        if collect_sfx_path.count == 0 collect_sfx_path = "collect_coin_9b5b9c.wav";
+
+        sprite = entity.get_component(Sprite_Renderer);
+        coin_texture = get_asset(Texture_Asset, coin_texture_path);
+        collect_sfx = get_asset(SFX_Asset, collect_sfx_path);
+        current_cycle = -1;
+        was_active = false;
+    }
+
+    ao_update :: method(dt: float) {
+        cycle := (get_time() / EVENT_SECONDS).(int);
+        active_id := cycle % 4;
+        active := active_id == zone_id;
+        current_cycle = cycle;
+
+        if active {
+            pulse := 1.0 + sin(get_time() * 5.0) * 0.08;
+            entity.set_local_scale(v2{active_scale.x * pulse, active_scale.y * pulse});
+            if sprite != null {
+                sprite.color = {1.0, 0.9, 0.35, 1.0};
+            }
+        } else {
+            entity.set_local_scale(inactive_scale);
+            if sprite != null {
+                sprite.color = {1.0, 1.0, 1.0, 1.0};
+            }
+        }
+
+        if !active {
+            was_active = false;
+            return;
+        }
+
+        if !was_active {
+            spawn_event_coin(entity.local_position, coin_texture);
+            was_active = true;
+        }
+
+        for player: component_iterator(Player) {
+            if player == null continue;
+            if can_reward_player(player, cycle) {
+                ppos := player.entity.local_position;
+                zpos := entity.local_position;
+                dx := ppos.x - zpos.x;
+                dy := ppos.y - zpos.y;
+                if dx * dx + dy * dy <= EVENT_RADIUS * EVENT_RADIUS {
+                    give_reward(player, cycle);
+                    spawn_event_coin(ppos, coin_texture);
+                    desc := SFX.default_sfx_desc();
+                    desc.entity_to_follow = player.entity.id;
+                    desc.volume = 0.45;
+                    desc.speed_perturb = 0.08;
+                    SFX.play(collect_sfx, desc);
+                }
+            }
+        }
+    }
+
+    can_reward_player :: method(player: Player, cycle: int) -> bool {
+        if zone_id == 0 return player.last_forest_cycle != cycle;
+        if zone_id == 1 return player.last_cave_cycle != cycle;
+        if zone_id == 2 return player.last_tower_cycle != cycle;
+        return player.last_temple_cycle != cycle;
+    }
+
+    give_reward :: method(player: Player, cycle: int) {
+        player.exploration_score += reward_amount;
+        if zone_id == 0 player.last_forest_cycle = cycle;
+        else if zone_id == 1 player.last_cave_cycle = cycle;
+        else if zone_id == 2 player.last_tower_cycle = cycle;
+        else player.last_temple_cycle = cycle;
+    }
+}
+
+Event_Coin_Float :: class : Component {
+    start_time: float;
+    start_pos: v2;
+    sprite: Sprite_Renderer;
+
+    ao_start :: method() {
+        start_time = get_time();
+        start_pos = entity.local_position;
+        sprite = entity.get_component(Sprite_Renderer);
+    }
+
+    ao_update :: method(dt: float) {
+        age := get_time() - start_time;
+        t := clamp(age / COIN_FLOAT_SECONDS, 0.0, 1.0);
+        entity.set_local_position(v2{start_pos.x, start_pos.y + t * 1.4});
+        s := 0.35 + t * 0.25;
+        entity.set_local_scale(v2{s, s});
+        if sprite != null {
+            sprite.color = {1.0, 1.0, 1.0, 1.0 - t};
+        }
+        if age >= COIN_FLOAT_SECONDS {
+            entity.destroy();
+        }
+    }
+}
+
+spawn_event_coin :: proc(pos: v2, texture: Texture_Asset) {
+    if texture == null return;
+    e := Scene.create_entity();
+    e.set_local_position(v2{pos.x, pos.y + 0.6});
+    e.set_local_scale(v2{0.35, 0.35});
+    spr := e.add_component(Sprite_Renderer);
+    spr.set_texture(texture);
+    spr.layer = 10;
+    e.add_component(Event_Coin_Float);
+}

@@ -1,0 +1,21 @@
+test_gate_city_jobs_interactive :: proc() {
+    Test.assert_entity_count_gt("job interactables exist", "Civic_Job_Interactable", 10);
+
+    Test.teleport({0, 26});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("town hall gives work", "Town_Hall_Government_Plaza");
+
+    Test.teleport({-42, 24});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("church teaches bible", "Christian_Church_Bible_Learning");
+
+    Test.teleport({-18, -27});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("factory gives logistics work", "Factory_Warehouse_Logistics");
+
+    Test.teleport({55, 2});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("airport gives tourism work", "Airport_Terminal_Tourism");
+
+    Test.screenshot("city_jobs_verified");
+}

@@ -1,0 +1,56 @@
+import "core:ao"
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Player :: class : Player_Base {
+    exploration_score: int;
+    civic_points: int;
+    current_job: string;
+    last_work_time: float;
+    last_forest_cycle: int;
+    last_cave_cycle: int;
+    last_tower_cycle: int;
+    last_temple_cycle: int;
+
+    ao_start :: method() {
+        exploration_score = 0;
+        civic_points = 0;
+        current_job = "Citizen";
+        last_work_time = -10.0;
+        last_forest_cycle = -1;
+        last_cave_cycle = -1;
+        last_tower_cycle = -1;
+        last_temple_cycle = -1;
+    }
+
+    ao_update :: method(dt: float) {
+    }
+
+    ao_late_update :: method(dt: float) {
+    }
+
+    ao_end :: method() {
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

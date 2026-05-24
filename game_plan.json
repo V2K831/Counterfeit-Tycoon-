@@ -1,0 +1,11 @@
+{
+  "game": "Civic City Life RP",
+  "description": "Kid-friendly open-world city and public-service simulator focused on elections, budgets, policies, infrastructure, and community happiness.",
+  "scene_epics": [
+    {"name":"Massive City Districts","status":"done","tasks":[{"name":"Create government plaza, downtown, services, suburbs, industry, airport, park, and transit corridors","done":true}],"verified":false},
+    {"name":"Civic Interaction Landmarks","status":"done","tasks":[{"name":"Place town hall, bank, school, hospital, police, fire, science, construction, airport, mall, apartments, roads, and vehicles","done":true}],"verified":false}
+  ],
+  "script_epics": [
+    {"name":"Government and Economy Systems","status":"in_progress","tasks":[{"name":"Implement per-player voting, running for mayor, taxes, budgets, approval, tourism, safety, traffic, education, environment, and technology stats","done":false},{"name":"Add UIK civic dashboard with kid-friendly policy buttons","done":false},{"name":"Add civic project zones that visibly pulse and respond to policies","done":false}],"gate_test":"test_gate_civic_government","gate_passed":false}
+  ]
+}
