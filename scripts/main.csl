@@ -1,0 +1,501 @@
+import "core:ao"
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    g_world_coin_icon = get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    g_world_info_icon = get_asset(Texture_Asset, "$AO/ui/kit/Icons/info/info_icon_c.png");
+    g_world_ui_click_sfx = get_asset(SFX_Asset, "ui_click_0fec0e.wav");
+    g_world_ui_buy_sfx = get_asset(SFX_Asset, "SFX_UI_Click_Buy_d664b5.wav");
+    Economy.register_currency("Credits", g_world_coin_icon);
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+g_world_coin_icon: Texture_Asset;
+g_world_info_icon: Texture_Asset;
+g_world_ui_click_sfx: SFX_Asset;
+g_world_ui_buy_sfx: SFX_Asset;
+
+World_Simulation :: class : Component {
+    day_time: float @ao_serialize;
+    weather_index: s64 @ao_serialize;
+    weather_timer: float @ao_serialize;
+    season_index: s64 @ao_serialize;
+    season_timer: float @ao_serialize;
+    traffic_index: s64 @ao_serialize;
+    trade_index: s64 @ao_serialize;
+    tourism_index: s64 @ao_serialize;
+
+    ao_start :: method() {
+        g_world_sim = this;
+        if day_time <= 0 {
+            day_time = 8.0;
+        }
+        if season_index < 0 || season_index > 3 {
+            season_index = 0;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        day_time += dt * 0.03;
+        if day_time >= 24.0 {
+            day_time -= 24.0;
+        }
+
+        weather_timer += dt;
+        if weather_timer >= 45.0 {
+            weather_timer = 0.0;
+            weather_index += 1;
+            if weather_index > 3 {
+                weather_index = 0;
+            }
+        }
+
+        season_timer += dt;
+        if season_timer >= 90.0 {
+            season_timer = 0.0;
+            season_index += 1;
+            if season_index > 3 {
+                season_index = 0;
+            }
+        }
+
+        traffic_index = 0;
+        if day_time >= 7.0 && day_time <= 9.0 {
+            traffic_index = 2;
+        } else if day_time >= 16.0 && day_time <= 18.0 {
+            traffic_index = 2;
+        } else if day_time >= 10.0 && day_time <= 15.0 {
+            traffic_index = 1;
+        }
+
+        trade_index = 1;
+        if weather_index == 2 {
+            trade_index = 0;
+        } else if weather_index == 0 {
+            trade_index = 2;
+        }
+
+        tourism_index = 1;
+        if weather_index == 0 && day_time >= 10.0 && day_time <= 17.0 {
+            tourism_index = 2;
+        }
+    }
+
+    get_day_label :: method() -> string {
+        if day_time < 6.0 {
+            return "Night";
+        }
+        if day_time < 12.0 {
+            return "Morning";
+        }
+        if day_time < 18.0 {
+            return "Afternoon";
+        }
+        return "Evening";
+    }
+
+    get_weather_label :: method() -> string {
+        switch weather_index {
+        case 0: return "Clear";
+        case 1: return "Cloudy";
+        case 2: return "Rain";
+        default: return "Breezy";
+        }
+    }
+
+    get_season_label :: method() -> string {
+        switch season_index {
+        case 0: return "Spring";
+        case 1: return "Summer";
+        case 2: return "Autumn";
+        default: return "Winter";
+        }
+    }
+
+    get_traffic_label :: method() -> string {
+        switch traffic_index {
+        case 0: return "Low";
+        case 1: return "Busy";
+        default: return "Rush";
+        }
+    }
+
+    get_trade_label :: method() -> string {
+        switch trade_index {
+        case 0: return "Slow";
+        case 1: return "Steady";
+        default: return "Strong";
+        }
+    }
+
+    get_tourism_label :: method() -> string {
+        switch tourism_index {
+        case 0: return "Quiet";
+        case 1: return "Warm";
+        default: return "Busy";
+        }
+    }
+}
+
+World_Kiosk :: class : Interactable {
+    kiosk_key: string @ao_serialize;
+    kiosk_title: string @ao_serialize;
+    kiosk_message: string @ao_serialize;
+    reward_amount: s64 @ao_serialize;
+
+    ao_start :: method() {
+        if kiosk_key == "" && kiosk_title == "" && reward_amount == 0 {
+            entity.set_local_enabled(false);
+            return;
+        }
+        this.set_listener(this);
+        this.set_text(kiosk_title);
+        this.required_hold_time = 0.0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        player.world_intro_seen = true;
+        first_visit := player.mark_landmark_visited(kiosk_key);
+        if first_visit && reward_amount > 0 {
+            Economy.deposit_currency(player, "Credits", reward_amount);
+            desc := SFX.default_sfx_desc();
+            desc.entity_to_follow = entity.id;
+            desc.volume = 0.45;
+            SFX.play(g_world_ui_buy_sfx, desc);
+        } else {
+            desc := SFX.default_sfx_desc();
+            desc.entity_to_follow = entity.id;
+            desc.volume = 0.4;
+            SFX.play(g_world_ui_click_sfx, desc);
+        }
+
+        player.world_menu_open = true;
+        player.world_menu_title = kiosk_title;
+        player.world_menu_message = kiosk_message;
+        player.world_menu_reward_amount = reward_amount;
+        player.world_menu_reward_label = "";
+        if reward_amount > 0 {
+            player.world_menu_reward_label = "New Credits";
+        }
+    }
+}
+
+Transit_Hub :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Transit");
+        this.required_hold_time = 0.0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        player.travel_to(player.get_next_objective());
+        player.world_intro_seen = true;
+    }
+}
+
+g_world_sim: World_Simulation;
+
+// Per player state
+Player :: class : Player_Base {
+    world_menu_open: bool;
+    world_menu_title: string;
+    world_menu_message: string;
+    world_menu_reward_amount: s64;
+    world_menu_reward_label: string;
+    world_guide_open: bool;
+    world_intro_seen: bool;
+    world_complete: bool;
+    world_complete_reward_claimed: bool;
+    bank_visited: bool;
+    farm_visited: bool;
+    office_visited: bool;
+    school_visited: bool;
+    hospital_visited: bool;
+    airport_visited: bool;
+    factory_visited: bool;
+    market_visited: bool;
+    visited_landmarks_count: s64;
+
+    ao_start :: method() {
+        // Basically on awake/join
+        world_menu_open = false;
+        world_menu_title = "";
+        world_menu_message = "";
+        world_menu_reward_amount = 0;
+        world_menu_reward_label = "";
+        world_guide_open = false;
+        world_intro_seen = false;
+        world_complete = false;
+        world_complete_reward_claimed = false;
+        bank_visited = false;
+        farm_visited = false;
+        office_visited = false;
+        school_visited = false;
+        hospital_visited = false;
+        airport_visited = false;
+        factory_visited = false;
+        market_visited = false;
+        visited_landmarks_count = 0;
+        Economy.delete_save_data(this);
+    }
+
+    travel_to :: method(target: v2) {
+        entity.set_local_position(target);
+        entity.mark_teleported();
+    }
+
+    mark_landmark_visited :: method(key: string) -> bool {
+        visited_before := false;
+        if key == "bank" {
+            visited_before = bank_visited;
+            if !bank_visited {
+                bank_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "farm" {
+            visited_before = farm_visited;
+            if !farm_visited {
+                farm_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "office" {
+            visited_before = office_visited;
+            if !office_visited {
+                office_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "school" {
+            visited_before = school_visited;
+            if !school_visited {
+                school_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "hospital" {
+            visited_before = hospital_visited;
+            if !hospital_visited {
+                hospital_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "airport" {
+            visited_before = airport_visited;
+            if !airport_visited {
+                airport_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "factory" {
+            visited_before = factory_visited;
+            if !factory_visited {
+                factory_visited = true;
+                visited_landmarks_count += 1;
+            }
+        } else if key == "market" {
+            visited_before = market_visited;
+            if !market_visited {
+                market_visited = true;
+                visited_landmarks_count += 1;
+            }
+        }
+        if visited_landmarks_count >= 4 {
+            world_complete = true;
+            if !world_complete_reward_claimed {
+                world_complete_reward_claimed = true;
+                Economy.deposit_currency(this, "Credits", 100);
+            }
+        }
+        return !visited_before;
+    }
+
+    get_next_objective :: method() -> v2 {
+        if !bank_visited {
+            return v2{-10.5, 5.8};
+        }
+        if !farm_visited {
+            return v2{-10.0, -11.6};
+        }
+        if !office_visited {
+            return v2{13.3, 2.6};
+        }
+        if !factory_visited {
+            return v2{-21.2, -1.2};
+        }
+        return v2{0.0, 0.0};
+    }
+
+    get_next_objective_label :: method() -> string {
+        if !bank_visited {
+            return "City Bank";
+        }
+        if !farm_visited {
+            return "Farm Field";
+        }
+        if !office_visited {
+            return "Office District";
+        }
+        if !factory_visited {
+            return "Factory";
+        }
+        return "All landmarks visited";
+    }
+
+    ao_update :: method(dt: float) {
+        // Every frame
+    }
+
+    ao_late_update :: method(dt: float) {
+        if !is_local_or_server() {
+            return;
+        }
+
+        sim := g_world_sim;
+        if #alive(sim) {
+            UIK.begin(UIK.window(UIK.rect_topbar()));
+            top := UIK.layout_row();
+            top.width = UIK.flex(1);
+            top.height = UIK.flex(1);
+            top.padding = v4{10, 16, 10, 16};
+            top.gap = 14;
+            top.cross_align = .CENTER;
+            UIK.panel_begin(top);
+
+            UIK.currency(g_world_coin_icon, Economy.get_balance(this, "Credits"), UIK.text_body());
+
+            progress := format_string("Visited % / 4", {visited_landmarks_count});
+            status := format_string("% • % • traffic % • trade % • tourism %", {sim.get_day_label(), sim.get_weather_label(), sim.get_traffic_label(), sim.get_trade_label(), sim.get_tourism_label()});
+            UIK.text(status, UIK.text_body());
+            season_text := format_string("Season: %", {sim.get_season_label()});
+            UIK.text(season_text, UIK.text_body());
+            UIK.text(progress, UIK.text_body());
+            objective_text := format_string("Next: %", {get_next_objective_label()});
+            UIK.text(objective_text, UIK.text_body());
+        if world_complete {
+                UIK.text("World tour complete!", UIK.text_body());
+                if !world_complete_reward_claimed {
+                    UIK.text("Claim your completion reward by visiting every landmark.", UIK.text_body());
+                } else {
+                    UIK.text("Completion reward granted: +100 Credits", UIK.text_body());
+                }
+            }
+
+            UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+            guide_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+            guide_desc.panel.width = UIK.pixels(120);
+            guide_desc.panel.height = UIK.pixels(40);
+            guide_handle := UIK.button("world_topbar/guide", "Guide", guide_desc);
+
+            UIK.spacer(UIK.pixels(8), UIK.pixels(1));
+            UIK.text("Earth Atlas", UIK.text_title());
+
+            UIK.panel_end();
+            UIK.end();
+
+            if UIK.clicked(guide_handle) {
+                world_guide_open = !world_guide_open;
+            }
+        }
+
+        if !world_intro_seen {
+            arrow_options := Tutorial_Arrow.default_options();
+            arrow_options.alpha = 1;
+            arrow_options.far = true;
+            arrow_options.near = true;
+            arrow_options.bob_scale = 0.5;
+            arrow_options.bob_bias = 1.5;
+            Tutorial_Arrow.draw(this, get_next_objective(), arrow_options);
+        }
+
+        if world_guide_open {
+            UIK.begin(UIK.modal(UIK.rect_window_small(), 31));
+            shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+            shell.padding = v4{14, 16, 14, 16};
+            shell.gap = 8;
+            UIK.panel_begin(shell);
+
+            exit_handle := UIK.title_area(UIK.title_area_desc("World Guide"));
+            UIK.text("Use kiosks to learn about banks, schools, hospitals, factories, airports, farms, and ports.", UIK.text_body());
+            UIK.text("District activity updates with time, weather, traffic, trade, and tourism.", UIK.text_body());
+            UIK.text("Open any landmark kiosk to collect a small Credit reward or read a description.", UIK.text_body());
+
+            close_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+            close_desc.panel.width = UIK.flex(1);
+            close_desc.panel.height = UIK.pixels(54);
+            close_handle := UIK.button("world_guide/close", "Close Guide", close_desc);
+
+            UIK.panel_end();
+            UIK.end();
+
+            if UIK.clicked(exit_handle) || UIK.clicked(close_handle) {
+                world_guide_open = false;
+            }
+        }
+
+        if world_menu_open {
+            UIK.begin(UIK.modal(UIK.rect_window_small(), 30));
+            shell := UIK.panel_modal(.BROWN);
+            shell.padding = v4{14, 16, 14, 16};
+            shell.gap = 10;
+            UIK.panel_begin(shell);
+
+            title_desc := UIK.title_area_desc(world_menu_title);
+            exit_handle := UIK.title_area(title_desc);
+
+            UIK.text(world_menu_message, UIK.text_body());
+
+            if world_menu_reward_amount > 0 {
+                reward_text := format_string("Reward on use: +% Credits", {world_menu_reward_amount});
+                UIK.text(reward_text, UIK.text_body());
+                UIK.text("Family-friendly reward for visiting the district.", UIK.text_body());
+            }
+
+            close_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+            close_desc.panel.width = UIK.flex(1);
+            close_desc.panel.height = UIK.pixels(54);
+            close_handle := UIK.button("world_menu/close", "Close", close_desc);
+
+            UIK.panel_end();
+            UIK.end();
+
+            if UIK.clicked(exit_handle) || UIK.clicked(close_handle) {
+                world_menu_open = false;
+            }
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}

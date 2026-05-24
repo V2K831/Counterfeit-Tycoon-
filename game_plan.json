@@ -1,0 +1,40 @@
+{
+  "game": "Earth City Atlas",
+  "description": "A kid-friendly multiplayer world atlas with living city districts, transport hubs, biomes, and simple real-time simulation systems.",
+  "scene_epics": [
+    {
+      "name": "Global District World",
+      "status": "in_progress",
+      "tasks": [
+        { "name": "Place terrain, city, and biome chunks to cover the whole playable world", "done": true },
+        { "name": "Add landmark buildings for city, farm, port, airport, school, hospital, and industry districts", "done": true },
+        { "name": "Place transport props and clear pathing corridors between districts", "done": true }
+      ],
+      "verified": false
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "World Kiosk Interaction",
+      "status": "done",
+      "tasks": [
+        { "name": "Create reusable interactable kiosks for district info and simple actions", "done": true },
+        { "name": "Route all modal UI through Player ao_late_update using UIK", "done": true },
+        { "name": "Add closeable menus with safe handle handling", "done": true }
+      ],
+      "gate_test": "test_gate_world_kiosk_ui",
+      "gate_passed": true
+    },
+    {
+      "name": "Living World Simulation",
+      "status": "done",
+      "tasks": [
+        { "name": "Create a synced world state component for day/night, weather, and district activity", "done": true },
+        { "name": "Register economy currency and basic production chain hooks", "done": true },
+        { "name": "Expose world status in the HUD without using server-only gameplay branches", "done": true }
+      ],
+      "gate_test": "test_gate_living_world_sim",
+      "gate_passed": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+8937d1d25df5f15c.png
+	size: 4076, 1636
+	filter: Linear, Linear
+	scale: 0.5
+boat ripples/Layer 29
+	bounds: 1443, 1106, 1563, 523
+boat ripples/Layer 30
+	bounds: 859, 167, 1308, 415
+boat ripples/Layer 31
+	bounds: 1443, 588, 1530, 512
+boat/boat overlay
+	bounds: 6, 956, 1431, 673
+broken boat/boat halves and debris/boat l
+	bounds: 6, 228, 722, 847
+	rotate: 90
+broken boat/boat halves and debris/boat r
+	bounds: 3011, 815, 814, 759
+	rotate: 90
+broken boat/boat halves and debris/debris
+	bounds: 3881, 1552, 77, 62
+	rotate: 90
+broken boat/boat halves and debris/debris 2
+	bounds: 3777, 1497, 132, 98
+	rotate: 90
+broken boat/boat halves and debris/debris 3
+	bounds: 3949, 1510, 44, 45
+broken boat/boat halves and debris/debris 4
+	bounds: 3949, 1561, 68, 67
+	rotate: 90
+broken boat/boat halves and debris/debris 5
+	bounds: 3881, 1520, 28, 26
+broken boat/boat halves and debris/debris 6
+	bounds: 4022, 1569, 60, 41
+	rotate: 90
+broken boat/boat halves and debris/debris 7
+	bounds: 4022, 1513, 50, 47
+	rotate: 90
+broken boat/boat shadows/l
+	bounds: 2173, 6, 727, 576
+broken boat/boat shadows/r
+	bounds: 2979, 189, 814, 620

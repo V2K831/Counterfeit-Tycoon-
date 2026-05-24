@@ -1,0 +1,498 @@
+{
+"skeleton": { "hash": "Il1rbM8l6Rk", "spine": "4.0.64", "x": -319.48, "y": -136.83, "width": 677, "height": 514.23 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "position", "parent": "root" },
+	{ "name": "fire_truck_all", "parent": "position" },
+	{ "name": "fire_truck", "parent": "fire_truck_all" },
+	{ "name": "tire_back_2", "parent": "fire_truck_all", "x": -157.1, "y": -131.78 },
+	{ "name": "tire_back_1", "parent": "tire_back_2", "x": -0.74, "y": 76.82 },
+	{ "name": "tire_front_2", "parent": "position", "x": 106.99, "y": -129.97 },
+	{ "name": "tire_front_1", "parent": "tire_front_2", "x": 1.37, "y": 77.02 },
+	{ "name": "water_fx", "parent": "fire_truck", "x": 344.11, "y": 3.28, "scaleX": 0.8 },
+	{ "name": "headlight_bottom", "parent": "fire_truck_all", "x": 209.8, "y": 187.92 },
+	{ "name": "headlight_top", "parent": "fire_truck_all", "x": 274.58, "y": 333.66 }
+],
+"slots": [
+	{ "name": "firetruck_sideways_shadow", "bone": "fire_truck_all", "attachment": "firetruck_sideways_shadow" },
+	{ "name": "2x1", "bone": "fire_truck_all" },
+	{ "name": "2x2", "bone": "fire_truck_all" },
+	{ "name": "firetruck_sideways_tyre_back", "bone": "tire_back_1", "attachment": "firetruck_sideways_tyre_back" },
+	{ "name": "firetruck_sideways_tyre_front", "bone": "tire_front_1", "attachment": "firetruck_sideways_tyre_front" },
+	{ "name": "firetruck_sideways_body", "bone": "fire_truck", "attachment": "firetruck_sideways_body" },
+	{ "name": "firetruck_sideways_bottom", "bone": "headlight_bottom" },
+	{ "name": "firetruck_sideways_top", "bone": "headlight_top" },
+	{ "name": "primespray/1", "bone": "water_fx" }
+],
+"transform": [
+	{
+		"name": "tire_back_CON",
+		"order": 1,
+		"bones": [ "tire_back_2" ],
+		"target": "fire_truck",
+		"x": -161.32,
+		"y": -133.65,
+		"mixRotate": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "tire_front_CON",
+		"bones": [ "tire_front_2" ],
+		"target": "fire_truck",
+		"x": 103.46,
+		"y": -133.02,
+		"mixRotate": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	}
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"2x1": {
+				"2x1": { "x": 522.34, "y": 91.56, "width": 375, "height": 185 }
+			},
+			"2x2": {
+				"2x1": { "x": 522.43, "y": -97.82, "width": 375, "height": 185 }
+			},
+			"firetruck_sideways_body": {
+				"firetruck_sideways_body": { "x": 19.02, "y": 134.4, "width": 677, "height": 486 }
+			},
+			"firetruck_sideways_bottom": {
+				"firetruck_sideways_bottom": { "x": -4.96, "y": 8.43, "width": 343, "height": 253 }
+			},
+			"firetruck_sideways_shadow": {
+				"firetruck_sideways_shadow": { "x": 14.53, "y": -47.83, "width": 644, "height": 178 }
+			},
+			"firetruck_sideways_top": {
+				"firetruck_sideways_top": { "x": -19.47, "y": 7.21, "width": 243, "height": 201 }
+			},
+			"firetruck_sideways_tyre_back": {
+				"firetruck_sideways_tyre_back": { "x": 0.01, "y": 0.85, "width": 160, "height": 160 }
+			},
+			"firetruck_sideways_tyre_front": {
+				"firetruck_sideways_tyre_front": { "x": 0.43, "y": -0.27, "width": 160, "height": 160 }
+			},
+			"primespray/1": {
+				"primespray/1": { "x": 232.5, "y": -14.8, "width": 499, "height": 525 },
+				"primespray/2": { "x": 232.5, "y": -14.8, "width": 498, "height": 537 },
+				"primespray/3": { "x": 217.62, "y": -14.04, "width": 491, "height": 534 },
+				"primespray/4": { "x": 217.62, "y": -25.16, "width": 488, "height": 558 }
+			}
+		}
+	}
+],
+"animations": {
+	"drive": {
+		"slots": {
+			"firetruck_sideways_bottom": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.3333, "color": "ffffff00" },
+					{ "time": 0.6667, "color": "ffffffff" },
+					{ "time": 1, "color": "ffffff00" },
+					{ "time": 1.3333, "color": "ffffffff" },
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 2, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "name": "firetruck_sideways_bottom" }
+				]
+			},
+			"firetruck_sideways_top": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.3333, "color": "ffffffff" },
+					{ "time": 0.6667, "color": "ffffff00" },
+					{ "time": 1, "color": "ffffffff" },
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.6667, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "firetruck_sideways_top" }
+				]
+			}
+		},
+		"bones": {
+			"tire_back_1": {
+				"rotate": [
+					{},
+					{ "time": 0.3333, "value": -182.7 },
+					{ "time": 0.6667, "value": -357.53 },
+					{ "time": 1, "value": -536.85 },
+					{ "time": 1.3333, "value": -717.08 },
+					{ "time": 1.6667, "value": -900.45 },
+					{ "time": 2, "value": -1075.05 }
+				]
+			},
+			"tire_front_1": {
+				"rotate": [
+					{},
+					{ "time": 0.3333, "value": -182.7 },
+					{ "time": 0.6667, "value": -357.53 },
+					{ "time": 1, "value": -536.85 },
+					{ "time": 1.3333, "value": -717.08 },
+					{ "time": 1.6667, "value": -900.45 },
+					{ "time": 2, "value": -1075.05 }
+				]
+			},
+			"fire_truck": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.93 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 0.93,
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 0.93, 0.556, 1 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 0.93 ]
+					},
+					{
+						"time": 1,
+						"y": 0.93,
+						"curve": [ 1.111, 1, 1.222, 1, 1.111, 0.93, 1.222, 1 ]
+					},
+					{
+						"time": 1.3333,
+						"curve": [ 1.444, 1, 1.556, 1, 1.444, 1, 1.556, 0.93 ]
+					},
+					{
+						"time": 1.6667,
+						"y": 0.93,
+						"curve": [ 1.778, 1, 1.889, 1, 1.778, 0.93, 1.889, 1 ]
+					},
+					{ "time": 2 }
+				]
+			},
+			"tire_back_2": {
+				"rotate": [
+					{ "value": 1.2 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 },
+					{ "time": 1, "y": 0.933 },
+					{ "time": 1.3333 },
+					{ "time": 1.6667, "y": 0.933 },
+					{ "time": 2 }
+				]
+			},
+			"tire_front_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 },
+					{ "time": 1, "y": 0.933 },
+					{ "time": 1.3333 },
+					{ "time": 1.6667, "y": 0.933 },
+					{ "time": 2 }
+				]
+			}
+		},
+		"transform": {
+			"tire_back_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"tire_front_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		}
+	},
+	"ending_spray": {
+		"slots": {
+			"primespray/1": {
+				"rgba": [
+					{ "time": 0.4667, "color": "ffffffff" },
+					{ "time": 0.6, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "primespray/1" },
+					{ "time": 0.0667, "name": "primespray/2" },
+					{ "time": 0.1333, "name": "primespray/3" },
+					{ "time": 0.2, "name": "primespray/4" },
+					{ "time": 0.2667, "name": "primespray/1" },
+					{ "time": 0.3333, "name": "primespray/2" },
+					{ "time": 0.4, "name": "primespray/3" },
+					{ "time": 0.4667, "name": "primespray/4" },
+					{ "time": 0.5333, "name": "primespray/1" },
+					{ "time": 0.6, "name": "primespray/2" },
+					{ "time": 0.6667, "name": "primespray/3" }
+				]
+			}
+		},
+		"bones": {
+			"water_fx": {
+				"rotate": [
+					{},
+					{ "time": 0.3333, "value": -17.12 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 0.781, "y": 0.563 },
+					{ "time": 0.4667, "x": 0.59, "y": 0.284 }
+				],
+				"shear": [
+					{},
+					{ "time": 0.3333, "x": -8.51, "y": -24.42 },
+					{ "time": 0.4667, "x": -19.92, "y": -59.41 }
+				]
+			},
+			"fire_truck": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.93 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 0.93,
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 0.93, 0.556, 1 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_back_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_front_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			}
+		},
+		"transform": {
+			"tire_back_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"tire_front_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		}
+	},
+	"idle": {
+		"bones": {
+			"fire_truck": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.93 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 0.93,
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 0.93, 0.556, 1 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_back_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_front_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			}
+		},
+		"transform": {
+			"tire_back_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"tire_front_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		}
+	},
+	"spray": {
+		"slots": {
+			"primespray/1": {
+				"attachment": [
+					{ "name": "primespray/1" },
+					{ "time": 0.0667, "name": "primespray/2" },
+					{ "time": 0.1333, "name": "primespray/3" },
+					{ "time": 0.2, "name": "primespray/4" },
+					{ "time": 0.2667, "name": "primespray/1" },
+					{ "time": 0.3333, "name": "primespray/2" },
+					{ "time": 0.4, "name": "primespray/3" },
+					{ "time": 0.4667, "name": "primespray/4" },
+					{ "time": 0.5333, "name": "primespray/1" },
+					{ "time": 0.6, "name": "primespray/2" },
+					{ "time": 0.6667, "name": "primespray/3" },
+					{ "time": 0.7333, "name": "primespray/4" },
+					{ "time": 0.8, "name": "primespray/1" },
+					{ "time": 0.8667, "name": "primespray/2" },
+					{ "time": 0.9333, "name": "primespray/3" },
+					{ "time": 1, "name": "primespray/4" },
+					{ "time": 1.0667, "name": "primespray/1" },
+					{ "time": 1.1333, "name": "primespray/2" },
+					{ "time": 1.2, "name": "primespray/3" },
+					{ "time": 1.2667, "name": "primespray/4" },
+					{ "time": 1.3333, "name": "primespray/1" },
+					{ "time": 1.4, "name": "primespray/2" },
+					{ "time": 1.4667, "name": "primespray/3" },
+					{ "time": 1.5333, "name": "primespray/4" },
+					{ "time": 1.6, "name": "primespray/1" },
+					{ "time": 1.6667, "name": "primespray/2" },
+					{ "time": 1.7333, "name": "primespray/3" },
+					{ "time": 1.8, "name": "primespray/4" },
+					{ "time": 1.8667, "name": "primespray/1" },
+					{ "time": 1.9333, "name": "primespray/2" },
+					{ "time": 2, "name": "primespray/3" }
+				]
+			}
+		},
+		"bones": {
+			"fire_truck": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.93 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 0.93,
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 0.93, 0.556, 1 ]
+					},
+					{
+						"time": 0.6667,
+						"curve": [ 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 0.93 ]
+					},
+					{
+						"time": 1,
+						"y": 0.93,
+						"curve": [ 1.111, 1, 1.222, 1, 1.111, 0.93, 1.222, 1 ]
+					},
+					{
+						"time": 1.3333,
+						"curve": [ 1.444, 1, 1.556, 1, 1.444, 1, 1.556, 0.93 ]
+					},
+					{
+						"time": 1.6667,
+						"y": 0.93,
+						"curve": [ 1.778, 1, 1.889, 1, 1.778, 0.93, 1.889, 1 ]
+					},
+					{ "time": 2 }
+				]
+			},
+			"tire_back_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 },
+					{ "time": 1, "y": 0.933 },
+					{ "time": 1.3333 },
+					{ "time": 1.6667, "y": 0.933 },
+					{ "time": 2 }
+				]
+			},
+			"tire_front_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 },
+					{ "time": 1, "y": 0.933 },
+					{ "time": 1.3333 },
+					{ "time": 1.6667, "y": 0.933 },
+					{ "time": 2 }
+				]
+			}
+		},
+		"transform": {
+			"tire_back_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"tire_front_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		}
+	},
+	"start_spray": {
+		"slots": {
+			"primespray/1": {
+				"attachment": [
+					{ "time": 0.2, "name": "primespray/1" },
+					{ "time": 0.2667, "name": "primespray/2" },
+					{ "time": 0.3333, "name": "primespray/3" },
+					{ "time": 0.4, "name": "primespray/4" },
+					{ "time": 0.4667, "name": "primespray/1" },
+					{ "time": 0.5333, "name": "primespray/2" },
+					{ "time": 0.6, "name": "primespray/3" },
+					{ "time": 0.6667, "name": "primespray/4" }
+				]
+			}
+		},
+		"bones": {
+			"fire_truck": {
+				"scale": [
+					{
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 0.93 ]
+					},
+					{
+						"time": 0.3333,
+						"y": 0.93,
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 0.93, 0.556, 1 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_back_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			},
+			"tire_front_2": {
+				"scale": [
+					{},
+					{ "time": 0.3333, "y": 0.933 },
+					{ "time": 0.6667 }
+				]
+			},
+			"water_fx": {
+				"scale": [
+					{ "x": 0.246, "y": 0.017, "curve": "stepped" },
+					{
+						"time": 0.2,
+						"x": 0.246,
+						"y": 0.017,
+						"curve": [ 0.244, 0.789, 0.289, 1.875, 0.244, 0.233, 0.289, 0.534 ]
+					},
+					{
+						"time": 0.3333,
+						"x": 1.875,
+						"y": 0.665,
+						"curve": [ 0.4, 1.875, 0.467, 1.292, 0.4, 0.862, 0.467, 0.888 ]
+					},
+					{ "time": 0.5333 }
+				]
+			}
+		},
+		"transform": {
+			"tire_back_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"tire_front_CON": [
+				{ "mixRotate": 0, "mixX": 0, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		}
+	},
+	"still": {}
+}
+}

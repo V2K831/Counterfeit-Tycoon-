@@ -1,0 +1,78 @@
+test_gate_world_kiosk_ui :: proc() {
+    Test.assert_entity_exists("world sim exists", "World_Simulation");
+    Test.assert_balance("starts with no credits", "Credits", 0);
+    Test.screenshot("world_hud_initial");
+
+    Test.teleport({-10.5, 5.8});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("bank is interactable", "Bank_District");
+    Test.interact_with("Bank_District");
+    Test.wait_seconds(1.0);
+
+    Test.assert_balance("bank interaction rewarded credits", "Credits", 25);
+
+    Test.teleport({-10, -11.6});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("farm is interactable", "Farm_Field");
+    Test.interact_with("Farm_Field");
+    Test.wait_seconds(1.0);
+    Test.assert_balance("farm interaction rewarded credits", "Credits", 37);
+
+    Test.teleport({13.3, 2.6});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("office is interactable", "Office_District");
+    Test.interact_with("Office_District");
+    Test.wait_seconds(1.0);
+    Test.assert_balance("office interaction rewarded credits", "Credits", 42);
+
+    Test.screenshot("bank_kiosk_menu");
+}
+
+test_gate_transit_hub :: proc() {
+    Test.teleport({-3.1, 2.8});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("transit hub usable", "City_Upper_Middle");
+    Test.interact_with("City_Upper_Middle");
+    Test.wait_seconds(0.5);
+    Test.assert_player_near("travel moved player to bank", {-10.5, 5.8}, 4.0);
+    Test.screenshot("transit_hub_travel");
+}
+
+test_gate_world_completion :: proc() {
+    Test.assert_balance("starts empty", "Credits", 0);
+
+    Test.teleport({-10.5, 5.8});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Bank_District");
+    Test.wait_seconds(0.5);
+
+    Test.teleport({-10.0, -11.6});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Farm_Field");
+    Test.wait_seconds(0.5);
+
+    Test.teleport({13.3, 2.6});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Office_District");
+    Test.wait_seconds(0.5);
+
+    Test.teleport({-21.2, -1.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Factory_Block");
+    Test.wait_seconds(0.5);
+
+    Test.assert_balance("completion reward received", "Credits", 152);
+    Test.screenshot("world_completion_reward");
+}
+
+test_gate_living_world_sim :: proc() {
+    Test.assert_entity_exists("world sim exists", "World_Simulation");
+    Test.assert_component_float("day starts at 8", "World_Simulation", "World_Simulation.day_time", 8.0, 0.15);
+    Test.assert_component_int("weather starts clear", "World_Simulation", "World_Simulation.weather_index", 0);
+    Test.assert_component_int("season starts spring", "World_Simulation", "World_Simulation.season_index", 0);
+
+    Test.wait_seconds(4.0);
+    Test.assert_component_float("day time advances", "World_Simulation", "World_Simulation.day_time", 8.12, 0.2);
+    Test.assert_component_int("season stays spring", "World_Simulation", "World_Simulation.season_index", 0);
+    Test.screenshot("world_simulation_hud");
+}

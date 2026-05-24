@@ -1,0 +1,92 @@
+1c047325c1df3791.png
+	size: 3940, 3940
+	filter: Linear, Linear
+school/school crewmate/paper_flying_1
+	bounds: 82, 3840, 105, 96
+	offsets: 1, 1, 107, 98
+school/school crewmate/toilet_paper
+	bounds: 2, 3864, 78, 72
+school/school fire/ignite 1
+	bounds: 189, 3746, 190, 198
+	offsets: 1, 1, 192, 200
+	rotate: 90
+school/school fire/ignite 2
+	bounds: 1924, 2136, 1133, 667
+	offsets: 1, 1, 1135, 669
+school/school fire/loop_bot_1
+	bounds: 2, 3340, 1920, 301
+	offsets: 1, 1, 1922, 303
+school/school fire/loop_bot_2
+	bounds: 1924, 3297, 1920, 344
+	offsets: 1, 1, 1922, 346
+school/school fire/loop_bot_3
+	bounds: 389, 3643, 1920, 293
+	offsets: 1, 1, 1922, 295
+school/school fire/loop_mid_1
+	bounds: 2, 2278, 1920, 604
+	offsets: 1, 1, 1922, 606
+school/school fire/loop_mid_2
+	bounds: 2, 1606, 1920, 670
+	offsets: 1, 1, 1922, 672
+school/school fire/loop_mid_3
+	bounds: 1924, 1400, 1920, 734
+	offsets: 1, 1, 1922, 736
+school/school fire/loop_top_2
+	bounds: 2, 2884, 1920, 454
+	offsets: 1, 1, 1922, 456
+school/school fire/loop_top_3
+	bounds: 1924, 2805, 1920, 490
+	offsets: 1, 1, 1922, 492
+school/school toilet paper/1
+	bounds: 1924, 557, 1920, 841
+	offsets: 1, 1, 1922, 852
+school/school toilet paper/2
+	bounds: 2, 2, 1682, 859
+	offsets: 1, 1, 1684, 861
+school/school toilet paper/3
+	bounds: 2, 863, 1920, 741
+	offsets: 1, 1, 1922, 743
+
+70edc39699b4ef5c.png
+	size: 3848, 3848
+	filter: Linear, Linear
+school/building on fire
+	bounds: 1924, 748, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_1
+	bounds: 1924, 1830, 1920, 1050
+	offsets: 1, 1, 1922, 1052
+school/school fire/ignite 3
+	bounds: 2, 2921, 1502, 923
+	offsets: 1, 1, 1504, 925
+school/school fire/ignite 4
+	bounds: 2, 1858, 1920, 1022
+	offsets: 1, 1, 1922, 1024
+school/school fire/ignite 5
+	bounds: 2, 801, 1920, 1055
+	offsets: 1, 1, 1922, 1057
+school/school fire/loop_top_1
+	bounds: 1506, 2882, 1920, 962
+	offsets: 1, 1, 1922, 964
+
+1ebfd5d917d5380c.png
+	size: 3848, 3848
+	filter: Linear, Linear
+school/building
+	bounds: 2, 2764, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_2
+	bounds: 2, 1682, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_3
+	bounds: 1924, 2764, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_4
+	bounds: 2, 600, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_5
+	bounds: 1924, 1682, 1920, 1080
+	offsets: 1, 1, 1922, 1082
+school/school explode/frame_6
+	bounds: 1924, 600, 1920, 1080
+	offsets: 1, 1, 1922, 1082

@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Interactive Earth Simula"
+            id: "69f2e0ede65a8055a364b712"
+        }
+    ]
+}

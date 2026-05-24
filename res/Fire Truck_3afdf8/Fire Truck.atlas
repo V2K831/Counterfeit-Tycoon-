@@ -1,0 +1,40 @@
+3afdf884d4439315.png
+	size: 1600, 1600
+	filter: Linear, Linear
+2x1
+	bounds: 966, 1414, 373, 183
+	offsets: 1, 1, 375, 185
+firetruck_sideways_body
+	bounds: 904, 912, 675, 484
+	offsets: 1, 1, 677, 486
+firetruck_sideways_bottom
+	bounds: 2, 1168, 341, 251
+	offsets: 1, 1, 343, 253
+firetruck_sideways_shadow
+	bounds: 322, 1421, 642, 176
+	offsets: 1, 1, 644, 178
+firetruck_sideways_top
+	bounds: 1341, 1398, 241, 199
+	offsets: 1, 1, 243, 201
+firetruck_sideways_tyre_back
+	bounds: 2, 1439, 158, 158
+	offsets: 1, 1, 160, 160
+firetruck_sideways_tyre_front
+	bounds: 162, 1439, 158, 158
+	offsets: 1, 1, 160, 160
+primespray/1
+	bounds: 1074, 413, 497, 523
+	offsets: 1, 1, 499, 525
+	rotate: 90
+primespray/2
+	bounds: 536, 414, 496, 536
+	offsets: 1, 1, 498, 537
+	rotate: 90
+primespray/3
+	bounds: 2, 442, 489, 532
+	offsets: 1, 1, 491, 534
+	rotate: 90
+primespray/4
+	bounds: 345, 933, 486, 557
+	offsets: 1, 1, 488, 558
+	rotate: 90
