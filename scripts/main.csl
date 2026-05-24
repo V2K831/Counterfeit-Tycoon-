@@ -1,0 +1,109 @@
+import "core:ao"
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    // Called before the scene is loaded (economy registration etc...)
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+// Per player state
+Player :: class : Player_Base {
+    city_menu_open: bool;
+    city_status_message: string;
+    city_vote_target_user_id: string;
+    city_is_running_for_mayor: bool;
+    city_job_role: string;
+    home_house_name: string;
+    city_pending_action: string;
+    city_pending_action_arg: string;
+    city_pending_action_frame: u64;
+
+    ao_start :: method() {
+        city_menu_open = false;
+        city_status_message = "";
+        city_vote_target_user_id = "";
+        city_is_running_for_mayor = false;
+        city_job_role = "";
+        home_house_name = "";
+        city_pending_action = "";
+        city_pending_action_arg = "";
+        city_pending_action_frame = 0;
+    }
+
+    ao_update :: method(dt: float) {
+        if city_pending_action != "" && get_frame_number() > city_pending_action_frame {
+            ensure_city_government();
+            if g_city_government != null {
+                if city_pending_action == "run_for_office" {
+                    g_city_government.run_for_office(this);
+                } else if city_pending_action == "withdraw_campaign" {
+                    g_city_government.withdraw_campaign(this);
+                } else if city_pending_action == "build_park" {
+                    g_city_government.approve_park_plan(this);
+                } else if city_pending_action == "fund_school" {
+                    g_city_government.approve_school_plan(this);
+                } else if city_pending_action == "assign_job_role" {
+                    g_city_government.assign_job_role(this, city_pending_action_arg);
+                } else if city_pending_action == "vote_for_candidate" {
+                    g_city_government.vote_for_candidate(this, city_pending_action_arg);
+                } else if city_pending_action == "close_menu" {
+                    city_menu_open = false;
+                    g_city_government.open_menu_user_id = "";
+                }
+            }
+
+            city_pending_action = "";
+            city_pending_action_arg = "";
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        if !is_local_or_server() {
+            return;
+        }
+
+        ensure_city_government();
+
+        if g_city_government != null && g_city_government.open_menu_user_id == get_user_id() {
+            city_menu_open = true;
+        }
+
+        if g_city_government != null {
+            draw_city_hud(this, g_city_government);
+
+            if is_local() && city_menu_open {
+                draw_city_hall_menu(this, g_city_government);
+            }
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}

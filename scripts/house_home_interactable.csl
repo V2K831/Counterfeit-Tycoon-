@@ -1,0 +1,35 @@
+House_Home_Interactable :: class : Interactable {
+    house_name: string;
+    claimed_user_id: string;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Live Here");
+        this.required_hold_time = 0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if claimed_user_id == "" {
+            claimed_user_id = player.get_user_id();
+            player.home_house_name = house_name;
+            player.city_status_message = format_string("Moved into %.", {house_name});
+            return;
+        }
+
+        if claimed_user_id == player.get_user_id() {
+            player.home_house_name = house_name;
+            player.city_status_message = format_string("Welcome home to %.", {house_name});
+            return;
+        }
+
+        owner_name := Game.lookup_player_name(claimed_user_id);
+        if owner_name == "" {
+            owner_name = "another player";
+        }
+        player.city_status_message = format_string("% is already occupied by %.", {house_name, owner_name});
+    }
+}

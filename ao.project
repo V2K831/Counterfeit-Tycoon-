@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Kid-Friendly City Sim"
+            id: "69f2e0ede65a8055a364b712"
+        }
+    ]
+}

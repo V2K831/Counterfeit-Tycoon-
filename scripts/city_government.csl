@@ -1,0 +1,479 @@
+g_city_government: City_Government;
+
+ensure_city_government :: proc() {
+    if g_city_government != null {
+        return;
+    }
+
+    for government: component_iterator(City_Government) {
+        g_city_government = government;
+        break;
+    }
+}
+
+City_Government :: class : Component {
+    park_upgrade: Park_Upgrade_Marker;
+    school_upgrade: School_Upgrade_Marker;
+
+    mayor_user_id: string;
+    mayor_name: string;
+    city_happiness: float;
+    park_projects: s64;
+    school_projects: s64;
+    open_menu_user_id: string;
+
+    ao_start :: method() {
+        if g_city_government == null {
+            g_city_government = this;
+        }
+
+        if city_happiness <= 0 {
+            city_happiness = 50;
+        }
+
+        if park_projects < 0 {
+            park_projects = 0;
+        }
+
+        if school_projects < 0 {
+            school_projects = 0;
+        }
+
+        cache_scene_refs();
+    }
+
+    ao_update :: method(dt: float) {
+        if g_city_government == null {
+            g_city_government = this;
+        }
+
+        cache_scene_refs();
+
+        if park_projects > 0 && #alive(park_upgrade) {
+            park_upgrade.entity.set_local_enabled(true);
+        }
+
+        if school_projects > 0 && #alive(school_upgrade) {
+            school_upgrade.entity.set_local_enabled(true);
+        }
+
+        refresh_mayor();
+    }
+
+    cache_scene_refs :: method() {
+        if !#alive(park_upgrade) {
+            for marker: component_iterator(Park_Upgrade_Marker) {
+                park_upgrade = marker;
+                park_upgrade.entity.set_local_enabled(false);
+                break;
+            }
+        }
+
+        if !#alive(school_upgrade) {
+            for marker: component_iterator(School_Upgrade_Marker) {
+                school_upgrade = marker;
+                school_upgrade.entity.set_local_enabled(false);
+                break;
+            }
+        }
+    }
+
+    refresh_mayor :: method() {
+        active_players := unique_active_player_count();
+        best_votes: s64 = 0;
+        best_user_id: string = "";
+        best_name: string = "";
+
+        for player: component_iterator(Player) {
+            if !player.city_is_running_for_mayor {
+                continue;
+            }
+
+            votes := unique_vote_count_for(player.get_user_id());
+            if votes > best_votes {
+                best_votes = votes;
+                best_user_id = player.get_user_id();
+                best_name = player.get_username();
+            }
+        }
+
+        if best_votes > 0 && best_votes * 2 > active_players {
+            mayor_user_id = best_user_id;
+            mayor_name = best_name;
+        }
+    }
+
+    vote_count_for :: method(candidate_user_id: string) -> s64 {
+        votes: s64 = 0;
+        unique_voters: [64]string;
+        unique_voter_count: s64 = 0;
+        for player: component_iterator(Player) {
+            voter_id := player.get_user_id();
+            already_counted := false;
+            for i: 0..unique_voter_count - 1 {
+                if unique_voters[i] == voter_id {
+                    already_counted = true;
+                    break;
+                }
+            }
+
+            if already_counted {
+                continue;
+            }
+
+            unique_voters[unique_voter_count] = voter_id;
+            unique_voter_count += 1;
+
+            if player.city_vote_target_user_id == candidate_user_id {
+                votes += 1;
+            }
+        }
+
+        return votes;
+    }
+
+    active_player_count :: method() -> s64 {
+        count: s64 = 0;
+        for player: component_iterator(Player) {
+            count += 1;
+        }
+        return count;
+    }
+
+    unique_active_player_count :: method() -> s64 {
+        unique_ids: [64]string;
+        unique_count: s64 = 0;
+
+        for player: component_iterator(Player) {
+            user_id := player.get_user_id();
+            already_seen := false;
+
+            for i: 0..unique_count - 1 {
+                if unique_ids[i] == user_id {
+                    already_seen = true;
+                    break;
+                }
+            }
+
+            if already_seen {
+                continue;
+            }
+
+            unique_ids[unique_count] = user_id;
+            unique_count += 1;
+        }
+
+        return unique_count;
+    }
+
+    unique_vote_count_for :: method(candidate_user_id: string) -> s64 {
+        votes: s64 = 0;
+        unique_voters: [64]string;
+        unique_voter_count: s64 = 0;
+
+        for player: component_iterator(Player) {
+            voter_id := player.get_user_id();
+            already_seen := false;
+
+            for i: 0..unique_voter_count - 1 {
+                if unique_voters[i] == voter_id {
+                    already_seen = true;
+                    break;
+                }
+            }
+
+            if already_seen {
+                continue;
+            }
+
+            unique_voters[unique_voter_count] = voter_id;
+            unique_voter_count += 1;
+
+            if player.city_vote_target_user_id == candidate_user_id {
+                votes += 1;
+            }
+        }
+
+        return votes;
+    }
+
+    candidate_exists :: method(candidate_user_id: string) -> bool {
+        for player: component_iterator(Player) {
+            if player.city_is_running_for_mayor && player.get_user_id() == candidate_user_id {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    run_for_office :: method(player: Player) {
+        player.city_is_running_for_mayor = true;
+        if player.city_vote_target_user_id == "" {
+            player.city_vote_target_user_id = player.get_user_id();
+        }
+    }
+
+    withdraw_campaign :: method(player: Player) {
+        player.city_is_running_for_mayor = false;
+    }
+
+    vote_for_candidate :: method(player: Player, candidate_user_id: string) -> bool {
+        if !candidate_exists(candidate_user_id) {
+            player.city_status_message = "That player is not running.";
+            return false;
+        }
+
+        player.city_vote_target_user_id = candidate_user_id;
+        player.city_status_message = "Vote recorded.";
+        return true;
+    }
+
+    approve_park_plan :: method(player: Player) -> bool {
+        if player.get_user_id() != mayor_user_id {
+            player.city_status_message = "Only the mayor can approve parks.";
+            return false;
+        }
+
+        park_projects += 1;
+        city_happiness = clamp(city_happiness + 10 + park_project_bonus_for(player).(float), 0, 100);
+        if #alive(park_upgrade) {
+            park_upgrade.entity.set_local_enabled(true);
+        }
+        player.city_status_message = "Park project approved.";
+        return true;
+    }
+
+    approve_school_plan :: method(player: Player) -> bool {
+        if player.get_user_id() != mayor_user_id {
+            player.city_status_message = "Only the mayor can approve schools.";
+            return false;
+        }
+
+        school_projects += 1;
+        city_happiness = clamp(city_happiness + 10 + school_project_bonus_for(player).(float), 0, 100);
+        if #alive(school_upgrade) {
+            school_upgrade.entity.set_local_enabled(true);
+        }
+        player.city_status_message = "School project approved.";
+        return true;
+    }
+
+    assign_job_role :: method(player: Player, role_name: string) {
+        player.city_job_role = role_name;
+        player.city_status_message = format_string("Job role set to %.", {role_name});
+    }
+
+    park_project_bonus_for :: method(player: Player) -> s64 {
+        if player.city_job_role == "Park Keeper" {
+            return 5;
+        }
+        if player.city_job_role == "Builder" || player.city_job_role == "Artist" {
+            return 2;
+        }
+        return 0;
+    }
+
+    school_project_bonus_for :: method(player: Player) -> s64 {
+        if player.city_job_role == "Teacher" {
+            return 5;
+        }
+        if player.city_job_role == "Builder" || player.city_job_role == "City Clerk" {
+            return 2;
+        }
+        return 0;
+    }
+}
+
+draw_city_hud :: proc(player: Player, government: City_Government) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{10, 16, 10, 16};
+    bar.gap = 12;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    status := format_string("Mayor: %", {government.mayor_name});
+    if government.mayor_name == "" {
+        status = "Mayor: none";
+    }
+    UIK.text(status, UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    happy_label := format_string("Happiness: %0%%", {government.city_happiness.(s64)});
+    UIK.text(happy_label, UIK.text_body());
+
+    role_label := "Job: none";
+    if player.city_job_role != "" {
+        role_label = format_string("Job: %", {player.city_job_role});
+    }
+    UIK.text(role_label, UIK.text_body());
+
+    home_label := "Home: none";
+    if player.home_house_name != "" {
+        home_label = format_string("Home: %", {player.home_house_name});
+    }
+    UIK.text(home_label, UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+}
+
+draw_city_hall_menu :: proc(player: Player, government: City_Government) {
+    UIK.begin(UIK.modal(UIK.rect_window(), 15));
+
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.padding = v4{14, 14, 14, 14};
+    shell.gap = 8;
+    UIK.panel_begin(shell);
+
+    title_desc := UIK.title_area_desc("City Hall");
+    exit_handle := UIK.title_area(title_desc);
+
+    body := UIK.layout_column();
+    body.width = UIK.flex(1);
+    body.height = UIK.flex(1);
+    body.gap = 8;
+    UIK.panel_begin(body);
+
+    current_mayor := government.mayor_name;
+    if current_mayor == "" {
+        current_mayor = "none";
+    }
+    UIK.text(format_string("Mayor: %", {current_mayor}), UIK.text_body());
+    UIK.text(format_string("City happiness: %0%%", {government.city_happiness.(s64)}), UIK.text_body());
+
+    if player.city_status_message != "" {
+        UIK.text(player.city_status_message, UIK.text_body());
+    }
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(6));
+
+    withdraw_btn: UIK.Interact_Handle;
+    run_btn: UIK.Interact_Handle;
+    park_btn: UIK.Interact_Handle;
+    school_btn: UIK.Interact_Handle;
+
+    withdraw_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+    withdraw_desc.panel.width = UIK.flex(1);
+    withdraw_desc.panel.height = UIK.pixels(54);
+    withdraw_btn = UIK.button("city_hall/withdraw_campaign", "Withdraw Campaign", withdraw_desc);
+
+    run_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    run_desc.panel.width = UIK.flex(1);
+    run_desc.panel.height = UIK.pixels(54);
+    run_btn = UIK.button("city_hall/run_for_office", "Run for Mayor", run_desc);
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(4));
+    UIK.text("Vote for a candidate:", UIK.text_body());
+
+    candidate_handles: [16]UIK.Interact_Handle;
+    candidate_ids: [16]string;
+    candidate_count: s64 = 0;
+
+    for candidate: component_iterator(Player) {
+        if !candidate.city_is_running_for_mayor {
+            continue;
+        }
+
+        if candidate_count >= 16 {
+            break;
+        }
+
+        votes := government.unique_vote_count_for(candidate.get_user_id());
+        label := format_string("% (% votes)", {candidate.get_username(), votes});
+
+        vote_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        vote_desc.panel.width = UIK.flex(1);
+        vote_desc.panel.height = UIK.pixels(46);
+        candidate_handles[candidate_count] = UIK.button(format_string("city_hall/vote_%", {candidate.get_user_id()}), label, vote_desc);
+        candidate_ids[candidate_count] = candidate.get_user_id();
+        candidate_count += 1;
+    }
+
+    if candidate_count == 0 {
+        UIK.text("No one is campaigning yet.", UIK.text_body());
+    }
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(6));
+    UIK.text("Mayor decisions:", UIK.text_body());
+
+    park_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    park_desc.panel.width = UIK.flex(1);
+    park_desc.panel.height = UIK.pixels(50);
+    park_btn = UIK.button("city_hall/build_park", "Build Park", park_desc);
+
+    school_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    school_desc.panel.width = UIK.flex(1);
+    school_desc.panel.height = UIK.pixels(50);
+    school_btn = UIK.button("city_hall/fund_school", "Fund School", school_desc);
+
+    UIK.spacer(UIK.pixels(1), UIK.pixels(8));
+    UIK.text("Job roles:", UIK.text_body());
+
+    role_names: [6]string = {"Teacher", "Builder", "Park Keeper", "City Clerk", "Courier", "Artist"};
+    role_handles: [6]UIK.Interact_Handle;
+
+    for i: 0..5 {
+        role_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        role_desc.panel.width = UIK.flex(1);
+        role_desc.panel.height = UIK.pixels(42);
+        if player.city_job_role == role_names[i] {
+            role_desc = UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+            role_desc.panel.width = UIK.flex(1);
+            role_desc.panel.height = UIK.pixels(42);
+        }
+
+        role_handles[i] = UIK.button(format_string("city_hall/job_%", {role_names[i]}), role_names[i], role_desc);
+    }
+
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(exit_handle) {
+        player.city_pending_action = "close_menu";
+        player.city_pending_action_frame = get_frame_number();
+    }
+
+    if UIK.clicked(withdraw_btn) {
+        player.city_pending_action = "withdraw_campaign";
+        player.city_pending_action_frame = get_frame_number();
+    }
+
+    if UIK.clicked(run_btn) {
+        player.city_pending_action = "run_for_office";
+        player.city_pending_action_frame = get_frame_number();
+    }
+
+    if UIK.clicked(park_btn) {
+        player.city_pending_action = "build_park";
+        player.city_pending_action_frame = get_frame_number();
+    }
+
+    if UIK.clicked(school_btn) {
+        player.city_pending_action = "fund_school";
+        player.city_pending_action_frame = get_frame_number();
+    }
+
+    for i: 0..5 {
+        if UIK.clicked(role_handles[i]) {
+            player.city_pending_action = "assign_job_role";
+            player.city_pending_action_arg = role_names[i];
+            player.city_pending_action_frame = get_frame_number();
+        }
+    }
+
+    if candidate_count > 0 {
+        for i: 0..candidate_count - 1 {
+            if UIK.clicked(candidate_handles[i]) {
+                player.city_pending_action = "vote_for_candidate";
+                player.city_pending_action_arg = candidate_ids[i];
+                player.city_pending_action_frame = get_frame_number();
+            }
+        }
+    }
+}

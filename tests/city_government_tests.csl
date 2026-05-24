@@ -1,0 +1,20 @@
+test_city_hall_election_loop :: proc() {
+    Test.assert_entity_exists("town hall exists", "Town_Hall");
+    Test.assert_can_interact("town hall can be used", "Town_Hall");
+    Test.assert_component_float("starting happiness", "City_Government", "City_Government.city_happiness", 50, 0.01);
+    Test.assert_component_int("starting park projects", "City_Government", "City_Government.park_projects", 0);
+
+    Test.interact_with("Town_Hall");
+    Test.wait_seconds(5.0);
+    Test.teleport({-2.5, -3.2});
+    Test.wait_seconds(5.0);
+    Test.interact_with("Run_For_Office_Sign");
+    Test.wait_seconds(5.0);
+    Test.screenshot("city_hall_menu_open");
+
+    Test.interact_with("Park_Project_Sign");
+    Test.wait_seconds(5.0);
+
+    Test.assert_component_int("park project approved", "City_Government", "City_Government.park_projects", 1);
+    Test.assert_component_float("happiness improved", "City_Government", "City_Government.city_happiness", 60, 0.01);
+}

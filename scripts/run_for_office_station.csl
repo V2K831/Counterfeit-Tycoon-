@@ -1,0 +1,19 @@
+Run_For_Office_Station :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Run for Mayor");
+        this.required_hold_time = 0;
+        this.priority = 0;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return !player.city_is_running_for_mayor;
+    }
+
+    on_interact :: method(player: Player) {
+        ensure_city_government();
+        if g_city_government != null {
+            g_city_government.run_for_office(player);
+        }
+    }
+}

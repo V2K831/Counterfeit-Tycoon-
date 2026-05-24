@@ -1,0 +1,23 @@
+Build_Park_Station :: class : Interactable {
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Build Park");
+        this.required_hold_time = 0;
+        this.priority = -100;
+    }
+
+    can_use :: method(player: Player) -> bool {
+        ensure_city_government();
+        if g_city_government == null {
+            return false;
+        }
+        return player.get_user_id() == g_city_government.mayor_user_id;
+    }
+
+    on_interact :: method(player: Player) {
+        ensure_city_government();
+        if g_city_government != null {
+            g_city_government.approve_park_plan(player);
+        }
+    }
+}

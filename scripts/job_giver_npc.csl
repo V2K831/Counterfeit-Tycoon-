@@ -1,0 +1,108 @@
+Job_Giver_NPC :: class : Interactable {
+    job_role: string;
+    npc_name: string;
+    body_skin: string;
+
+    ao_start :: method() {
+        configure_from_entity_name();
+
+        this.set_listener(this);
+        if job_role != "" {
+            this.set_text(format_string("Ask %", {job_role}));
+        } else {
+            this.set_text("Ask for Work");
+        }
+        this.required_hold_time = 0;
+
+        animator := entity.get_component(Spine_Animator);
+        if #alive(animator) {
+            animator.awaken();
+            animator.set_skeleton(get_asset(Spine_Asset, "$AO/streamed_character"));
+            animator.disable_all_skins();
+            animator.enable_skin("base/crewchsia");
+            if body_skin != "" {
+                animator.enable_skin(body_skin);
+            }
+            animator.refresh_skins();
+            animator.set_animation("Idle", true, 0);
+            animator.scale = v2{0.95, 0.95};
+        }
+    }
+
+    configure_from_entity_name :: method() {
+        if job_role != "" || npc_name != "" || body_skin != "" {
+            return;
+        }
+
+        entity_name := entity.get_name();
+        if entity_name == "" {
+            entity_name = "Job_Giver";
+        }
+
+        if entity_name == "Teacher_Giver" {
+            job_role = "Teacher";
+            npc_name = "Teacher";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if entity_name == "Builder_Giver" {
+            job_role = "Builder";
+            npc_name = "Builder";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if entity_name == "Park_Giver" {
+            job_role = "Park Keeper";
+            npc_name = "Park Keeper";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if entity_name == "Clerk_Giver" {
+            job_role = "City Clerk";
+            npc_name = "City Clerk";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if entity_name == "Courier_Giver" {
+            job_role = "Courier";
+            npc_name = "Courier";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if entity_name == "Artist_Giver" {
+            job_role = "Artist";
+            npc_name = "Artist";
+            body_skin = "base/crewchsia";
+            return;
+        }
+
+        if npc_name == "" {
+            npc_name = entity_name;
+        }
+
+        if body_skin == "" {
+            body_skin = "base/crewchsia";
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        ensure_city_government();
+        if g_city_government != null {
+            g_city_government.assign_job_role(player, job_role);
+        }
+
+        if npc_name == "" {
+            npc_name = "Job giver";
+        }
+        player.city_status_message = format_string("% hired you as %.", {npc_name, job_role});
+    }
+}
