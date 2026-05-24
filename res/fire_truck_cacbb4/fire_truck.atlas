@@ -1,0 +1,91 @@
+cacbb4fa244d5974.png
+	size: 1260, 1260
+	filter: Linear, Linear
+Turbo_Electricity/Turbo_Electricity_Bot_Frame_1
+	bounds: 457, 107, 48, 19
+	offsets: 1, 1, 52, 21
+Turbo_Electricity/Turbo_Electricity_Bot_Frame_2
+	bounds: 1217, 1240, 39, 16
+	offsets: 1, 1, 41, 18
+Turbo_Electricity/Turbo_Electricity_Frame_1
+	bounds: 635, 734, 32, 36
+	offsets: 1, 1, 34, 37
+Turbo_Electricity/Turbo_Electricity_Frame_2
+	bounds: 2, 39, 52, 49
+	offsets: 1, 1, 54, 51
+Turbo_Electricity/Turbo_Electricity_Top_Frame_1
+	bounds: 1118, 153, 47, 48
+	offsets: 1, 1, 49, 49
+Turbo_Electricity/Turbo_Electricity_Top_Frame_2
+	bounds: 958, 203, 24, 29
+	offsets: 1, 3, 28, 32
+firetruck_down/firetruck_down_body
+	bounds: 2, 90, 453, 680
+	offsets: 1, 1, 455, 682
+firetruck_down/firetruck_down_light_left
+	bounds: 635, 4, 321, 228
+	offsets: 11, 13, 343, 253
+firetruck_down/firetruck_down_light_right
+	bounds: 635, 4, 321, 228
+	offsets: 11, 13, 343, 253
+firetruck_sideways/firetruck_sideways_bottom
+	bounds: 635, 4, 321, 228
+	offsets: 11, 13, 343, 253
+firetruck_up/firetruck_up_light_left
+	bounds: 635, 4, 321, 228
+	offsets: 11, 13, 343, 253
+firetruck_up/firetruck_up_light_right
+	bounds: 635, 4, 321, 228
+	offsets: 11, 13, 343, 253
+firetruck_down/firetruck_down_shadow
+	bounds: 635, 413, 392, 177
+	offsets: 1, 1, 394, 179
+firetruck_down/firetruck_down_tyre_left
+	bounds: 1117, 1132, 98, 124
+	offsets: 1, 1, 100, 125
+firetruck_down/firetruck_down_tyre_left_overlay
+	bounds: 1189, 309, 52, 11
+	offsets: 1, 1, 54, 13
+	rotate: 90
+firetruck_up/firetruck_top_tyre_left_overlay
+	bounds: 1189, 309, 52, 11
+	offsets: 1, 1, 54, 13
+	rotate: 90
+firetruck_down/firetruck_down_tyre_right
+	bounds: 1117, 1006, 98, 124
+	offsets: 1, 1, 100, 125
+firetruck_down/firetruck_down_tyre_right_overlay
+	bounds: 958, 30, 52, 11
+	offsets: 1, 1, 54, 13
+firetruck_up/firetruck_top_tyre_right_overlay
+	bounds: 958, 30, 52, 11
+	offsets: 1, 1, 54, 13
+firetruck_sideways/firetruck_sideways_body
+	bounds: 2, 772, 675, 484
+	offsets: 1, 1, 677, 486
+firetruck_sideways/firetruck_sideways_shadow
+	bounds: 457, 128, 642, 176
+	offsets: 1, 1, 644, 178
+	rotate: 90
+firetruck_sideways/firetruck_sideways_top
+	bounds: 1029, 363, 227, 180
+	offsets: 8, 11, 243, 201
+	rotate: 90
+firetruck_sideways/firetruck_sideways_tyre_back
+	bounds: 1029, 203, 158, 158
+	offsets: 1, 1, 160, 160
+firetruck_sideways/firetruck_sideways_tyre_front
+	bounds: 958, 43, 158, 158
+	offsets: 1, 1, 160, 160
+firetruck_up/firetruck_top_body
+	bounds: 679, 592, 436, 664
+	offsets: 1, 1, 438, 666
+firetruck_up/firetruck_top_tyre_left
+	bounds: 1117, 880, 98, 124
+	offsets: 1, 1, 100, 125
+firetruck_up/firetruck_top_tyre_right
+	bounds: 1117, 754, 98, 124
+	offsets: 1, 1, 100, 125
+firetruck_up/firetruck_up_shadow
+	bounds: 635, 234, 392, 177
+	offsets: 1, 1, 394, 179

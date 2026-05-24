@@ -1,0 +1,533 @@
+Role_Definition :: struct {
+    name: string;
+    workplace: string;
+    tool: string;
+    outfit: string;
+    vehicle: string;
+    skill: string;
+    mission: string;
+    reward: string;
+    daily_task: string;
+    rank_path: string;
+    salary: s64;
+}
+
+Weather_State :: enum {
+    SUNNY;
+    CLOUDY;
+    RAIN;
+    STORM;
+    WINDY;
+    SNOW;
+}
+
+LANDMARK_ROLE_KIOSK :: 0;
+LANDMARK_BANK :: 1;
+LANDMARK_MAP :: 2;
+LANDMARK_WORKPLACE :: 3;
+LANDMARK_GOVERNMENT :: 4;
+LANDMARK_TOURISM :: 5;
+
+ROUTE_CITY_LOOP :: 0;
+ROUTE_EMERGENCY_LOOP :: 1;
+ROUTE_AIR_LOOP :: 2;
+ROUTE_PORT_LOOP :: 3;
+ROUTE_FARM_LOOP :: 4;
+ROUTE_FOREST_LOOP :: 5;
+ROUTE_TRAIN_LOOP :: 6;
+ROUTE_CITIZEN_LOOP :: 7;
+ROUTE_DRONE_LOOP :: 8;
+
+g_world_manager: Earth_Game_Manager;
+g_roles: [..]Role_Definition;
+
+add_role :: proc(
+    name: string,
+    workplace: string,
+    tool: string,
+    outfit: string,
+    vehicle: string,
+    skill: string,
+    mission: string,
+    reward: string,
+    daily_task: string,
+    rank_path: string,
+    salary: s64,
+) {
+    g_roles.append(Role_Definition{
+        name=name,
+        workplace=workplace,
+        tool=tool,
+        outfit=outfit,
+        vehicle=vehicle,
+        skill=skill,
+        mission=mission,
+        reward=reward,
+        daily_task=daily_task,
+        rank_path=rank_path,
+        salary=salary,
+    });
+}
+
+init_role_catalog :: proc() {
+    if g_roles.count > 0 {
+        return;
+    }
+
+    g_roles.reserve(40);
+
+    add_role("Student", "School and university campuses", "Notebook, tablet, backpack", "School uniform or casual wear", "School bus, bike", "Learning, teamwork, and project planning", "Complete classes, study projects, and attend clubs", "Scholarships, reputation, and study bonuses", "Attend class, finish homework, help classmates", "Learner -> Honor Student -> Scholar", 18);
+    add_role("Teacher", "Schools and training centers", "Whiteboard, books, tablet", "Smart casual educator outfit", "Car, bus, walking", "Teaching, mentoring, and organizing lessons", "Run classes and help students grow", "Lesson bonuses and classroom reputation", "Plan lessons, teach, and grade projects", "Assistant Teacher -> Teacher -> Principal", 28);
+    add_role("Doctor", "Hospitals and clinics", "Stethoscope, chart tablet", "Lab coat and medical badge", "Ambulance, car", "Diagnosis, healing, and patient care", "Treat patients, run checkups, and manage wards", "Healing credits and hospital reputation", "See patients, restock supplies, and keep records", "Resident -> Doctor -> Specialist", 42);
+    add_role("Nurse", "Hospitals and care centers", "Clipboard, care kit", "Scrubs and comfort shoes", "Ambulance, car", "Patient support and triage", "Assist doctors, comfort patients, and organize care", "Care bonuses and shift rewards", "Check vitals, guide families, and prepare rooms", "Aide -> Nurse -> Head Nurse", 34);
+    add_role("Police Officer", "Police stations and city streets", "Radio, flashlight, hand scanner", "Uniform and badge", "Police car, helicopter, bike", "Traffic control, patrols, and community safety", "Keep roads calm and help citizens", "Safety reputation and patrol rewards", "Patrol, assist citizens, and respond to calls", "Cadet -> Officer -> Sergeant", 40);
+    add_role("Firefighter", "Fire stations and emergency zones", "Hose, extinguisher, rescue tools", "Fire suit and helmet", "Fire truck, helicopter", "Rescue, rescue planning, and fire control", "Put out fires and protect the city", "Emergency rewards and rescue reputation", "Inspect gear, train, and handle rescue calls", "Rookie -> Firefighter -> Captain", 40);
+    add_role("Mayor", "City hall and public offices", "Tablet, budget board, seal stamp", "Formal civic outfit", "Limousine, car, helicopter", "City planning, budgets, and teamwork", "Improve public services and lead the city", "Civic approval and leadership bonuses", "Meet citizens, approve projects, and balance budgets", "Council Member -> Mayor -> Visionary", 48);
+    add_role("President", "National government and summit halls", "Briefcase, briefing tablet", "Formal suit and tie", "Car, helicopter, plane", "Policy, diplomacy, and big-picture planning", "Coordinate cities and launch nationwide programs", "National approval and policy bonuses", "Review reports, meet leaders, and sign initiatives", "Candidate -> President -> Statesperson", 55);
+    add_role("Judge", "Courtrooms and civic centers", "Gavel, law tablet", "Robe and formal shoes", "Car, taxi", "Fair rulings and case review", "Keep the city fair and peaceful", "Respect bonuses and courtroom reputation", "Hear cases, read files, and issue rulings", "Judge -> Senior Judge -> Chief Justice", 44);
+    add_role("Lawyer", "Courthouses and legal offices", "Briefcase, law books", "Business suit", "Car, taxi", "Negotiation and legal research", "Help citizens solve disputes fairly", "Case bonuses and legal reputation", "Meet clients, prepare cases, and negotiate settlements", "Associate -> Lawyer -> Advocate", 39);
+    add_role("Pilot", "Airports and airlines", "Flight tablet, headset", "Pilot uniform", "Airplane, helicopter", "Flight planning and navigation", "Move passengers and cargo safely", "Flight pay and aviation reputation", "File flight plans, fly routes, and land safely", "First Officer -> Pilot -> Captain", 46);
+    add_role("Mechanic", "Garages and repair shops", "Wrench set, diagnostics tablet", "Coveralls and gloves", "Tow truck, service van", "Repairs, tuning, and part replacement", "Keep vehicles running smoothly", "Repair bonuses and workshop reputation", "Fix vehicles, inspect engines, and tune rides", "Trainee -> Mechanic -> Master Mechanic", 32);
+    add_role("Engineer", "Construction sites and infrastructure hubs", "Blueprint tablet, tool belt", "Safety vest and helmet", "Pickup, work van", "Design, building systems, and optimization", "Build roads, bridges, and smart infrastructure", "Project bonuses and engineering reputation", "Check sites, solve problems, and support builds", "Engineer -> Senior Engineer -> Director", 41);
+    add_role("Scientist", "Labs and research centers", "Tablet, microscope, data pad", "Lab coat and goggles", "Car, shuttle", "Research, testing, and discovery", "Run experiments and invent helpful tech", "Research bonuses and science reputation", "Run tests, record findings, and publish discoveries", "Researcher -> Scientist -> Lead Scientist", 43);
+    add_role("Programmer", "Data centers and tech offices", "Laptop, debug pad", "Casual techwear", "Bike, car", "Coding, automation, and AI tooling", "Build software and smart-city systems", "Code bonuses and innovation reputation", "Ship fixes, test tools, and automate tasks", "Junior Dev -> Programmer -> Architect", 44);
+    add_role("Banker", "Banks and financial centers", "Ledger, tablet, calculator", "Business attire", "Car, taxi", "Accounts, loans, and savings planning", "Help players manage money wisely", "Bank bonuses and finance reputation", "Process deposits, explain options, and assist savers", "Teller -> Banker -> Manager", 37);
+    add_role("Financial Advisor", "Banks and advisory offices", "Ledger, charts, tablet", "Smart blazer", "Car", "Budgeting, investments, and retirement planning", "Guide families and businesses", "Portfolio bonuses and trust reputation", "Review budgets, suggest savings, and plan retirement", "Advisor -> Planner -> Strategist", 41);
+    add_role("Chef", "Restaurants and kitchens", "Knife set, recipe book", "Chef coat and apron", "Scooter, car", "Cooking, menu planning, and food quality", "Serve tasty meals and host food events", "Menu bonuses and kitchen reputation", "Prep ingredients, cook meals, and keep guests happy", "Cook -> Chef -> Master Chef", 30);
+    add_role("Farmer", "Farms and greenhouses", "Seed bag, watering can, tractor key", "Work boots and hat", "Tractor, truck", "Planting, harvesting, and animal care", "Grow food for the city", "Harvest bonuses and farm reputation", "Plant, water, harvest, and deliver produce", "Rancher -> Farmer -> Farm Owner", 28);
+    add_role("Builder", "Construction zones and housing projects", "Hammer, blueprint, hard hat", "Work vest and boots", "Pickup, forklift", "Building, repairing, and site coordination", "Erect homes and city upgrades", "Build bonuses and construction reputation", "Frame structures, place materials, and inspect work", "Helper -> Builder -> Foreman", 31);
+    add_role("Architect", "Design studios and city planning offices", "Blueprint pad, stylus", "Designer outfit", "Car", "Planning, layout, and beautiful design", "Create safe and stylish buildings", "Design bonuses and planning reputation", "Draft plans, review city layouts, and polish spaces", "Draftsman -> Architect -> Planner", 38);
+    add_role("Delivery Driver", "Warehouses, depots, and roads", "GPS phone, manifest board", "Delivery uniform", "Van, truck, bike", "Routing, timing, and cargo handling", "Move goods around the world", "Delivery bonuses and logistics reputation", "Load packages, route efficiently, and deliver on time", "Courier -> Driver -> Fleet Lead", 29);
+    add_role("Train Conductor", "Rail stations and rail yards", "Ticket scanner, timetable", "Conductor uniform", "Train, rail car", "Scheduling, routing, and station safety", "Keep passenger and cargo rail moving", "Rail bonuses and transit reputation", "Check tickets, guide passengers, and stay on schedule", "Assistant -> Conductor -> Chief Conductor", 33);
+    add_role("Ship Captain", "Ports, docks, and cargo terminals", "Navigation chart, radio", "Captain uniform", "Ship, boat", "Navigation, weather, and shipping", "Move cargo and passengers across the ocean", "Harbor bonuses and shipping reputation", "Check weather, dock safely, and sail cargo routes", "Mate -> Captain -> Harbor Captain", 45);
+    add_role("Business Owner", "Shops, malls, and offices", "Ledger, phone, key ring", "Smart business outfit", "Car, taxi", "Trading, hiring, and growth", "Own businesses and create jobs", "Profit bonuses and business reputation", "Meet customers, hire workers, and manage stock", "Owner -> Entrepreneur -> Tycoon", 46);
+    add_role("Factory Manager", "Factories and industrial parks", "Checklist, tablet, wrench", "Safety vest and headset", "Truck, van", "Production, scheduling, and logistics", "Keep machines running and orders filled", "Production bonuses and industrial reputation", "Review output, assign workers, and improve efficiency", "Supervisor -> Manager -> Director", 41);
+    add_role("Athlete", "Stadiums, tracks, and gyms", "Sports gear, water bottle", "Training kit", "Bike, team bus", "Speed, stamina, and teamwork", "Train, compete, and inspire fans", "Competition bonuses and sports reputation", "Train hard, compete cleanly, and support teammates", "Rookie -> Athlete -> Champion", 30);
+    add_role("Musician", "Concert halls, studios, and festivals", "Instrument, mixer, songbook", "Performance clothes", "Van, bus", "Performance, rhythm, and stage presence", "Play concerts and help festivals shine", "Show bonuses and fan reputation", "Practice, perform, and collaborate on songs", "Performer -> Musician -> Headliner", 32);
+    add_role("Artist", "Studios, museums, and public art spaces", "Brushes, tablet, sketchbook", "Creative clothes", "Bike, car", "Painting, design, and visual storytelling", "Create public art and beautify the city", "Art bonuses and gallery reputation", "Sketch, paint, and unveil new work", "Painter -> Artist -> Master Artist", 31);
+    add_role("Reporter", "Newsrooms and event sites", "Camera, microphone, notebook", "Press badge and jacket", "Car, scooter", "Interviewing, writing, and breaking news", "Tell friendly stories about the city", "Scoop bonuses and media reputation", "Report events, interview citizens, and publish stories", "Intern -> Reporter -> Editor", 35);
+    add_role("Photographer", "Studios, parks, and festivals", "Camera, lens kit", "Comfortable field gear", "Bike, car", "Framing, timing, and visual storytelling", "Capture travel, wildlife, and city life", "Photo bonuses and gallery reputation", "Take photos, build albums, and scout events", "Apprentice -> Photographer -> Director", 28);
+    add_role("Park Ranger", "Forests, parks, and nature preserves", "Binoculars, map, radio", "Ranger uniform", "ATV, truck", "Wildlife care, hiking, and safety", "Protect nature and guide visitors", "Nature bonuses and park reputation", "Patrol trails, guide visitors, and protect wildlife", "Ranger -> Senior Ranger -> Chief Ranger", 33);
+    add_role("Astronaut", "Space center and launch pads", "Helmet, mission tablet", "Space suit", "Rocket, shuttle", "Zero-gravity work and mission planning", "Explore the stars and support space science", "Launch bonuses and exploration reputation", "Train, inspect gear, and prepare missions", "Cadet -> Astronaut -> Commander", 50);
+    add_role("AI Robot Worker", "Smart factories and data centers", "Diagnostic tools, power dock", "Utility shell", "Service drone, cargo cart", "Automation, machine care, and assisted labor", "Help the city with safe smart automation", "Automation bonuses and tech reputation", "Check systems, deliver parts, and run safe routines", "Worker Bot -> AI Worker -> System Lead", 36);
+    add_role("Inventor", "Labs, garages, and maker spaces", "Prototype kit, soldering tools", "Workshop clothes", "Van, scooter", "Inventing, prototyping, and testing", "Create gadgets that make life fun and easier", "Prototype bonuses and invention reputation", "Prototype new ideas, test them, and improve them", "Tinkerer -> Inventor -> Visionary", 39);
+    add_role("Explorer", "Wild coasts, forests, and hidden ruins", "Compass, camera, field pack", "Adventure gear", "Boat, bike, jeep", "Mapping, discovery, and survival", "Find secrets and unlock world travel", "Discovery bonuses and explorer reputation", "Chart routes, uncover secrets, and help travelers", "Trailblazer -> Explorer -> Legend", 27);
+}
+
+get_role_count :: proc() -> s64 {
+    return g_roles.count;
+}
+
+get_role_def :: proc(index: s64) -> Role_Definition {
+    if index < 0 || index >= g_roles.count {
+        return Role_Definition{
+            name="Unassigned",
+            workplace="Role kiosk",
+            tool="Starter phone",
+            outfit="Casual clothes",
+            vehicle="Walk",
+            skill="Learning and exploration",
+            mission="Choose a role to get started",
+            reward="Starter rewards and city access",
+            daily_task="Explore the world and talk to citizens",
+            rank_path="Explorer -> Citizen -> Leader",
+            salary=0,
+        };
+    }
+
+    return g_roles[index];
+}
+
+get_role_rank_name :: proc(xp: s64) -> string {
+    if xp < 40 {
+        return "Starter";
+    }
+    if xp < 100 {
+        return "Junior";
+    }
+    if xp < 220 {
+        return "Pro";
+    }
+    if xp < 400 {
+        return "Expert";
+    }
+    return "Legend";
+}
+
+get_weather_name :: proc(weather: Weather_State) -> string {
+    switch weather {
+        case .SUNNY: {
+            return "Sunny";
+        }
+        case .CLOUDY: {
+            return "Cloudy";
+        }
+        case .RAIN: {
+            return "Rain";
+        }
+        case .STORM: {
+            return "Storm";
+        }
+        case .WINDY: {
+            return "Windy";
+        }
+        case .SNOW: {
+            return "Snow";
+        }
+    }
+    return "Sunny";
+}
+
+get_season_name :: proc(index: s64) -> string {
+    switch index % 4 {
+        case 0: return "Spring";
+        case 1: return "Summer";
+        case 2: return "Autumn";
+        default: return "Winter";
+    }
+}
+
+get_day_period_name :: proc(minutes_of_day: s64) -> string {
+    hour := minutes_of_day / 60;
+    if hour < 6 {
+        return "Night";
+    }
+    if hour < 12 {
+        return "Morning";
+    }
+    if hour < 18 {
+        return "Afternoon";
+    }
+    return "Evening";
+}
+
+fill_route_points :: proc(route_id: s64, out_points: ref [..]v2) {
+    out_points.clear();
+
+    switch route_id {
+        case ROUTE_CITY_LOOP: {
+            out_points.append(v2{-7, -1});
+            out_points.append(v2{-3, -3});
+            out_points.append(v2{2, -3});
+            out_points.append(v2{7, -1});
+            out_points.append(v2{5, 2});
+            out_points.append(v2{0, 3});
+            out_points.append(v2{-5, 2});
+        }
+        case ROUTE_EMERGENCY_LOOP: {
+            out_points.append(v2{-4, -1});
+            out_points.append(v2{-1, -4});
+            out_points.append(v2{3, -4});
+            out_points.append(v2{6, -1});
+            out_points.append(v2{3, 2});
+            out_points.append(v2{-1, 2});
+        }
+        case ROUTE_AIR_LOOP: {
+            out_points.append(v2{4, 4});
+            out_points.append(v2{8, 5});
+            out_points.append(v2{11, 3});
+            out_points.append(v2{8, 1});
+            out_points.append(v2{4, 2});
+        }
+        case ROUTE_PORT_LOOP: {
+            out_points.append(v2{6, -2});
+            out_points.append(v2{10, -2});
+            out_points.append(v2{11, -5});
+            out_points.append(v2{8, -6});
+            out_points.append(v2{5, -4});
+        }
+        case ROUTE_FARM_LOOP: {
+            out_points.append(v2{-10, -2});
+            out_points.append(v2{-8, -5});
+            out_points.append(v2{-5, -5});
+            out_points.append(v2{-4, -2});
+            out_points.append(v2{-6, 0});
+        }
+        case ROUTE_FOREST_LOOP: {
+            out_points.append(v2{-10, 3});
+            out_points.append(v2{-8, 6});
+            out_points.append(v2{-4, 6});
+            out_points.append(v2{-2, 3});
+            out_points.append(v2{-6, 1});
+        }
+        case ROUTE_TRAIN_LOOP: {
+            out_points.append(v2{-11, 0});
+            out_points.append(v2{-7, 0});
+            out_points.append(v2{-3, 0});
+            out_points.append(v2{1, 0});
+            out_points.append(v2{5, 0});
+            out_points.append(v2{9, 0});
+        }
+        case ROUTE_CITIZEN_LOOP: {
+            out_points.append(v2{-2, -2});
+            out_points.append(v2{0, -4});
+            out_points.append(v2{3, -2});
+            out_points.append(v2{2, 1});
+            out_points.append(v2{-1, 1});
+        }
+        case ROUTE_DRONE_LOOP: {
+            out_points.append(v2{0, 4});
+            out_points.append(v2{2, 6});
+            out_points.append(v2{-2, 6});
+        }
+        default: {
+            out_points.append(v2{0, 0});
+        }
+    }
+}
+
+get_route_start :: proc(route_id: s64) -> v2 {
+    points: [..]v2;
+    fill_route_points(route_id, ref points);
+    if points.count == 0 {
+        return v2{0, 0};
+    }
+    return points[0];
+}
+
+move_along_route :: proc(entity: Entity, route_points: ref [..]v2, route_index: ref s64, speed: float, dt: float) {
+    if route_points.count == 0 {
+        return;
+    }
+
+    if route_index < 0 || route_index >= route_points.count {
+        route_index = 0;
+    }
+
+    current := entity.local_position;
+    target := route_points[route_index];
+    delta := v2{target.x - current.x, target.y - current.y};
+    dist_sq := delta.x * delta.x + delta.y * delta.y;
+
+    if dist_sq < 0.04 {
+        route_index += 1;
+        if route_index >= route_points.count {
+            route_index = 0;
+        }
+        return;
+    }
+
+    dist := sqrt(dist_sq);
+    if dist <= 0.0001 {
+        return;
+    }
+
+    step := speed * dt;
+    if step > dist {
+        step = dist;
+    }
+
+    dir := v2{delta.x / dist, delta.y / dist};
+    entity.set_local_position(v2{current.x + dir.x * step, current.y + dir.y * step});
+}
+
+Earth_Game_Manager :: class : Component {
+    minutes_of_day: s64;
+    day_count: s64;
+    season_index: s64;
+    weather: Weather_State;
+    city_budget: s64;
+    tourism_index: s64;
+    public_approval: s64;
+    power_grid: s64;
+    internet_uptime: s64;
+    demand_index: s64;
+    supply_index: s64;
+    election_progress: s64;
+    event_timer: float;
+    day_timer: float;
+    pay_timer: float;
+    world_initialized: bool;
+
+    ao_start :: method() {
+        g_world_manager = this;
+        init_role_catalog();
+
+        minutes_of_day = 8 * 60;
+        day_count = 1;
+        season_index = 0;
+        weather = .SUNNY;
+        city_budget = 75000;
+        tourism_index = 40;
+        public_approval = 68;
+        power_grid = 96;
+        internet_uptime = 97;
+        demand_index = 52;
+        supply_index = 50;
+        election_progress = 0;
+        event_timer = 0;
+        day_timer = 0;
+        pay_timer = 0;
+
+        if !world_initialized {
+            spawn_world_life();
+            world_initialized = true;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        event_timer += dt;
+        day_timer += dt;
+        pay_timer += dt;
+
+        if event_timer >= 8.0 {
+            event_timer = 0;
+            weather = next_weather(weather, day_count);
+            tourism_index += 1;
+            if tourism_index > 100 {
+                tourism_index = 100;
+            }
+            if public_approval < 90 {
+                public_approval += 1;
+            }
+        }
+
+        if day_timer >= 4.0 {
+            day_timer = 0;
+            minutes_of_day += 30;
+            if minutes_of_day >= 24 * 60 {
+                minutes_of_day -= 24 * 60;
+                day_count += 1;
+                season_index = (day_count / 7) % 4;
+                apply_daily_economy();
+            }
+        }
+    }
+
+    next_weather :: method(current: Weather_State, day: s64) -> Weather_State {
+        if day % 11 == 0 {
+            return .STORM;
+        }
+        if day % 7 == 0 {
+            return .RAIN;
+        }
+        if day % 5 == 0 {
+            return .WINDY;
+        }
+        if day % 13 == 0 {
+            return .SNOW;
+        }
+        if current == .SUNNY {
+            return .CLOUDY;
+        }
+        if current == .CLOUDY {
+            return .SUNNY;
+        }
+        if current == .RAIN {
+            return .SUNNY;
+        }
+        if current == .WINDY {
+            return .CLOUDY;
+        }
+        return .SUNNY;
+    }
+
+    apply_daily_economy :: method() {
+        for player: component_iterator(Player) {
+            if player == null {
+                continue;
+            }
+
+            if player.role_index >= 0 {
+                role := get_role_def(player.role_index);
+                salary := role.salary;
+                if salary > 0 {
+                    wallet := salary / 2;
+                    savings := salary / 4;
+                    retirement := salary / 4;
+                    tax := salary / 10;
+
+                    Economy.deposit_currency(player, "Coins", wallet);
+                    if Economy.can_withdraw_currency(player, "Coins", tax) {
+                        Economy.withdraw_currency(player, "Coins", tax);
+                        city_budget += tax;
+                    }
+
+                    player.checking_balance += wallet;
+                    player.savings_balance += savings;
+                    player.retirement_balance += retirement;
+                    player.role_xp += 4;
+                    player.last_status_message = format_string("% salary paid", {role.name});
+                    player.save_finance_state();
+                }
+            }
+
+            if player.last_daily_reward_day != day_count {
+                player.last_daily_reward_day = day_count;
+                player.daily_reward_available = true;
+                player.save_finance_state();
+            }
+        }
+
+        if city_budget > 200000 {
+            public_approval += 1;
+        }
+        if public_approval > 100 {
+            public_approval = 100;
+        }
+    }
+
+    spawn_world_life :: method() {
+        spawn_traffic_vehicle("Traffic_Taxi", "Car_Taxi_972122.png", ROUTE_CITY_LOOP, 2.4, v2{0.18, 0.18});
+        spawn_traffic_vehicle("Traffic_Police", "police car 2_67bf58.png", ROUTE_CITY_LOOP, 2.9, v2{0.2, 0.2});
+        spawn_traffic_vehicle("Traffic_Truck", "Red Cargo Truck Top-Down_fab628.png", ROUTE_TRAIN_LOOP, 2.0, v2{0.2, 0.2});
+        spawn_traffic_vehicle("Traffic_SchoolBus", "School Bus_2cc776.png", ROUTE_CITY_LOOP, 1.7, v2{0.18, 0.18});
+        spawn_traffic_vehicle("Traffic_Ambulance", "ambulance_6315c8.png", ROUTE_EMERGENCY_LOOP, 2.7, v2{0.2, 0.2});
+        spawn_traffic_vehicle("Traffic_FireTruck", "Truck_UP_0ae4f2.png", ROUTE_EMERGENCY_LOOP, 2.6, v2{0.22, 0.22});
+        spawn_traffic_vehicle("Traffic_Boat", "motorboat top-down_e32bb7.png", ROUTE_PORT_LOOP, 1.6, v2{0.25, 0.25});
+        spawn_traffic_vehicle("Traffic_Plane", "mollys plane_c01eb5.png", ROUTE_AIR_LOOP, 3.0, v2{0.18, 0.18});
+        spawn_traffic_vehicle("Traffic_Drone", "$AO/ui/kit/Icons/info/info_icon_c.png", ROUTE_DRONE_LOOP, 1.2, v2{0.11, 0.11});
+
+        spawn_citizen("Citizen_Student", "Student", "pink_explorer_character_3a83d6.png", ROUTE_CITIZEN_LOOP, 1.0, true, "I have homework, a club meeting, and a bike ride home.");
+        spawn_citizen("Citizen_Doctor", "Doctor", "Store Manager Character_1b597b.png", ROUTE_EMERGENCY_LOOP, 0.9, true, "I’m checking patients, supplies, and the emergency desk.");
+        spawn_citizen("Citizen_Farmer", "Farmer", "pink_explorer_character_3a83d6.png", ROUTE_FARM_LOOP, 0.8, true, "Morning crops first, then market deliveries.");
+        spawn_citizen("Citizen_Banker", "Banker", "Store Manager Character_1b597b.png", ROUTE_CITY_LOOP, 0.8, true, "I balance accounts, savings, and loans all day.");
+        spawn_citizen("Citizen_Pilot", "Pilot", "pink_explorer_character_3a83d6.png", ROUTE_AIR_LOOP, 1.0, true, "Flight plans, weather checks, and a smooth landing.");
+        spawn_citizen("Citizen_Mayor", "Mayor", "Store Manager Character_1b597b.png", ROUTE_CITY_LOOP, 0.7, true, "I’m reviewing budgets, approvals, and city projects.");
+        spawn_citizen("Citizen_Ranger", "Park Ranger", "pink_explorer_character_3a83d6.png", ROUTE_FOREST_LOOP, 0.8, true, "I keep the trails clean and the wildlife safe.");
+        spawn_citizen("Citizen_Engineer", "Engineer", "Store Manager Character_1b597b.png", ROUTE_TRAIN_LOOP, 0.95, true, "Roads, rails, and smart systems keep me busy.");
+    }
+
+    spawn_traffic_vehicle :: method(entity_name: string, texture_path: string, route_id: s64, speed: float, scale: v2) {
+        e := Scene.create_entity();
+        e.set_name(entity_name);
+        e.set_local_position(get_route_start(route_id));
+        e.set_local_scale(scale);
+
+        sprite := e.add_component(Sprite_Renderer);
+        sprite.set_texture(get_asset(Texture_Asset, texture_path));
+        sprite.layer = 0;
+
+        vehicle := e.add_component(Earth_Vehicle);
+        vehicle.route_id = route_id;
+        vehicle.speed = speed;
+        vehicle.texture_path = texture_path;
+    }
+
+    spawn_citizen :: method(entity_name: string, npc_role: string, texture_path: string, route_id: s64, speed: float, can_trade: bool, talk_line: string) {
+        e := Scene.create_entity();
+        e.set_name(entity_name);
+        e.set_local_position(get_route_start(route_id));
+        e.set_local_scale(v2{0.12, 0.12});
+
+        sprite := e.add_component(Sprite_Renderer);
+        sprite.set_texture(get_asset(Texture_Asset, texture_path));
+        sprite.layer = 0;
+
+        interactable := e.add_component(Interactable);
+        interactable.radius = 2.0;
+        interactable.priority = 1;
+
+        npc := e.add_component(Earth_NPC);
+        npc.npc_name = entity_name;
+        npc.npc_role = npc_role;
+        npc.route_id = route_id;
+        npc.speed = speed;
+        npc.texture_path = texture_path;
+        npc.talk_line = talk_line;
+        npc.can_trade = can_trade;
+        npc.trade_cost = 12;
+        npc.hire_cost = 28;
+        npc.can_team = true;
+    }
+}

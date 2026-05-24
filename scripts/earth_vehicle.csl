@@ -1,0 +1,48 @@
+Earth_Vehicle :: class : Component {
+    route_id: s64 @ao_serialize;
+    speed: float @ao_serialize;
+    texture_path: string @ao_serialize;
+
+    route_points: [..]v2;
+    route_index: s64;
+
+    ao_start :: method() {
+        fill_route_points(route_id, ref route_points);
+        route_index = 0;
+
+        if route_points.count > 0 {
+            entity.set_local_position(route_points[0]);
+        }
+
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite != null {
+            sprite.set_texture(get_asset(Texture_Asset, texture_path));
+            sprite.layer = 0;
+        }
+
+        interactable := entity.get_component(Interactable);
+        if interactable != null {
+            interactable.radius = 2.5;
+            interactable.priority = 2;
+            interactable.set_text("Vehicle");
+            interactable.set_hold_text("Ride");
+            interactable.set_listener(this);
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        if route_points.count == 0 {
+            fill_route_points(route_id, ref route_points);
+        }
+        move_along_route(entity, ref route_points, ref route_index, speed, dt);
+    }
+
+    can_use :: method(t: Interactable, player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(t: Interactable, player: Player) {
+        player.entity.set_local_position(entity.local_position);
+        player.last_status_message = format_string("Boarded %", {texture_path});
+    }
+}

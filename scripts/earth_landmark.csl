@@ -1,0 +1,89 @@
+Earth_Landmark :: class : Component {
+    landmark_kind: s64 @ao_serialize;
+    display_name: string @ao_serialize;
+    focus_role_index: s64 @ao_serialize;
+    reward_amount: s64 @ao_serialize;
+    teleport_x: float @ao_serialize;
+    teleport_y: float @ao_serialize;
+    short_message: string @ao_serialize;
+
+    ao_start :: method() {
+        interactable := entity.get_component(Interactable);
+        if interactable != null {
+            interactable.radius = 2.5;
+            interactable.priority = 1;
+            if display_name.count > 0 {
+                interactable.set_text(display_name);
+            } else {
+                interactable.set_text("Landmark");
+            }
+            interactable.set_hold_text("Open");
+            interactable.set_listener(this);
+        }
+    }
+
+    can_use :: method(t: Interactable, player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(t: Interactable, player: Player) {
+        switch landmark_kind {
+            case LANDMARK_ROLE_KIOSK: {
+                player.show_role_menu = true;
+                player.show_finance_menu = false;
+                player.show_map_menu = false;
+                player.last_status_message = "Role kiosk opened";
+            }
+            case LANDMARK_BANK: {
+                player.show_finance_menu = true;
+                player.show_role_menu = false;
+                player.show_map_menu = false;
+                player.last_status_message = "Bank services opened";
+            }
+            case LANDMARK_MAP: {
+                player.show_map_menu = true;
+                player.show_role_menu = false;
+                player.show_finance_menu = false;
+                player.last_status_message = "GPS map opened";
+            }
+            case LANDMARK_WORKPLACE: {
+                if player.role_index == focus_role_index {
+                    role := get_role_def(focus_role_index);
+                    payout := role.salary / 2;
+                    if payout < 10 {
+                        payout = 10;
+                    }
+                    Economy.deposit_currency(player, "Coins", payout);
+                    player.role_xp += 6;
+                    player.checking_balance += payout;
+                    player.save_finance_state();
+                    player.last_status_message = format_string("% job reward collected", {role.name});
+                } else {
+                    player.last_status_message = short_message;
+                }
+            }
+            case LANDMARK_GOVERNMENT: {
+                player.show_map_menu = true;
+                player.last_status_message = "Government services ready";
+                if player.role_index == focus_role_index {
+                    player.role_xp += 8;
+                    player.last_status_message = "Leadership bonus earned";
+                }
+            }
+            case LANDMARK_TOURISM: {
+                player.show_map_menu = true;
+                player.role_xp += 2;
+                player.last_status_message = "Tourism activity boosted";
+                if reward_amount > 0 {
+                    Economy.deposit_currency(player, "Coins", reward_amount);
+                }
+            }
+            default: {
+                if teleport_x != 0 || teleport_y != 0 {
+                    player.entity.set_local_position(v2{teleport_x, teleport_y});
+                }
+                player.last_status_message = short_message;
+            }
+        }
+    }
+}

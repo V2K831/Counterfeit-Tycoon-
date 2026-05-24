@@ -1,0 +1,826 @@
+import "core:ao"
+
+g_coin_texture: Texture_Asset;
+g_wallet_texture: Texture_Asset;
+g_phone_texture: Texture_Asset;
+g_home_texture: Texture_Asset;
+g_info_texture: Texture_Asset;
+g_npc_texture: Texture_Asset;
+
+ao_before_scene_load :: proc() {
+    g_coin_texture = get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    g_wallet_texture = get_asset(Texture_Asset, "$AO/ui/kit/Icons/wallet/wallet_icon.png");
+    g_phone_texture = get_asset(Texture_Asset, "$AO/new/icons/Tap Button/v2/tap_icon_phone/tap_icon_phone.png");
+    g_home_texture = get_asset(Texture_Asset, "$AO/new/main_menu/nav_bar/icons/home_icon.png");
+    g_info_texture = get_asset(Texture_Asset, "$AO/ui/kit/Icons/info/info_icon_c.png");
+    g_npc_texture = get_asset(Texture_Asset, "$AO/ui/kit/Icons/npc/npc_icon/Paint Layer 268.png");
+
+    Economy.register_currency("Coins", g_coin_texture);
+}
+
+travel_to_destination :: proc(player: Player, destination_id: s64) {
+    target := v2{0, 0};
+    label := "Downtown";
+
+    switch destination_id {
+        case 0: { target = v2{0, 0}; label = "Downtown"; }
+        case 1: { target = v2{-6, 4}; label = "School"; }
+        case 2: { target = v2{-2, 3}; label = "Hospital"; }
+        case 3: { target = v2{8, 4}; label = "Airport"; }
+        case 4: { target = v2{-8, -4}; label = "Farm"; }
+        case 5: { target = v2{8, -4}; label = "Port"; }
+        case 6: { target = v2{-9, 5}; label = "Forest"; }
+        case 7: { target = v2{9, 5}; label = "Space Center"; }
+        case 8: { target = v2{0, -3}; label = "City Hall"; }
+        case 9: { target = v2{11, -5}; label = "Beach"; }
+        default: { target = v2{0, 0}; label = "Downtown"; }
+    }
+
+    player.entity.set_local_position(target);
+    player.last_status_message = format_string("GPS: %", {label});
+}
+
+Player :: class : Player_Base {
+    // UI state
+    show_phone_menu: bool;
+    show_role_menu: bool;
+    show_finance_menu: bool;
+    show_map_menu: bool;
+    show_npc_dialog: bool;
+
+    selected_role_index: s64;
+
+    // Role progression
+    role_index: s64;
+    role_xp: s64;
+    skill_points: s64;
+    mission_progress: s64;
+    mission_goal: s64;
+    current_mission_text: string;
+
+    // Finance
+    checking_balance: s64;
+    savings_balance: s64;
+    retirement_balance: s64;
+    investment_balance: s64;
+    mortgage_balance: s64;
+    insurance_balance: s64;
+    loan_balance: s64;
+    tax_balance: s64;
+    total_salary_collected: s64;
+
+    // Social / roleplay
+    team_size: s64;
+    hired_workers: s64;
+    daily_reward_available: bool;
+    last_daily_reward_day: s64;
+    last_status_message: string;
+
+    active_npc_name: string;
+    active_npc_role: string;
+    active_npc_message: string;
+    active_npc_source_name: string;
+    active_npc_trade_cost: s64;
+    active_npc_hire_cost: s64;
+    active_npc_can_trade: bool;
+    active_npc_can_team: bool;
+
+    ao_start :: method() {
+        save_version := Save.get_int(this, "earth_save_version", 0);
+
+        role_index = Save.get_int(this, "role_index", -1);
+        role_xp = Save.get_int(this, "role_xp", 0);
+        skill_points = Save.get_int(this, "skill_points", 0);
+        mission_progress = Save.get_int(this, "mission_progress", 0);
+        mission_goal = Save.get_int(this, "mission_goal", 5);
+        current_mission_text = Save.get_string(this, "current_mission_text", "");
+
+        checking_balance = Save.get_int(this, "checking_balance", 500);
+        savings_balance = Save.get_int(this, "savings_balance", 250);
+        retirement_balance = Save.get_int(this, "retirement_balance", 100);
+        investment_balance = Save.get_int(this, "investment_balance", 0);
+        mortgage_balance = Save.get_int(this, "mortgage_balance", 0);
+        insurance_balance = Save.get_int(this, "insurance_balance", 0);
+        loan_balance = Save.get_int(this, "loan_balance", 0);
+        tax_balance = Save.get_int(this, "tax_balance", 0);
+        total_salary_collected = Save.get_int(this, "total_salary_collected", 0);
+
+        team_size = Save.get_int(this, "team_size", 1);
+        hired_workers = Save.get_int(this, "hired_workers", 0);
+        last_daily_reward_day = Save.get_int(this, "last_daily_reward_day", 0);
+
+        if current_mission_text.count == 0 && role_index >= 0 {
+            role := get_role_def(role_index);
+            current_mission_text = role.daily_task;
+        }
+
+        if save_version < 1 {
+            Economy.deposit_currency(this, "Coins", 1000);
+            checking_balance = 1000;
+            savings_balance = 250;
+            retirement_balance = 100;
+            investment_balance = 50;
+            skill_points = 2;
+            role_index = -1;
+            selected_role_index = 0;
+            current_mission_text = "Choose a role and explore the world.";
+            daily_reward_available = true;
+            Save.set_int(this, "earth_save_version", 1);
+            save_finance_state();
+            last_status_message = "Starter pack granted";
+        } else {
+            selected_role_index = role_index;
+            daily_reward_available = last_daily_reward_day == 0;
+        }
+
+        if role_index < 0 {
+            show_phone_menu = true;
+            show_role_menu = true;
+        }
+
+        if selected_role_index < 0 {
+            selected_role_index = 0;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        // reserved for future per-player local simulation hooks
+    }
+
+    ao_late_update :: method(dt: float) {
+        if !is_local_or_server() {
+            return;
+        }
+
+        draw_topbar();
+
+        if show_npc_dialog {
+            draw_npc_dialog();
+        } else if show_role_menu {
+            draw_role_menu();
+        } else if show_finance_menu {
+            draw_finance_menu();
+        } else if show_map_menu {
+            draw_map_menu();
+        } else if show_phone_menu {
+            draw_phone_menu();
+        }
+    }
+
+    ao_end :: method() {
+        save_finance_state();
+        Save.set_int(this, "role_index", role_index);
+        Save.set_int(this, "role_xp", role_xp);
+        Save.set_int(this, "skill_points", skill_points);
+        Save.set_int(this, "mission_progress", mission_progress);
+        Save.set_int(this, "mission_goal", mission_goal);
+        Save.set_string(this, "current_mission_text", current_mission_text);
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // no-op
+    }
+
+    save_finance_state :: method() {
+        Save.set_int(this, "role_index", role_index);
+        Save.set_int(this, "role_xp", role_xp);
+        Save.set_int(this, "skill_points", skill_points);
+        Save.set_int(this, "mission_progress", mission_progress);
+        Save.set_int(this, "mission_goal", mission_goal);
+        Save.set_string(this, "current_mission_text", current_mission_text);
+
+        Save.set_int(this, "checking_balance", checking_balance);
+        Save.set_int(this, "savings_balance", savings_balance);
+        Save.set_int(this, "retirement_balance", retirement_balance);
+        Save.set_int(this, "investment_balance", investment_balance);
+        Save.set_int(this, "mortgage_balance", mortgage_balance);
+        Save.set_int(this, "insurance_balance", insurance_balance);
+        Save.set_int(this, "loan_balance", loan_balance);
+        Save.set_int(this, "tax_balance", tax_balance);
+        Save.set_int(this, "total_salary_collected", total_salary_collected);
+        Save.set_int(this, "team_size", team_size);
+        Save.set_int(this, "hired_workers", hired_workers);
+        Save.set_int(this, "last_daily_reward_day", last_daily_reward_day);
+    }
+
+    current_role_name :: method() -> string {
+        role := get_role_def(role_index);
+        return role.name;
+    }
+
+    assign_role :: method(index: s64) {
+        role_index = index;
+        selected_role_index = index;
+        role := get_role_def(index);
+        current_mission_text = role.daily_task;
+        mission_goal = 5;
+        mission_progress = 0;
+        role_xp += 10;
+        skill_points += 1;
+        last_status_message = format_string("Role set to %", {role.name});
+        save_finance_state();
+    }
+
+    add_role_xp :: method(amount: s64) {
+        if amount <= 0 {
+            return;
+        }
+        role_xp += amount;
+        if role_xp % 40 == 0 {
+            skill_points += 1;
+        }
+        save_finance_state();
+    }
+
+    advance_mission :: method(amount: s64) {
+        if amount <= 0 {
+            return;
+        }
+
+        mission_progress += amount;
+        if mission_progress >= mission_goal {
+            mission_progress = 0;
+            role_xp += 10;
+            skill_points += 1;
+            if Economy.can_withdraw_currency(this, "Coins", 0) {
+                // intentional no-op; keeps mission rewards on both server and client in sync flow
+            }
+            reward := get_role_def(role_index).salary / 3;
+            if reward < 8 {
+                reward = 8;
+            }
+            Economy.deposit_currency(this, "Coins", reward);
+            checking_balance += reward;
+            total_salary_collected += reward;
+            last_status_message = "Mission complete bonus earned";
+        }
+
+        save_finance_state();
+    }
+
+    award_wallet :: method(amount: s64, reason: string) {
+        if amount <= 0 {
+            return;
+        }
+        Economy.deposit_currency(this, "Coins", amount);
+        checking_balance += amount;
+        total_salary_collected += amount;
+        last_status_message = reason;
+        save_finance_state();
+    }
+
+    spend_wallet :: method(amount: s64) -> bool {
+        if amount <= 0 {
+            return true;
+        }
+        if !Economy.can_withdraw_currency(this, "Coins", amount) {
+            last_status_message = "Not enough wallet cash";
+            return false;
+        }
+        Economy.withdraw_currency(this, "Coins", amount);
+        checking_balance -= amount;
+        if checking_balance < 0 {
+            checking_balance = 0;
+        }
+        save_finance_state();
+        return true;
+    }
+
+    move_wallet_to_savings :: method(amount: s64) {
+        if spend_wallet(amount) {
+            savings_balance += amount;
+            last_status_message = format_string("Saved % Coins", {amount});
+            save_finance_state();
+        }
+    }
+
+    move_wallet_to_retirement :: method(amount: s64) {
+        if spend_wallet(amount) {
+            retirement_balance += amount;
+            last_status_message = format_string("401k funded by %", {amount});
+            save_finance_state();
+        }
+    }
+
+    move_wallet_to_investment :: method(amount: s64) {
+        if spend_wallet(amount) {
+            investment_balance += amount;
+            last_status_message = format_string("Invested % Coins", {amount});
+            save_finance_state();
+        }
+    }
+
+    borrow_loan :: method(amount: s64) {
+        if amount <= 0 {
+            return;
+        }
+        loan_balance += amount;
+        award_wallet(amount, format_string("Loan received: % Coins", {amount}));
+    }
+
+    pay_mortgage :: method(amount: s64) {
+        if amount <= 0 {
+            return;
+        }
+        if spend_wallet(amount) {
+            mortgage_balance -= amount;
+            if mortgage_balance < 0 {
+                mortgage_balance = 0;
+            }
+            last_status_message = format_string("Mortgage payment of %", {amount});
+            save_finance_state();
+        }
+    }
+
+    pay_insurance :: method(amount: s64) {
+        if amount <= 0 {
+            return;
+        }
+        if spend_wallet(amount) {
+            insurance_balance += amount;
+            last_status_message = format_string("Insurance premium paid: %", {amount});
+            save_finance_state();
+        }
+    }
+
+    claim_daily_reward :: method() {
+        if !daily_reward_available {
+            last_status_message = "Daily reward already claimed";
+            return;
+        }
+
+        daily_reward_available = false;
+        last_daily_reward_day = g_world_manager.day_count;
+        award_wallet(75, "Daily reward claimed");
+        savings_balance += 20;
+        retirement_balance += 10;
+        skill_points += 1;
+        save_finance_state();
+    }
+
+    draw_topbar :: method() {
+        UIK.begin(UIK.window(UIK.rect_topbar()));
+
+        row := UIK.layout_row();
+        row.width = UIK.flex(1);
+        row.height = UIK.flex(1);
+        row.padding = v4{8, 16, 8, 16};
+        row.gap = 12;
+        row.cross_align = .CENTER;
+        UIK.panel_begin(row);
+
+        role_text := "Role: Unassigned";
+        if role_index >= 0 {
+            role := get_role_def(role_index);
+            role_text = format_string("Role: %", {role.name});
+        }
+        UIK.text(role_text, UIK.text_body());
+
+        if #alive(g_world_manager) {
+            time_text := format_string("Day %  %  %", {g_world_manager.day_count, get_season_name(g_world_manager.season_index), get_day_period_name(g_world_manager.minutes_of_day)});
+            UIK.text(time_text, UIK.text_body());
+
+            weather_text := format_string("Weather: %", {get_weather_name(g_world_manager.weather)});
+            UIK.text(weather_text, UIK.text_body());
+        }
+
+        coin_desc := UIK.text_body();
+        UIK.currency(g_coin_texture, Economy.get_balance(this, "Coins"), coin_desc);
+
+        btn_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        btn_desc.panel.width = UIK.pixels(88);
+        btn_desc.panel.height = UIK.pixels(34);
+
+        jobs_btn := UIK.icon_button_label("hud/jobs_btn", g_npc_texture, "Jobs", btn_desc);
+        bank_btn := UIK.icon_button_label("hud/bank_btn", g_wallet_texture, "Bank", btn_desc);
+        map_btn := UIK.icon_button_label("hud/map_btn", g_home_texture, "Map", btn_desc);
+        phone_btn := UIK.icon_button_label("hud/phone_btn", g_phone_texture, "Phone", btn_desc);
+
+        UIK.spacer(UIK.flex(1), UIK.pixels(1));
+        if last_status_message.count > 0 {
+            status_text := format_string("Status: %", {last_status_message});
+            UIK.text(status_text, UIK.text_body());
+        }
+
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(jobs_btn) {
+            show_role_menu = true;
+            show_finance_menu = false;
+            show_map_menu = false;
+            show_phone_menu = false;
+            show_npc_dialog = false;
+        }
+        if UIK.clicked(bank_btn) {
+            show_finance_menu = true;
+            show_role_menu = false;
+            show_map_menu = false;
+            show_phone_menu = false;
+            show_npc_dialog = false;
+        }
+        if UIK.clicked(map_btn) {
+            show_map_menu = true;
+            show_role_menu = false;
+            show_finance_menu = false;
+            show_phone_menu = false;
+            show_npc_dialog = false;
+        }
+        if UIK.clicked(phone_btn) {
+            show_phone_menu = true;
+            show_role_menu = false;
+            show_finance_menu = false;
+            show_map_menu = false;
+            show_npc_dialog = false;
+        }
+    }
+
+    draw_role_menu :: method() {
+        UIK.begin(UIK.modal(UIK.rect_window_large(), 15));
+
+        shell := UIK.panel_modal(.TRANSP_BLACK);
+        shell.padding = v4{14, 14, 14, 14};
+        shell.gap = 10;
+        UIK.panel_begin(shell);
+
+        title := UIK.title_area_desc("City Roles");
+        exit_handle := UIK.title_area(title);
+
+        body := UIK.layout_row();
+        body.width = UIK.flex(1);
+        body.height = UIK.flex(1);
+        body.gap = 14;
+        body.cross_align = .CENTER;
+        UIK.panel_begin(body);
+
+        left := UIK.layout_column();
+        left.width = UIK.pixels(360);
+        left.height = UIK.flex(1);
+        left.gap = 8;
+        UIK.list_begin("role_scroll", left);
+
+        role_handles: [..]UIK.Interact_Handle;
+        role_indices: [..]s64;
+
+        count := get_role_count();
+        for i: 0..count - 1 {
+            role := get_role_def(i);
+            desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+            desc.panel.width = UIK.flex(1);
+            desc.panel.height = UIK.pixels(44);
+            if i == selected_role_index {
+                desc = UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+                desc.panel.width = UIK.flex(1);
+                desc.panel.height = UIK.pixels(44);
+            }
+
+            handle := UIK.button(format_string("role_pick_%", {i}), role.name, desc);
+            role_handles.append(handle);
+            role_indices.append(i);
+        }
+
+        UIK.list_end();
+
+        right := UIK.layout_column();
+        right.width = UIK.flex(1);
+        right.height = UIK.flex(1);
+        right.gap = 8;
+        UIK.panel_begin(right);
+
+        selected := get_role_def(selected_role_index);
+        UIK.text(selected.name, UIK.text_title());
+        UIK.text(format_string("Workplace: %", {selected.workplace}), UIK.text_body());
+        UIK.text(format_string("Tool: %", {selected.tool}), UIK.text_body());
+        UIK.text(format_string("Outfit: %", {selected.outfit}), UIK.text_body());
+        UIK.text(format_string("Vehicle: %", {selected.vehicle}), UIK.text_body());
+        UIK.text(format_string("Skill: %", {selected.skill}), UIK.text_body());
+        UIK.text(format_string("Mission: %", {selected.mission}), UIK.text_body());
+        UIK.text(format_string("Daily: %", {selected.daily_task}), UIK.text_body());
+        UIK.text(format_string("Rank Path: %", {selected.rank_path}), UIK.text_body());
+        UIK.text(format_string("Pay: % Coins/day", {selected.salary}), UIK.text_body());
+        UIK.text(format_string("Current Rank: %", {get_role_rank_name(role_xp)}), UIK.text_body());
+        UIK.text(format_string("Your XP: %", {role_xp}), UIK.text_body());
+
+        choose_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        choose_desc.panel.width = UIK.pixels(220);
+        choose_desc.panel.height = UIK.pixels(44);
+        choose_btn := UIK.button("role_choose_btn", "Choose this role", choose_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(exit_handle) {
+            show_role_menu = false;
+        }
+
+        for i: 0..role_handles.count - 1 {
+            if UIK.clicked(role_handles[i]) {
+                selected_role_index = role_indices[i];
+            }
+        }
+
+        if UIK.clicked(choose_btn) {
+            assign_role(selected_role_index);
+            show_role_menu = false;
+        }
+    }
+
+    draw_finance_menu :: method() {
+        UIK.begin(UIK.modal(UIK.rect_window(), 15));
+
+        shell := UIK.panel_modal(.TRANSP_BLACK);
+        shell.padding = v4{14, 14, 14, 14};
+        shell.gap = 10;
+        UIK.panel_begin(shell);
+
+        title := UIK.title_area_desc("Bank & Finance");
+        exit_handle := UIK.title_area(title);
+
+        UIK.text(format_string("Checking: % Coins", {Economy.get_balance(this, "Coins")}), UIK.text_body());
+        UIK.text(format_string("Savings: %", {savings_balance}), UIK.text_body());
+        UIK.text(format_string("401k: %", {retirement_balance}), UIK.text_body());
+        UIK.text(format_string("Investments: %", {investment_balance}), UIK.text_body());
+        UIK.text(format_string("Mortgage: %", {mortgage_balance}), UIK.text_body());
+        UIK.text(format_string("Insurance: %", {insurance_balance}), UIK.text_body());
+        UIK.text(format_string("Loans: %", {loan_balance}), UIK.text_body());
+        UIK.text(format_string("Taxes owed: %", {tax_balance}), UIK.text_body());
+
+        row := UIK.layout_row();
+        row.width = UIK.flex(1);
+        row.height = UIK.fit();
+        row.gap = 8;
+        row.cross_align = .CENTER;
+        UIK.panel_begin(row);
+
+        small_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        small_desc.panel.width = UIK.pixels(150);
+        small_desc.panel.height = UIK.pixels(40);
+
+        save_btn := UIK.button("bank_save_100", "Move 100 to savings", small_desc);
+        retire_btn := UIK.button("bank_retire_100", "Move 100 to 401k", small_desc);
+        invest_btn := UIK.button("bank_invest_100", "Invest 100", small_desc);
+        loan_btn := UIK.button("bank_loan_100", "Take 100 loan", small_desc);
+
+        row2 := UIK.layout_row();
+        row2.width = UIK.flex(1);
+        row2.height = UIK.fit();
+        row2.gap = 8;
+        row2.cross_align = .CENTER;
+        UIK.panel_begin(row2);
+
+        mortgage_btn := UIK.button("bank_mortgage_100", "Pay 100 mortgage", small_desc);
+        insurance_btn := UIK.button("bank_insurance_25", "Pay 25 insurance", small_desc);
+        bill_btn := UIK.button("bank_bill_25", "Pay 25 bills", small_desc);
+        claim_btn := UIK.button("bank_daily_reward", "Daily reward", small_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(exit_handle) {
+            show_finance_menu = false;
+        }
+        if UIK.clicked(save_btn) {
+            move_wallet_to_savings(100);
+        }
+        if UIK.clicked(retire_btn) {
+            move_wallet_to_retirement(100);
+        }
+        if UIK.clicked(invest_btn) {
+            move_wallet_to_investment(100);
+        }
+        if UIK.clicked(loan_btn) {
+            borrow_loan(100);
+        }
+        if UIK.clicked(mortgage_btn) {
+            pay_mortgage(100);
+        }
+        if UIK.clicked(insurance_btn) {
+            pay_insurance(25);
+        }
+        if UIK.clicked(bill_btn) {
+            if spend_wallet(25) {
+                tax_balance += 25;
+                last_status_message = "Bills paid";
+                save_finance_state();
+            }
+        }
+        if UIK.clicked(claim_btn) {
+            claim_daily_reward();
+        }
+    }
+
+    draw_phone_menu :: method() {
+        UIK.begin(UIK.modal(UIK.rect_window_small(), 15));
+
+        shell := UIK.panel_modal(.TRANSP_BLACK);
+        shell.padding = v4{14, 14, 14, 14};
+        shell.gap = 10;
+        UIK.panel_begin(shell);
+
+        title := UIK.title_area_desc("Phone");
+        exit_handle := UIK.title_area(title);
+        UIK.text("Texts, GPS, jobs, and city life.", UIK.text_body());
+
+        small_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        small_desc.panel.width = UIK.flex(1);
+        small_desc.panel.height = UIK.pixels(40);
+
+        text_home_btn := UIK.button("phone_text_home", "Text: I'm on my way", small_desc);
+        text_work_btn := UIK.button("phone_text_work", "Text: At work now", small_desc);
+        text_school_btn := UIK.button("phone_text_school", "Text: Class is done", small_desc);
+        gps_btn := UIK.button("phone_gps", "Open GPS", small_desc);
+        jobs_btn := UIK.button("phone_jobs", "Open jobs", small_desc);
+
+        UIK.text(format_string("Phone log: %", {last_status_message}), UIK.text_body());
+        UIK.text(format_string("Contacts: %", {team_size + hired_workers}), UIK.text_body());
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(exit_handle) {
+            show_phone_menu = false;
+        }
+        if UIK.clicked(text_home_btn) {
+            last_status_message = "Text sent: I'm on my way";
+        }
+        if UIK.clicked(text_work_btn) {
+            last_status_message = "Text sent: At work now";
+            advance_mission(1);
+        }
+        if UIK.clicked(text_school_btn) {
+            last_status_message = "Text sent: Class is done";
+            add_role_xp(1);
+        }
+        if UIK.clicked(gps_btn) {
+            show_map_menu = true;
+            show_phone_menu = false;
+        }
+        if UIK.clicked(jobs_btn) {
+            show_role_menu = true;
+            show_phone_menu = false;
+        }
+    }
+
+    draw_map_menu :: method() {
+        UIK.begin(UIK.modal(UIK.rect_window_large(), 15));
+
+        shell := UIK.panel_modal(.TRANSP_BLACK);
+        shell.padding = v4{14, 14, 14, 14};
+        shell.gap = 10;
+        UIK.panel_begin(shell);
+
+        title := UIK.title_area_desc("GPS & World Map");
+        exit_handle := UIK.title_area(title);
+
+        if #alive(g_world_manager) {
+            UIK.text(format_string("City budget: %", {g_world_manager.city_budget}), UIK.text_body());
+            UIK.text(format_string("Approval: %0%%", {g_world_manager.public_approval}), UIK.text_body());
+            UIK.text(format_string("Power: %0%%", {g_world_manager.power_grid}), UIK.text_body());
+            UIK.text(format_string("Internet: %0%%", {g_world_manager.internet_uptime}), UIK.text_body());
+            UIK.text(format_string("Tourism: %", {g_world_manager.tourism_index}), UIK.text_body());
+        }
+
+        row := UIK.layout_row();
+        row.width = UIK.flex(1);
+        row.height = UIK.flex(1);
+        row.gap = 10;
+        UIK.panel_begin(row);
+
+        left := UIK.layout_column();
+        left.width = UIK.pixels(270);
+        left.height = UIK.flex(1);
+        left.gap = 8;
+        UIK.panel_begin(left);
+
+        nav_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        nav_desc.panel.width = UIK.flex(1);
+        nav_desc.panel.height = UIK.pixels(40);
+        role_btn := UIK.button("map_to_role", "Role kiosk", nav_desc);
+        bank_btn := UIK.button("map_to_bank", "Bank / ATM", nav_desc);
+        school_btn := UIK.button("map_to_school", "School", nav_desc);
+        hospital_btn := UIK.button("map_to_hospital", "Hospital", nav_desc);
+        airport_btn := UIK.button("map_to_airport", "Airport / Space", nav_desc);
+        farm_btn := UIK.button("map_to_farm", "Farm / Village", nav_desc);
+        port_btn := UIK.button("map_to_port", "Port / Ocean", nav_desc);
+        forest_btn := UIK.button("map_to_forest", "Forest / Zoo", nav_desc);
+        city_btn := UIK.button("map_to_cityhall", "City hall", nav_desc);
+        beach_btn := UIK.button("map_to_beach", "Beach / Island", nav_desc);
+
+        UIK.panel_end();
+
+        right := UIK.layout_column();
+        right.width = UIK.flex(1);
+        right.height = UIK.flex(1);
+        right.gap = 8;
+        UIK.panel_begin(right);
+        UIK.text("Travel instantly or roleplay your city routine.", UIK.text_body());
+        UIK.text(format_string("Current role: %", {current_role_name()}), UIK.text_body());
+        UIK.text(format_string("Mission: %", {current_mission_text}), UIK.text_body());
+        UIK.text(format_string("Mission progress: %/%", {mission_progress, mission_goal}), UIK.text_body());
+        UIK.text(format_string("Skill points: %", {skill_points}), UIK.text_body());
+        UIK.text(format_string("Team: %  Workers: %", {team_size, hired_workers}), UIK.text_body());
+        UIK.text(format_string("Rank: %", {get_role_rank_name(role_xp)}), UIK.text_body());
+        UIK.panel_end();
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(exit_handle) {
+            show_map_menu = false;
+        }
+        if UIK.clicked(role_btn) { travel_to_destination(this, 0); show_role_menu = true; show_map_menu = false; }
+        if UIK.clicked(bank_btn) { travel_to_destination(this, 0); show_finance_menu = true; show_map_menu = false; }
+        if UIK.clicked(school_btn) { travel_to_destination(this, 1); }
+        if UIK.clicked(hospital_btn) { travel_to_destination(this, 2); }
+        if UIK.clicked(airport_btn) { travel_to_destination(this, 3); }
+        if UIK.clicked(farm_btn) { travel_to_destination(this, 4); }
+        if UIK.clicked(port_btn) { travel_to_destination(this, 5); }
+        if UIK.clicked(forest_btn) { travel_to_destination(this, 6); }
+        if UIK.clicked(city_btn) { travel_to_destination(this, 8); }
+        if UIK.clicked(beach_btn) { travel_to_destination(this, 9); }
+    }
+
+    draw_npc_dialog :: method() {
+        UIK.begin(UIK.modal(UIK.rect_window_small(), 15));
+
+        shell := UIK.panel_modal(.TRANSP_BLACK);
+        shell.padding = v4{14, 14, 14, 14};
+        shell.gap = 10;
+        UIK.panel_begin(shell);
+
+        title_text := active_npc_name;
+        if title_text.count == 0 {
+            title_text = "Citizen";
+        }
+        title := UIK.title_area_desc(title_text);
+        exit_handle := UIK.title_area(title);
+
+        UIK.text(format_string("Role: %", {active_npc_role}), UIK.text_body());
+        UIK.text(active_npc_message, UIK.text_body());
+        UIK.text(format_string("Trade cost: %", {active_npc_trade_cost}), UIK.text_body());
+        UIK.text(format_string("Hire cost: %", {active_npc_hire_cost}), UIK.text_body());
+
+        btn_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        btn_desc.panel.width = UIK.flex(1);
+        btn_desc.panel.height = UIK.pixels(40);
+
+        talk_btn := UIK.button("npc_talk", "Talk", btn_desc);
+        trade_btn := UIK.button("npc_trade", "Trade", btn_desc);
+        hire_btn := UIK.button("npc_hire", "Hire worker", btn_desc);
+        team_btn := UIK.button("npc_team", "Form team", btn_desc);
+        text_btn := UIK.button("npc_text", "Text contact", btn_desc);
+
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(exit_handle) {
+            show_npc_dialog = false;
+        }
+        if UIK.clicked(talk_btn) {
+            add_role_xp(2);
+            advance_mission(1);
+            last_status_message = format_string("Talked with %", {active_npc_name});
+        }
+        if UIK.clicked(trade_btn) {
+            if active_npc_can_trade && spend_wallet(active_npc_trade_cost) {
+                savings_balance += active_npc_trade_cost;
+                add_role_xp(3);
+                last_status_message = format_string("Traded with %", {active_npc_name});
+                save_finance_state();
+            }
+        }
+        if UIK.clicked(hire_btn) {
+            if spend_wallet(active_npc_hire_cost) {
+                hired_workers += 1;
+                team_size += 1;
+                add_role_xp(5);
+                last_status_message = format_string("Hired %", {active_npc_name});
+                save_finance_state();
+            }
+        }
+        if UIK.clicked(team_btn) {
+            if active_npc_can_team {
+                team_size += 1;
+                add_role_xp(2);
+                last_status_message = format_string("% joined the team", {active_npc_name});
+                save_finance_state();
+            }
+        }
+        if UIK.clicked(text_btn) {
+            show_phone_menu = true;
+            last_status_message = format_string("Texting %", {active_npc_name});
+        }
+    }
+}

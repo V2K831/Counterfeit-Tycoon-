@@ -1,0 +1,17 @@
+6366f245d4f4cc57.png
+	size: 512, 512
+	filter: Linear, Linear
+images/individual pieces/door_closed
+	bounds: 115, 286, 219, 224
+	offsets: 1, 1, 221, 226
+	rotate: 90
+images/individual pieces/door_opened
+	bounds: 6, 192, 103, 313
+	offsets: 1, 1, 105, 315
+images/individual pieces/horizontal_post_1
+	bounds: 6, 6, 58, 202
+	offsets: 1, 1, 60, 204
+	rotate: 90
+images/individual pieces/horizontal_post_2
+	bounds: 115, 70, 57, 210
+	offsets: 1, 1, 59, 212

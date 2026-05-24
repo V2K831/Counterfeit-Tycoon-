@@ -1,0 +1,71 @@
+Earth_NPC :: class : Component {
+    npc_name: string @ao_serialize;
+    npc_role: string @ao_serialize;
+    texture_path: string @ao_serialize;
+    route_id: s64 @ao_serialize;
+    speed: float @ao_serialize;
+    talk_line: string @ao_serialize;
+    can_trade: bool @ao_serialize;
+    can_team: bool @ao_serialize;
+    trade_cost: s64 @ao_serialize;
+    hire_cost: s64 @ao_serialize;
+
+    route_points: [..]v2;
+    route_index: s64;
+    talk_cooldown: float;
+
+    ao_start :: method() {
+        fill_route_points(route_id, ref route_points);
+        route_index = 0;
+
+        if route_points.count > 0 {
+            entity.set_local_position(route_points[0]);
+        }
+
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite != null {
+            sprite.set_texture(get_asset(Texture_Asset, texture_path));
+            sprite.layer = 0;
+        }
+
+        interactable := entity.get_component(Interactable);
+        if interactable != null {
+            interactable.radius = 2.0;
+            interactable.priority = 2;
+            interactable.set_text(npc_name);
+            interactable.set_hold_text("Talk");
+            interactable.set_listener(this);
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        if route_points.count == 0 {
+            fill_route_points(route_id, ref route_points);
+        }
+        move_along_route(entity, ref route_points, ref route_index, speed, dt);
+        if talk_cooldown > 0 {
+            talk_cooldown -= dt;
+        }
+    }
+
+    can_use :: method(t: Interactable, player: Player) -> bool {
+        return true;
+    }
+
+    on_interact :: method(t: Interactable, player: Player) {
+        if talk_cooldown > 0 {
+            return;
+        }
+
+        player.show_npc_dialog = true;
+        player.active_npc_name = npc_name;
+        player.active_npc_role = npc_role;
+        player.active_npc_message = talk_line;
+        player.active_npc_trade_cost = trade_cost;
+        player.active_npc_hire_cost = hire_cost;
+        player.active_npc_can_trade = can_trade;
+        player.active_npc_can_team = can_team;
+        player.active_npc_source_name = npc_name;
+        player.last_status_message = format_string("Talking with %", {npc_name});
+    }
+}

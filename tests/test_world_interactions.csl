@@ -1,0 +1,18 @@
+test_world_interactions :: proc() {
+    Test.wait_seconds(1.5);
+
+    Test.assert_entity_exists("world manager exists", "World_Manager");
+    Test.assert_component_bool("world manager initialized", "World_Manager", "Earth_Game_Manager.world_initialized", true);
+
+    Test.assert_entity_count("all landmark interactables", "Earth_Landmark", 38);
+    Test.assert_entity_count("traffic vehicles spawned", "Earth_Vehicle", 9);
+    Test.assert_entity_count("citizens spawned", "Earth_NPC", 8);
+
+    Test.assert_can_interact("role kiosk interactive", "City_Core_Lower");
+    Test.assert_can_interact("park interactive", "Central_Park");
+
+    Test.assert_component_int("bank is landmark", "Bank", "Earth_Landmark.landmark_kind", 1);
+    Test.assert_component_int("town hall is landmark", "Town_Hall", "Earth_Landmark.landmark_kind", 4);
+
+    Test.screenshot("world_interactions_smoke");
+}

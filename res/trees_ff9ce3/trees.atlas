@@ -1,0 +1,49 @@
+ff9ce3fd3aea5b2d.png
+	size: 1260, 1260
+	filter: Linear, Linear
+bunches of leaves/maple bunch
+	bounds: 796, 382, 219, 126
+	offsets: 1, 2, 222, 129
+bunches of leaves/pine bunch
+	bounds: 1017, 388, 177, 120
+	offsets: 1, 1, 180, 122
+bunches of leaves/tree bunch
+	bounds: 796, 265, 202, 115
+	offsets: 1, 1, 205, 117
+maple leaves/Capa 42
+	bounds: 796, 159, 102, 104
+	offsets: 1, 2, 104, 107
+maple leaves/Capa 43
+	bounds: 900, 161, 90, 102
+	offsets: 1, 1, 93, 103
+maple leaves/Capa 44
+	bounds: 796, 58, 101, 99
+	offsets: 1, 2, 104, 102
+pine leaves/Capa 34
+	bounds: 1000, 273, 107, 68
+	offsets: 1, 1, 110, 70
+	rotate: 90
+pine leaves/Capa 35
+	bounds: 1070, 312, 100, 74
+	offsets: 1, 1, 102, 76
+pine leaves/Capa 36
+	bounds: 1172, 304, 82, 69
+	offsets: 1, 2, 84, 72
+	rotate: 90
+tree leaves/Capa 38
+	bounds: 1070, 238, 88, 72
+	offsets: 1, 1, 91, 74
+tree leaves/Capa 39
+	bounds: 1160, 228, 84, 74
+	offsets: 1, 1, 87, 76
+tree leaves/Capa 40
+	bounds: 1196, 401, 107, 44
+	offsets: 1, 1, 109, 46
+	rotate: 90
+trees/Capa 31
+	bounds: 2, 32, 476, 792
+	rotate: 90
+trees/Capa 32
+	bounds: 2, 551, 702, 704
+trees/Capa 33
+	bounds: 706, 510, 549, 745

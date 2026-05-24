@@ -1,0 +1,14 @@
+78753663a493c4b6.png
+	size: 736, 736
+	filter: Linear, Linear
+Layer 1
+	bounds: 6, 6, 453, 261
+	offsets: 1, 1, 455, 263
+	rotate: 90
+Layer 2
+	bounds: 273, 6, 453, 253
+	offsets: 1, 1, 455, 255
+	rotate: 90
+Layer 3
+	bounds: 6, 465, 453, 262
+	offsets: 1, 1, 455, 264

@@ -1,0 +1,52 @@
+{
+  "game": "Earth City Life",
+  "description": "A kid-friendly open-world Earth sandbox with city districts, transport loops, role-based careers, banking, tourism, and interactive civic systems.",
+  "scene_epics": [
+    {
+      "name": "Continent District World Map",
+      "status": "pending",
+      "tasks": [
+        { "name": "Lay out city, forest, farm, coast, port, airport, and civic districts", "done": false },
+        { "name": "Connect the districts with obvious highways, rail lines, and travel hubs", "done": false },
+        { "name": "Place schools, hospitals, banks, factories, museums, parks, and government landmarks", "done": false },
+        { "name": "Add vehicles and citizens to make the world feel active", "done": false }
+      ],
+      "verified": false
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "Role and Job Simulation",
+      "status": "in_progress",
+      "tasks": [
+        { "name": "Create a large catalog of bespoke career roles with tools, outfits, vehicles, workplaces, missions, and ranks", "done": false },
+        { "name": "Let players choose a role and earn job-specific rewards from matching world landmarks", "done": false },
+        { "name": "Track XP, skill points, and daily mission progress for role progression", "done": false }
+      ],
+      "gate_test": "test_gate_role_and_job_simulation",
+      "gate_passed": false
+    },
+    {
+      "name": "Finance, Phone, and Civic Systems",
+      "status": "pending",
+      "tasks": [
+        { "name": "Implement phone, GPS, bank, savings, retirement, investment, mortgage, insurance, and loan interactions", "done": false },
+        { "name": "Add payroll, taxes, daily rewards, and player account persistence", "done": false },
+        { "name": "Provide quick travel and city service interactions through the map UI", "done": false }
+      ],
+      "gate_test": "test_gate_finance_phone_civic",
+      "gate_passed": false
+    },
+    {
+      "name": "Traffic and Living Citizens",
+      "status": "pending",
+      "tasks": [
+        { "name": "Spawn moving traffic, boats, planes, drones, and citizens on looping routes", "done": false },
+        { "name": "Give NPCs talk/trade/hire/team interactions and role flavors", "done": false },
+        { "name": "Apply daily world simulation updates for weather, seasons, tourism, and approvals", "done": false }
+      ],
+      "gate_test": "test_gate_traffic_and_living_citizens",
+      "gate_passed": false
+    }
+  ]
+}

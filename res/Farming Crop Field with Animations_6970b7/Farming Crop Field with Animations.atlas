@@ -1,0 +1,127 @@
+6970b77c189a90ea.png
+	size: 2048, 2048
+	filter: Linear, Linear
+Images/chocolate_rain/rain/rain_1
+	bounds: 6, 2014, 24, 107
+	offsets: 1, 1, 26, 109
+	rotate: 90
+Images/chocolate_rain/raindrop/raindrop_1
+	bounds: 119, 1996, 94, 42
+	offsets: 1, 1, 96, 44
+Images/chocolate_rain/raindrop/raindrop_2
+	bounds: 219, 1995, 118, 43
+	offsets: 1, 1, 120, 45
+Images/chocolate_rain/raindrop/raindrop_3
+	bounds: 453, 1978, 135, 60
+	offsets: 1, 1, 137, 62
+Images/chocolate_rain/raindrop/raindrop_4
+	bounds: 594, 1970, 156, 68
+	offsets: 1, 1, 158, 70
+MOD/Fire/Large Fire 2/BigFire_1
+	bounds: 652, 936, 626, 481
+	offsets: 28, 50, 693, 558
+MOD/Fire/Large Fire 2/BigFire_2
+	bounds: 1284, 889, 626, 483
+	offsets: 37, 50, 693, 558
+MOD/Fire/Large Fire 2/BigFire_3
+	bounds: 6, 500, 623, 486
+	offsets: 43, 50, 693, 558
+MOD/Fire/Large Fire 2/BigFire_4
+	bounds: 1280, 395, 628, 488
+	offsets: 32, 51, 693, 558
+MOD/Fire/Large Fire 2/BigFire_5
+	bounds: 635, 443, 639, 487
+	offsets: 31, 51, 693, 558
+MOD/Fire/Large Fire 2/BigFire_8
+	bounds: 6, 992, 640, 478
+	offsets: 27, 51, 693, 558
+MOD/Fire/Small Fire 2/SmallFire_1
+	bounds: 764, 1702, 243, 316
+	offsets: 38, 54, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_2
+	bounds: 695, 1437, 259, 324
+	offsets: 21, 52, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_3
+	bounds: 1419, 1378, 265, 331
+	offsets: 17, 51, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_4
+	bounds: 1086, 1675, 243, 337
+	offsets: 38, 50, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_5
+	bounds: 1429, 1654, 243, 297
+	offsets: 29, 51, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_6
+	bounds: 452, 1729, 234, 306
+	offsets: 32, 50, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_7
+	bounds: 1732, 1649, 246, 306
+	offsets: 31, 52, 309, 390
+	rotate: 90
+MOD/Fire/Small Fire 2/SmallFire_8
+	bounds: 380, 1476, 247, 309
+	offsets: 31, 51, 309, 390
+	rotate: 90
+cloud/cloud_1
+	bounds: 188, 1741, 258, 232
+	offsets: 1, 1, 260, 234
+cloud/cloud_2
+	bounds: 1025, 1423, 388, 246
+	offsets: 1, 1, 390, 248
+cloud/cloud_3
+	bounds: 6, 1492, 368, 243
+	offsets: 1, 1, 370, 245
+patch_of_vegetables/burnt_patch_of_vegetables_1
+	bounds: 838, 1964, 74, 113
+	offsets: 1, 1, 76, 114
+	rotate: 90
+patch_of_vegetables/burnt_patch_of_vegetables_2
+	bounds: 343, 1979, 59, 104
+	offsets: 1, 1, 61, 105
+	rotate: 90
+patch_of_vegetables/burnt_patch_of_vegetables_3
+	bounds: 957, 1955, 83, 92
+	offsets: 1, 1, 85, 94
+	rotate: 90
+patch_of_vegetables/burnt_patch_of_vegetables_4
+	bounds: 1055, 1951, 87, 114
+	offsets: 1, 1, 89, 116
+	rotate: 90
+patch_of_vegetables/burnt_patch_of_vegetables_5
+	bounds: 756, 1969, 76, 69
+	offsets: 1, 1, 78, 71
+patch_of_vegetables/patch_of_vegetables_1
+	bounds: 1567, 1903, 135, 203
+	rotate: 90
+patch_of_vegetables/patch_of_vegetables_2
+	bounds: 1376, 1924, 114, 185
+	rotate: 90
+patch_of_vegetables/patch_of_vegetables_3
+	bounds: 6, 1821, 169, 176
+	rotate: 90
+patch_of_vegetables/patch_of_vegetables_4
+	bounds: 1776, 1901, 137, 182
+	rotate: 90
+patch_of_vegetables/patch_of_vegetables_5
+	bounds: 1175, 1930, 108, 195
+	rotate: 90
+
+b79741cb5b2ad02e.png
+	size: 2048, 2048
+	filter: Linear, Linear
+MOD/Fire/Large Fire 2/BigFire_6
+	bounds: 6, 6, 643, 488
+	offsets: 28, 51, 693, 558
+	rotate: 90
+MOD/Fire/Large Fire 2/BigFire_7
+	bounds: 500, 14, 635, 489
+	offsets: 30, 51, 693, 558
+	rotate: 90
+patch_of_vegetables/patch
+	bounds: 6, 655, 1148, 1172
+	offsets: 1, 1, 1150, 1174
