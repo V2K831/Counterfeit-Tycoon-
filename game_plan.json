@@ -1,0 +1,51 @@
+{
+  "game": "Counterfeit Tycoon 2",
+  "description": "Kid-friendly multiplayer open-world city roleplay and business simulator with jobs, per-player factory plots, transport landmarks, investments, and cash progression.",
+  "scene_epics": [
+    {
+      "name": "Open World City",
+      "status": "done",
+      "tasks": [
+        {
+          "name": "Cover world with grass terrain",
+          "done": true
+        },
+        {
+          "name": "Build downtown, residential/nature, airport, and industrial districts",
+          "done": true
+        },
+        {
+          "name": "Add landmarks for bank, hospital, police, fire, shopping, vehicles, and factory",
+          "done": true
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "Economy Jobs and Factory Progression",
+      "status": "done",
+      "tasks": [
+        {
+          "name": "Register Cash economy and player state",
+          "done": true
+        },
+        {
+          "name": "Create plot ownership and factory production chain",
+          "done": true
+        },
+        {
+          "name": "Create career zones and salaries",
+          "done": true
+        },
+        {
+          "name": "Draw UIK HUD and plot teleport",
+          "done": true
+        }
+      ],
+      "gate_test": "test_gate_counterfeit_tycoon_core",
+      "gate_passed": true
+    }
+  ]
+}

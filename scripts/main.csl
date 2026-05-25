@@ -1,0 +1,193 @@
+import "core:ao"
+
+CASH_CURRENCY :: "Cash";
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    coin_icon := get_asset(Texture_Asset, "money_bag_coin_icon_2ca191.png");
+    Economy.register_currency(CASH_CURRENCY, coin_icon);
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+find_open_plot :: proc() -> Tycoon_Plot {
+    for plot: component_iterator(Tycoon_Plot) {
+        if plot == null continue;
+        if plot.owner_id.count == 0 return plot;
+    }
+    return null;
+}
+
+find_player_plot :: proc(player: Player) -> Tycoon_Plot {
+    if player == null return null;
+    uid := player.get_user_id();
+    for plot: component_iterator(Tycoon_Plot) {
+        if plot == null continue;
+        if plot.owner_id == uid return plot;
+    }
+    return null;
+}
+
+cash_gain_feedback :: proc(player: Player, amount: s64) {
+    if player == null return;
+    Economy.deposit_currency(player, CASH_CURRENCY, amount);
+
+    if player.is_local() {
+        #static cash_sfx := get_asset(SFX_Asset, "rain_cash_90ca7b.wav");
+        if cash_sfx != null {
+            desc := SFX.default_sfx_desc();
+            desc.entity_to_follow = player.entity.id;
+            desc.volume = 0.38;
+            desc.speed_perturb = 0.08;
+            SFX.play(cash_sfx, desc);
+        }
+    }
+
+    spawn_money_fx(player.entity.world_position + v2{0, 1.2});
+}
+
+spawn_money_fx :: proc(pos: v2) {
+    e := Scene.create_entity();
+    e.set_local_position(pos);
+    e.set_local_scale({0.8, 0.8});
+    fx := e.add_component(Money_Fx);
+    fx.lifetime = 1.2;
+}
+
+// Per player state
+Player :: class : Player_Base {
+    current_job: string;
+    job_rank: s64;
+    factory_upgrade_level: s64;
+    next_job_pay_time: float;
+    next_factory_pay_time: float;
+    selected_tab: s64;
+
+    ao_start :: method() {
+        current_job = "Citizen";
+        job_rank = 1;
+        factory_upgrade_level = 1;
+        next_job_pay_time = get_time() + 3.0;
+        next_factory_pay_time = get_time() + 5.0;
+        selected_tab = 0;
+
+        if Economy.get_balance(this, CASH_CURRENCY) <= 0 {
+            Economy.deposit_currency(this, CASH_CURRENCY, 500);
+        }
+
+        plot := find_open_plot();
+        if plot != null {
+            plot.owner_id = get_user_id();
+            plot.owner_name = get_username();
+            plot.level = 1;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        now := get_time();
+
+        closest_job, has_job := Scene.get_closest_component_in_range(entity.world_position, 2.7, Job_Zone);
+        if has_job && now >= next_job_pay_time {
+            current_job = closest_job.job_name;
+            job_rank += 1;
+            cash_gain_feedback(this, closest_job.salary + job_rank * 3);
+            next_job_pay_time = now + 3.0;
+        }
+
+        plot := find_player_plot(this);
+        if plot != null && now >= next_factory_pay_time {
+            amount := plot.factory_income_per_tick();
+            cash_gain_feedback(this, amount);
+            plot.animate_progress();
+            next_factory_pay_time = now + 5.0;
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_tycoon_hud(this);
+        }
+    }
+
+    ao_end :: method() {
+        plot := find_player_plot(this);
+        if plot != null {
+            plot.owner_id = "";
+            plot.owner_name = "";
+        }
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}
+
+draw_tycoon_hud :: proc(player: Player) {
+    if player == null return;
+
+    #static coin_icon := get_asset(Texture_Asset, "money_bag_coin_icon_2ca191.png");
+    balance := Economy.get_balance(player, CASH_CURRENCY);
+
+    hud_desc: UIK.Begin_Desc;
+    hud_desc.rect = UIK.rect_topbar();
+    hud_desc.layer = 30;
+    hud_desc.backdrop = false;
+    hud_desc.backdrop_color = v4{0, 0, 0, 0};
+    hud_desc.blocks_input = true;
+    UIK.begin(hud_desc);
+    bar := UIK.layout_row(UIK.flex(1), UIK.flex(1), 12);
+    bar.padding = v4{12, 10, 12, 10};
+    UIK.panel_begin(bar);
+
+    UIK.currency(coin_icon, balance, UIK.text_title());
+    UIK.text(format_string("Job: %", {player.current_job}), UIK.text_body());
+    UIK.text(format_string("Rank %", {player.job_rank}), UIK.text_body());
+
+    btn_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    btn_desc.panel.width = UIK.pixels(180);
+    btn_desc.panel.height = UIK.pixels(58);
+    plot_btn := UIK.button("plot_tp", "My Plot", btn_desc);
+
+    up_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+    up_desc.panel.width = UIK.pixels(210);
+    up_desc.panel.height = UIK.pixels(58);
+    upgrade_btn := UIK.button("factory_upgrade", "Upgrade Factory", up_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(plot_btn) {
+        plot := find_player_plot(player);
+        if plot != null {
+            player.entity.set_local_position(plot.entity.world_position + v2{0, -2.0});
+        }
+    }
+
+    if UIK.clicked(upgrade_btn) {
+        plot := find_player_plot(player);
+        if plot != null {
+            cost := plot.upgrade_cost();
+            if Economy.can_withdraw_currency(player, CASH_CURRENCY, cost) {
+                Economy.withdraw_currency(player, CASH_CURRENCY, cost);
+                plot.level += 1;
+                player.factory_upgrade_level = plot.level;
+                cash_gain_feedback(player, 25);
+            }
+        }
+    }
+}
+

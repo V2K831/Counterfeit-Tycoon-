@@ -1,0 +1,20 @@
+test_gate_counterfeit_tycoon_core :: proc() {
+    Test.assert_entity_count("four player factory plots", "Tycoon_Plot", 4);
+    Test.assert_entity_count("seven career zones", "Job_Zone", 7);
+    Test.assert_entity_exists("bank exists", "City_Bank_ATM_Hub");
+    Test.assert_entity_exists("airport helipad exists", "Airport_Helipad_Zone");
+    Test.assert_entity_exists("industrial sell counter exists", "Sell_Counter_Money_Drop");
+
+    Test.wait_seconds(0.8);
+    Test.screenshot("counterfeit_tycoon_hud_start");
+
+    Test.teleport({18, -18});
+    Test.wait_seconds(5.6);
+    Test.assert_player_near("factory plot can be reached", {18, -18}, 2.0);
+    Test.screenshot("counterfeit_tycoon_factory_payday");
+
+    Test.teleport({5, 2});
+    Test.wait_seconds(3.6);
+    Test.screenshot("counterfeit_tycoon_taxi_job_payday");
+    Test.assert_player_near("taxi career zone reached", {5, 2}, 2.0);
+}

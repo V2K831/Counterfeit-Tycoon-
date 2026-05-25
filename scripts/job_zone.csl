@@ -1,0 +1,9 @@
+Job_Zone :: class : Component {
+    job_name: string @ao_serialize;
+    salary: s64 @ao_serialize;
+
+    ao_start :: method() {
+        if salary <= 0 salary = 25;
+        if job_name.count == 0 job_name = "City Worker";
+    }
+}

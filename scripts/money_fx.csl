@@ -1,0 +1,24 @@
+Money_Fx :: class : Component {
+    lifetime: float @ao_serialize;
+    age: float;
+
+    ao_start :: method() {
+        if lifetime <= 0 lifetime = 1.0;
+        age = 0.0;
+        spine := entity.add_component(Spine_Animator);
+        asset := get_asset(Spine_Asset, "money_7f4e46/money.spine");
+        if asset != null {
+            spine.set_skeleton(asset);
+            spine.set_animation("gain_money", false, 0);
+            spine.layer = 25;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+        entity.set_local_position(entity.local_position + v2{0, dt * 1.2});
+        if age >= lifetime {
+            entity.destroy();
+        }
+    }
+}
