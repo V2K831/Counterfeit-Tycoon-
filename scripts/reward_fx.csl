@@ -1,0 +1,37 @@
+Reward_FX :: class : Component {
+    rise_speed: float;
+    lifetime: float;
+    age: float;
+
+    ao_start :: method() {
+        if rise_speed <= 0 {
+            rise_speed = 1.1;
+        }
+        if lifetime <= 0 {
+            lifetime = 0.75;
+        }
+        age = 0;
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+
+        pos := entity.local_position;
+        pos.y += rise_speed * dt;
+        entity.set_local_position(pos);
+
+        scale := entity.local_scale;
+        shrink := dt * 0.6;
+        if scale.x > 0.15 {
+            scale.x -= shrink;
+        }
+        if scale.y > 0.15 {
+            scale.y -= shrink;
+        }
+        entity.set_local_scale(scale);
+
+        if age >= lifetime {
+            entity.destroy();
+        }
+    }
+}

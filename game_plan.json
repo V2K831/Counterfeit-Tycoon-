@@ -1,0 +1,40 @@
+{
+  "game": "Fearless Rift",
+  "description": "A multiplayer round-based cavern run where players cleanse fear crystals and survive tentacle hazards to restore the realm.",
+  "scene_epics": [
+    {
+      "name": "Cavern Arena",
+      "status": "done",
+      "tasks": [
+        { "name": "Build a dark cavern world with a strong fear-themed mood", "done": true },
+        { "name": "Cover the playable area with ground and backdrop assets", "done": true },
+        { "name": "Add entrance, crystals, lights, and hazard props for visual clarity", "done": true }
+      ],
+      "verified": false
+    }
+  ],
+  "script_epics": [
+    {
+      "name": "Fear Round Flow",
+      "status": "pending",
+      "tasks": [
+        { "name": "Create round start/end flow and player reset logic", "done": false },
+        { "name": "Spawn fear hazards and objective crystals", "done": false },
+        { "name": "Scale pressure between rounds", "done": false }
+      ],
+      "gate_test": "test_gate_fear_round_flow",
+      "gate_passed": false
+    },
+    {
+      "name": "Player Progression",
+      "status": "pending",
+      "tasks": [
+        { "name": "Track per-player progress and score", "done": false },
+        { "name": "Award currency or points with tactile feedback", "done": false },
+        { "name": "Show HUD for round state and player progress", "done": false }
+      ],
+      "gate_test": "test_gate_player_progression",
+      "gate_passed": false
+    }
+  ]
+}

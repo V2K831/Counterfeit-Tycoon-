@@ -1,0 +1,111 @@
+{
+"skeleton": { "hash": "VtM4iap6hgs", "spine": "4.0.64", "x": -164.02, "y": -66.67, "width": 328.05, "height": 333.35 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone", "parent": "root", "y": 100 },
+	{ "name": "bone2", "parent": "bone", "scaleX": 0.7576, "scaleY": 0.7576 },
+	{ "name": "bone3", "parent": "bone2", "scaleX": 0.7576, "scaleY": 0.7576 }
+],
+"slots": [
+	{ "name": "radial_glow_FX", "bone": "bone2", "attachment": "radial_glow_FX" },
+	{ "name": "glow_FX", "bone": "bone3", "attachment": "glow_FX" },
+	{ "name": "crystal_item", "bone": "bone", "attachment": "crystal_item" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"crystal_item": {
+				"crystal_item": { "width": 193, "height": 220 }
+			},
+			"glow_FX": {
+				"glow_FX": { "width": 433, "height": 440 }
+			},
+			"radial_glow_FX": {
+				"radial_glow_FX": { "width": 433, "height": 440 }
+			}
+		}
+	}
+],
+"animations": {
+	"idle": {
+		"slots": {
+			"glow_FX": {
+				"attachment": [
+					{ "name": null }
+				]
+			},
+			"radial_glow_FX": {
+				"attachment": [
+					{ "name": null }
+				]
+			}
+		},
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "y": -100 }
+				]
+			}
+		}
+	},
+	"shine": {
+		"bones": {
+			"bone3": {
+				"scale": [
+					{
+						"curve": [ 0.417, 1, 0.833, 1.736, 0.417, 1, 0.833, 1.736 ]
+					},
+					{
+						"time": 1.25,
+						"x": 1.736,
+						"y": 1.736,
+						"curve": [ 1.667, 1.736, 2.083, 1, 1.667, 1.736, 2.083, 1 ]
+					},
+					{ "time": 2.5 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{
+						"y": -100,
+						"curve": [ 0.417, 0, 0.833, 0, 0.417, -100, 0.833, -87.85 ]
+					},
+					{
+						"time": 1.25,
+						"y": -87.85,
+						"curve": [ 1.667, 0, 2.083, 0, 1.667, -87.85, 2.083, -100 ]
+					},
+					{ "time": 2.5, "y": -100 }
+				]
+			},
+			"bone2": {
+				"rotate": [
+					{},
+					{ "time": 2.5, "value": -359.55 }
+				],
+				"scale": [
+					{
+						"x": 0.993,
+						"y": 0.993,
+						"curve": [ 0.222, 0.993, 0.444, 1.106, 0.222, 0.993, 0.444, 1.106 ]
+					},
+					{
+						"time": 0.6667,
+						"x": 1.106,
+						"y": 1.106,
+						"curve": [ 1.056, 1.106, 1.444, 0.944, 1.056, 1.106, 1.444, 0.944 ]
+					},
+					{
+						"time": 1.8333,
+						"x": 0.944,
+						"y": 0.944,
+						"curve": [ 2.056, 0.944, 2.278, 0.993, 2.056, 0.944, 2.278, 0.993 ]
+					},
+					{ "time": 2.5, "x": 0.993, "y": 0.993 }
+				]
+			}
+		}
+	}
+}
+}

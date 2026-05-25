@@ -1,0 +1,140 @@
+import "core:ao"
+
+city_cash_icon: Texture_Asset;
+city_coin_icon: Texture_Asset;
+city_spark_icon: Texture_Asset;
+city_pickup_sfx: SFX_Asset;
+city_open_shop_sfx: SFX_Asset;
+city_job_success_sfx: SFX_Asset;
+city_sign_sfx: SFX_Asset;
+city_ambience_sfx: SFX_Asset;
+city_reward_coin: Spine_Asset;
+city_car_spine: Spine_Asset;
+city_bus_spine: Spine_Asset;
+city_boat_spine: Spine_Asset;
+g_rift_manager: Fear_Rift_Manager;
+fearless_reward_coin: Spine_Asset;
+fearless_pickup_sfx: SFX_Asset;
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    city_cash_icon = get_asset(Texture_Asset, "cash-bill-icon-black_3dcbcd.png");
+    city_coin_icon = get_asset(Texture_Asset, "coin_3e1a18.png");
+    city_spark_icon = get_asset(Texture_Asset, "spark_icon_2bf571.png");
+
+    city_pickup_sfx = get_asset(SFX_Asset, "pickup_032239.wav");
+    city_open_shop_sfx = get_asset(SFX_Asset, "open_shop_c12779.wav");
+    city_job_success_sfx = get_asset(SFX_Asset, "job_success_57a3d2.wav");
+    city_sign_sfx = get_asset(SFX_Asset, "sign-spawn_e74576.wav");
+    city_ambience_sfx = get_asset(SFX_Asset, "city-ambience_391983.wav");
+
+    city_reward_coin = get_asset(Spine_Asset, "Gold Coin_6be977/Gold Coin.spine");
+    city_car_spine = get_asset(Spine_Asset, "Car_68367c/Car.spine");
+    city_bus_spine = get_asset(Spine_Asset, "School Bus_b1d1a7/School Bus.spine");
+    city_boat_spine = get_asset(Spine_Asset, "Boat_8937d1/Boat.spine");
+    fearless_reward_coin = city_reward_coin;
+    fearless_pickup_sfx = city_pickup_sfx;
+
+    Economy.register_currency("Cash", city_cash_icon);
+    Economy.register_currency("Coins", city_coin_icon);
+    Economy.register_currency("Sparks", city_spark_icon);
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Player :: class : Player_Base {
+    current_job: string;
+    current_zone: string;
+    menu_context: string;
+    home_zone: string;
+    home_position: v2;
+    pet_kind: string;
+    music_enabled: bool;
+    skill_drive_level: s64;
+    skill_cash_level: s64;
+    daily_tasks_done: s64;
+    factory_workers: s64;
+    factory_truck_level: s64;
+    factory_last_payout: s64;
+    factory_next_payout: float;
+    city_has_spawn_cash: bool;
+
+    ao_start :: method() {
+        current_job = Save.get_string(this, "city_job", "Unemployed");
+        current_zone = Save.get_string(this, "city_zone", "City Center");
+        home_zone = Save.get_string(this, "home_zone", "City Center");
+        home_position.x = Save.get_f64(this, "home_x", 0).(float);
+        home_position.y = Save.get_f64(this, "home_y", 0).(float);
+        pet_kind = Save.get_string(this, "pet_kind", "None");
+        music_enabled = Save.get_int(this, "music_enabled", 1) != 0;
+        skill_drive_level = Save.get_int(this, "skill_drive_level", 0);
+        skill_cash_level = Save.get_int(this, "skill_cash_level", 0);
+        daily_tasks_done = Save.get_int(this, "daily_tasks_done", 0);
+        factory_workers = Save.get_int(this, "factory_workers", 0);
+        factory_truck_level = Save.get_int(this, "factory_truck_level", 0);
+        factory_last_payout = Save.get_int(this, "factory_last_payout", 0);
+        factory_next_payout = Save.get_f64(this, "factory_next_payout", get_time() + 6.0).(float);
+        menu_context = "";
+        city_has_spawn_cash = Save.get_int(this, "city_spawn_cash", 0) != 0;
+
+        factory_progress_version := Save.get_int(this, "factory_progress_version", 0);
+        if factory_progress_version < 1 {
+            reset_factory_progress(this);
+            Save.set_int(this, "factory_progress_version", 1);
+        }
+
+        cash_balance := Economy.get_balance(this, "Cash");
+        if cash_balance < 250 {
+            Economy.deposit_currency(this, "Cash", 250 - cash_balance);
+        }
+        Save.set_int(this, "city_spawn_cash", 1);
+        city_has_spawn_cash = true;
+    }
+
+    ao_update :: method(dt: float) {
+        now := get_time();
+        if factory_workers > 0 && now >= factory_next_payout {
+            payout := factory_workers * (3 + factory_truck_level);
+            if payout > 0 {
+                Economy.deposit_currency(this, "Cash", payout);
+                Save.increment_game_int("city_total_cash", payout);
+                factory_last_payout = payout;
+                Save.set_int(this, "factory_last_payout", factory_last_payout);
+                spawn_reward_fx(entity.local_position, payout);
+            }
+
+            factory_next_payout = now + 6.0;
+            Save.set_f64(this, "factory_next_payout", factory_next_payout);
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_city_hud(this);
+            if menu_context != "" {
+                draw_city_menu(this);
+            }
+        }
+    }
+
+    ao_end :: method() {
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

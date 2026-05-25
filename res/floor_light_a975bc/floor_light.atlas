@@ -1,0 +1,11 @@
+a975bc4d5b3f2a1f.png
+	size: 260, 120
+	filter: Linear, Linear
+	scale: 0.5
+Light
+	bounds: 6, 6, 113, 108
+	offsets: 6, 6, 120, 115
+light_off
+	bounds: 192, 51, 61, 63
+light_on
+	bounds: 125, 51, 61, 63

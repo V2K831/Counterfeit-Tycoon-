@@ -1,0 +1,151 @@
+test_city_landmarks_are_present :: proc() {
+    Test.assert_entity_exists("bank exists", "City_Bank");
+    Test.assert_entity_exists("taxi stop exists", "Downtown_Taxi_Stop");
+    Test.assert_entity_exists("shop sign exists", "Downtown_Shop_Sign");
+    Test.assert_entity_exists("residential school exists", "Residential_School");
+    Test.assert_entity_count_gt("city prop count", "City_Prop", 10);
+}
+
+test_taxi_job_sets_save :: proc() {
+    Test.teleport({7.9, 2.0});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("taxi stop reachable", "Downtown_Taxi_Stop");
+    Test.interact_with("Downtown_Taxi_Stop");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("job set to taxi", "city_job", "Taxi Driver");
+    Test.assert_save_string("taxi zone saved", "city_zone", "Taxi Station");
+}
+
+test_residential_and_bank_menus :: proc() {
+    Test.teleport({-6.4, 1.9});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("residential reachable", "Residential_Apartment");
+    Test.interact_with("Residential_Apartment");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("home zone saved", "home_zone", "Residential District");
+
+    Test.teleport({4.5, 1.2});
+    Test.wait_seconds(0.5);
+    Test.assert_can_interact("bank reachable", "City_Bank");
+    Test.interact_with("City_Bank");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("bank zone saved", "city_zone", "Downtown Bank");
+}
+
+test_city_hud_screenshot :: proc() {
+    Test.teleport({0, -4.0});
+    Test.wait_seconds(1.0);
+    Test.screenshot("city_hud");
+    Test.assert_entity_exists("city base exists", "City_Base");
+}
+
+test_houses_button_sets_home :: proc() {
+    Test.teleport({-6.4, 1.9});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Residential_Apartment");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("home saved", "home_zone", "Residential District");
+}
+
+test_map_button_teleports :: proc() {
+    Test.teleport({-5.6, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Map_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("zone saved", "city_zone", "Airport");
+}
+
+test_shop_and_vehicle_menu :: proc() {
+    Test.teleport({6.0, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Vehicle_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_entity_count_gt("vehicle spawned", "City_Vehicle", 0);
+}
+
+test_jobs_and_skill_tree :: proc() {
+    Test.teleport({7.9, 2.0});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Downtown_Taxi_Stop");
+    Test.wait_seconds(0.5);
+    Test.assert_save_string("taxi job saved", "city_job", "Taxi Driver");
+
+    Test.teleport({-0.2, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Drive_Kiosk");
+    Test.wait_seconds(0.5);
+    Test.assert_save_int("drive skill leveled", "skill_drive_level", 1);
+}
+
+test_services_and_daily_tasks :: proc() {
+    Test.teleport({-1.8, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Daily_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_int("daily task saved", "daily_tasks_done", 1);
+    Test.assert_save_int("daily reward recorded", "daily_last_reward", 25);
+}
+
+test_pets_and_packs :: proc() {
+    Test.teleport({-5.6, 3.5});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Pet_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("pet saved", "pet_kind", "Dog");
+
+    Test.teleport({-4.0, 3.5});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Pack_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("starter pack recorded", "last_pack", "starter");
+}
+
+test_inventory_phone_settings_and_bank :: proc() {
+    Test.teleport({1.2, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Skill_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_int("cash skill leveled", "skill_cash_level", 1);
+    Test.assert_save_string("cash skill recorded", "last_skill", "cash");
+
+    Test.teleport({2.8, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Phone_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("phone navigation recorded", "last_phone", "leaderboard_back");
+
+    Test.teleport({4.4, 2.2});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Settings_Kiosk");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("music setting recorded", "last_setting", "music");
+
+    Test.teleport({4.5, 1.0});
+    Test.wait_seconds(0.5);
+    Test.interact_with("City_Bank");
+    Test.wait_seconds(0.75);
+    Test.assert_save_string("bank action recorded", "bank_last_action", "deposit");
+}
+
+test_factory_workers_generate_cash :: proc() {
+    Test.teleport({6.9, -2.1});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Factory_Reset_Kiosk");
+    Test.wait_seconds(0.5);
+
+    Test.teleport({8.4, -3.6});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Industrial_Factory");
+    Test.wait_seconds(1.0);
+
+    Test.assert_save_int("factory worker count", "factory_workers", 1);
+    Test.assert_save_string("factory hire recorded", "last_factory_action", "hire");
+
+    Test.interact_with("Industrial_Factory");
+    Test.wait_seconds(1.0);
+    Test.assert_save_int("factory truck level", "factory_truck_level", 1);
+    Test.assert_save_string("factory truck recorded", "last_factory_action", "truck");
+
+    Test.wait_seconds(6.5);
+    Test.assert_save_int("factory payout recorded", "factory_last_payout", 4);
+}

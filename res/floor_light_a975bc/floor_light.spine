@@ -1,0 +1,76 @@
+{
+"skeleton": { "hash": "iuMwK40t5D4", "spine": "4.0.64", "x": -51.74, "y": -48.88, "width": 113.61, "height": 103.56 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "Light", "parent": "root", "x": 5.11, "y": -14.16 },
+	{ "name": "bone", "parent": "Light", "rotation": 96, "y": 16.68, "scaleX": 0.7699, "scaleY": 0.8289 },
+	{
+		"name": "bone3",
+		"parent": "Light",
+		"length": 184.51,
+		"rotation": 90.65,
+		"x": -3.13,
+		"y": 15.64,
+		"scaleX": 0.7263,
+		"scaleY": 0.9174
+	}
+],
+"slots": [
+	{ "name": "light_off", "bone": "bone", "attachment": "light_off" },
+	{ "name": "Light", "bone": "bone3", "color": "ffffffb2" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Light": {
+				"Light": {
+					"x": 136.68,
+					"y": 10.96,
+					"scaleX": 1.2242,
+					"scaleY": 1.1278,
+					"rotation": 146.63,
+					"width": 240,
+					"height": 230
+				}
+			},
+			"light_off": {
+				"light_off": { "x": 0.5, "width": 121, "height": 126 },
+				"light_on": { "x": 0.5, "width": 121, "height": 126 }
+			}
+		}
+	}
+],
+"animations": {
+	"Light_off_AL": {},
+	"Light_on_AL": {
+		"slots": {
+			"Light": {
+				"attachment": [
+					{ "name": "Light" }
+				]
+			},
+			"light_off": {
+				"attachment": [
+					{ "name": "light_on" }
+				]
+			}
+		},
+		"bones": {
+			"bone3": {
+				"scale": [
+					{
+						"curve": [ 0.222, 1, 0.444, 0.872, 0.222, 1, 0.444, 1 ]
+					},
+					{
+						"time": 0.6667,
+						"x": 0.872,
+						"curve": [ 0.889, 0.872, 1.111, 1, 0.889, 1, 1.111, 1 ]
+					},
+					{ "time": 1.3333 }
+				]
+			}
+		}
+	}
+}
+}

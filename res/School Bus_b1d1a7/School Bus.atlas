@@ -1,0 +1,26 @@
+b1d1a7b0a2b6a357.png
+	size: 1248, 1248
+	filter: Linear, Linear
+school_bus/Layer 108
+	bounds: 751, 244, 81, 274
+	offsets: 1, 1, 83, 276
+school_bus/bus_exterior
+	bounds: 2, 696, 946, 548
+	offsets: 1, 1, 948, 550
+school_bus/bus_interior
+	bounds: 2, 335, 747, 359
+	offsets: 1, 1, 749, 361
+school_bus/shadow
+	bounds: 950, 328, 916, 294
+	offsets: 1, 1, 918, 296
+	rotate: 90
+school_bus/stop
+	bounds: 834, 197, 129, 128
+	offsets: 1, 1, 131, 130
+	rotate: 90
+school_bus/wheel_L
+	bounds: 751, 520, 174, 174
+	offsets: 1, 1, 176, 176
+school_bus/wheel_R
+	bounds: 751, 520, 174, 174
+	offsets: 1, 1, 176, 176

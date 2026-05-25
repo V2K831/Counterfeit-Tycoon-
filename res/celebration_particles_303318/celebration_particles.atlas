@@ -1,0 +1,15 @@
+3033184855c6f5b5.png
+	size: 448, 448
+	filter: Linear, Linear
+golden_coin
+	bounds: 6, 381, 59, 70
+	offsets: 1, 1, 61, 72
+	rotate: 90
+olive_branch
+	bounds: 259, 295, 145, 181
+	offsets: 1, 1, 147, 183
+	rotate: 90
+rose
+	bounds: 82, 300, 140, 171
+	offsets: 1, 1, 142, 173
+	rotate: 90

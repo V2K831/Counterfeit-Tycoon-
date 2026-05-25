@@ -1,0 +1,71 @@
+{
+"skeleton": { "hash": "018s0LwdDic", "spine": "4.0.64", "x": -73.5, "y": -91.5, "width": 147, "height": 183 },
+"bones": [
+	{ "name": "root" }
+],
+"slots": [
+	{ "name": "golden_coin", "bone": "root", "attachment": "golden_coin" },
+	{ "name": "olive_branch", "bone": "root", "attachment": "olive_branch" },
+	{ "name": "rose", "bone": "root", "attachment": "rose" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"golden_coin": {
+				"golden_coin": { "width": 61, "height": 72 }
+			},
+			"olive_branch": {
+				"olive_branch": { "width": 147, "height": 183 }
+			},
+			"rose": {
+				"rose": { "width": 142, "height": 173 }
+			}
+		}
+	}
+],
+"animations": {
+	"coin": {
+		"slots": {
+			"olive_branch": {
+				"attachment": [
+					{ "name": null }
+				]
+			},
+			"rose": {
+				"attachment": [
+					{ "name": null }
+				]
+			}
+		}
+	},
+	"olive": {
+		"slots": {
+			"golden_coin": {
+				"attachment": [
+					{ "name": null }
+				]
+			},
+			"rose": {
+				"attachment": [
+					{ "name": null }
+				]
+			}
+		}
+	},
+	"rose": {
+		"slots": {
+			"golden_coin": {
+				"attachment": [
+					{ "name": null }
+				]
+			},
+			"olive_branch": {
+				"attachment": [
+					{ "name": null }
+				]
+			}
+		}
+	}
+}
+}

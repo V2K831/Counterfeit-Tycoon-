@@ -1,0 +1,1691 @@
+city_play_sfx :: proc(sfx: SFX_Asset, follow: Entity, volume: float = 0.55) {
+    if sfx == null {
+        return;
+    }
+
+    desc := SFX.default_sfx_desc();
+    desc.entity_to_follow = follow.id;
+    desc.loop = false;
+    desc.volume = volume;
+    SFX.play(sfx, desc);
+}
+
+spawn_reward_fx :: proc(position: v2, reward_amount: s64) {
+    fx := Scene.create_entity();
+    fx.set_local_position(position);
+    fx.set_local_scale({0.95, 0.95});
+    fx.set_local_rotation(0);
+
+    spine := fx.add_component(Spine_Animator);
+    spine.awaken();
+    spine.set_skeleton(city_reward_coin);
+    spine.set_animation("pick_up", false, 0);
+    spine.layer = 4;
+    spine.depth_offset = -0.01;
+
+    burst := fx.add_component(Reward_FX);
+    burst.rise_speed = 1.3;
+    burst.lifetime = 0.8;
+
+    if reward_amount > 0 {
+        city_play_sfx(city_pickup_sfx, fx, 0.55);
+    }
+}
+
+spawn_city_vehicle :: proc(
+    skeleton: Spine_Asset,
+    skin: string,
+    anim_name: string,
+    start: v2,
+    p0: v2,
+    p1: v2,
+    p2: v2,
+    p3: v2,
+    point_count: int,
+    speed: float,
+    scale: v2
+) {
+    vehicle := Scene.create_entity();
+    vehicle.set_local_position(start);
+    vehicle.set_local_scale(scale);
+    vehicle.set_local_rotation(0);
+
+    animator := vehicle.add_component(Spine_Animator);
+    animator.awaken();
+    animator.set_skeleton(skeleton);
+    if skin != "" {
+        animator.set_skin(skin);
+        animator.refresh_skins();
+    }
+    animator.set_animation(anim_name, true, 0);
+    animator.scale = scale;
+    animator.layer = 1;
+    animator.depth_offset = -0.03;
+
+    mover := vehicle.add_component(City_Vehicle);
+    mover.speed = speed;
+    mover.point_count = point_count;
+    mover.point_0 = p0;
+    mover.point_1 = p1;
+    mover.point_2 = p2;
+    mover.point_3 = p3;
+}
+
+set_player_home :: proc(player: Player, position: v2, zone_name: string) {
+    player.home_position = position;
+    player.home_zone = zone_name;
+    Save.set_f64(player, "home_x", position.x);
+    Save.set_f64(player, "home_y", position.y);
+    Save.set_string(player, "home_zone", zone_name);
+}
+
+set_player_zone :: proc(player: Player, zone_name: string) {
+    player.current_zone = zone_name;
+    Save.set_string(player, "city_zone", zone_name);
+}
+
+set_player_job :: proc(player: Player, job_name: string) {
+    player.current_job = job_name;
+    Save.set_string(player, "city_job", job_name);
+}
+
+open_city_menu :: proc(player: Player, context: string) {
+    player.menu_context = context;
+}
+
+city_zone_position :: proc(zone_name: string) -> v2 {
+    if zone_name == "Residential" {
+        return v2{-6.0, 2.0};
+    }
+    if zone_name == "Downtown" {
+        return v2{4.0, 1.5};
+    }
+    if zone_name == "Government" {
+        return v2{9.0, 4.0};
+    }
+    if zone_name == "Industrial" {
+        return v2{7.0, -3.0};
+    }
+    if zone_name == "Airport" {
+        return v2{10.0, -1.0};
+    }
+    if zone_name == "Port" {
+        return v2{-9.0, -4.0};
+    }
+    if zone_name == "Park" {
+        return v2{0.0, 0.0};
+    }
+    return v2{0.0, 0.0};
+}
+
+toggle_music_setting :: proc(player: Player) {
+    player.music_enabled = !player.music_enabled;
+    if player.music_enabled {
+        Save.set_int(player, "music_enabled", 1);
+    } else {
+        Save.set_int(player, "music_enabled", 0);
+    }
+}
+
+set_pet_kind :: proc(player: Player, pet_name: string) {
+    player.pet_kind = pet_name;
+    Save.set_string(player, "pet_kind", pet_name);
+}
+
+claim_daily_reward :: proc(player: Player) {
+    player.daily_tasks_done += 1;
+    Save.set_int(player, "daily_tasks_done", player.daily_tasks_done);
+    Save.set_int(player, "daily_last_reward", 25);
+    Economy.deposit_currency(player, "Cash", 25);
+    Economy.deposit_currency(player, "Sparks", 1);
+    Save.increment_game_int("city_total_tasks", 1);
+    Save.increment_game_int("city_total_cash", 25);
+}
+
+unlock_drive_skill :: proc(player: Player) {
+    player.skill_drive_level += 1;
+    Save.set_int(player, "skill_drive_level", player.skill_drive_level);
+}
+
+unlock_cash_skill :: proc(player: Player) {
+    player.skill_cash_level += 1;
+    Save.set_int(player, "skill_cash_level", player.skill_cash_level);
+}
+
+hire_factory_worker :: proc(player: Player) {
+    player.factory_workers += 1;
+    Save.set_int(player, "factory_workers", player.factory_workers);
+    if player.factory_workers == 1 {
+        player.factory_next_payout = get_time() + 6.0;
+        Save.set_f64(player, "factory_next_payout", player.factory_next_payout);
+    }
+}
+
+upgrade_factory_truck :: proc(player: Player) {
+    player.factory_truck_level += 1;
+    Save.set_int(player, "factory_truck_level", player.factory_truck_level);
+}
+
+reset_factory_progress :: proc(player: Player) {
+    player.factory_workers = 0;
+    player.factory_truck_level = 0;
+    player.factory_last_payout = 0;
+    player.factory_next_payout = get_time() + 6.0;
+    Save.set_int(player, "factory_workers", 0);
+    Save.set_int(player, "factory_truck_level", 0);
+    Save.set_int(player, "factory_last_payout", 0);
+    Save.set_f64(player, "factory_next_payout", player.factory_next_payout);
+}
+
+city_menu_title :: proc(context: string) -> string {
+    if context == "houses" { return "Houses"; }
+    if context == "bank" { return "Bank"; }
+    if context == "shop" { return "Shop"; }
+    if context == "jobs" { return "Jobs"; }
+    if context == "vehicles" { return "Vehicles"; }
+    if context == "services" { return "Services"; }
+    if context == "map" { return "Map"; }
+    if context == "pets" { return "Pets"; }
+    if context == "packs" { return "Packs"; }
+    if context == "inventory" { return "Inventory"; }
+    if context == "phone" { return "Phone"; }
+    if context == "settings" { return "Settings"; }
+    if context == "skilltree" { return "Skill Tree"; }
+    if context == "daily" { return "Daily Tasks"; }
+    if context == "leaderboard" { return "Leaderboard"; }
+    if context == "factory" { return "Factory"; }
+    return context;
+}
+
+credit_city_reward :: proc(player: Player, cash: s64, sparks: s64, source: Entity) {
+    if cash > 0 {
+        Economy.deposit_currency(player, "Cash", cash);
+        Save.increment_game_int("city_total_cash", cash);
+    }
+    if sparks > 0 {
+        Economy.deposit_currency(player, "Sparks", sparks);
+    }
+    if cash > 0 || sparks > 0 {
+        spawn_reward_fx(source.local_position, cash + sparks);
+    }
+}
+
+City_Vehicle :: class : Component {
+    speed: float @ao_serialize;
+    point_count: int @ao_serialize;
+    point_0: v2 @ao_serialize;
+    point_1: v2 @ao_serialize;
+    point_2: v2 @ao_serialize;
+    point_3: v2 @ao_serialize;
+    current_point: int;
+    pause_timer: float;
+    animator: Spine_Animator;
+
+    ao_start :: method() {
+        if speed <= 0 {
+            speed = 1.35;
+        }
+
+        if point_count < 2 {
+            point_count = 2;
+        }
+
+        animator = entity.get_component(Spine_Animator);
+        if animator != null {
+            animator.awaken();
+        }
+    }
+
+    point_for_index :: method(index: int) -> v2 {
+        if index <= 0 {
+            return point_0;
+        }
+        if index == 1 {
+            return point_1;
+        }
+        if index == 2 {
+            return point_2;
+        }
+        return point_3;
+    }
+
+    ao_update :: method(dt: float) {
+        if point_count < 2 {
+            return;
+        }
+
+        if pause_timer > 0 {
+            pause_timer -= dt;
+            return;
+        }
+
+        if current_point >= point_count {
+            current_point = 0;
+        }
+
+        target := point_for_index(current_point);
+        current := entity.local_position;
+        to_target := target - current;
+        dist2 := length_squared(to_target);
+
+        if dist2 < 0.04 {
+            current_point += 1;
+            if current_point >= point_count {
+                current_point = 0;
+            }
+            pause_timer = 0.35;
+            return;
+        }
+
+        step := speed * dt;
+        if step * step >= dist2 {
+            entity.set_local_position(target);
+        } else {
+            entity.set_local_position(current + normalize(to_target) * step);
+        }
+    }
+}
+
+City_Traffic_Manager :: class : Component {
+    spawned: bool;
+
+    ao_start :: method() {
+        if spawned {
+            return;
+        }
+        spawned = true;
+
+        spawn_city_vehicle(
+            city_car_spine,
+            "taxi",
+            "move",
+            v2{-6.2, 0.2},
+            v2{-7.4, 0.2},
+            v2{-2.4, 0.2},
+            v2{-2.4, 3.0},
+            v2{-7.4, 3.0},
+            4,
+            1.7,
+            v2{0.78, 0.78}
+        );
+
+        spawn_city_vehicle(
+            city_bus_spine,
+            "default",
+            "drive",
+            v2{1.8, -2.7},
+            v2{-0.8, -2.7},
+            v2{4.0, -2.7},
+            v2{4.0, 0.2},
+            v2{-0.8, 0.2},
+            4,
+            1.1,
+            v2{0.55, 0.55}
+        );
+    }
+}
+
+City_Prop :: class : Interactable {
+    role: string @ao_serialize;
+    label: string @ao_serialize;
+    reward_cash: s64 @ao_serialize;
+    reward_sparks: s64 @ao_serialize;
+    cooldown_seconds: float @ao_serialize;
+    open_menu_context: string @ao_serialize;
+    next_ready_at: float;
+    lamp_is_on: bool;
+    default_tint: v4;
+    lit_tint: v4;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        if label == "" {
+            if role == "bank" {
+                label = "Open Bank";
+            } else if role == "shop" || role == "dealership" {
+                label = "Open Shop";
+            } else if role == "taxi" {
+                label = "Become Taxi Driver";
+            } else if role == "school" {
+                label = "Go To School";
+            } else if role == "factory" {
+                label = "Start Factory Shift";
+            } else if role == "skill_kiosk" {
+                label = "Open Skill Kiosk";
+            } else if role == "drive_kiosk" {
+                label = "Open Drive Kiosk";
+            } else if role == "daily_kiosk" {
+                label = "Open Daily Kiosk";
+            } else if role == "phone_kiosk" {
+                label = "Open Phone Kiosk";
+            } else if role == "settings_kiosk" {
+                label = "Open Settings Kiosk";
+            } else if role == "map_kiosk" {
+                label = "Open Map Kiosk";
+            } else if role == "vehicle_kiosk" {
+                label = "Open Vehicle Kiosk";
+            } else if role == "pet_kiosk" {
+                label = "Open Pet Kiosk";
+            } else if role == "pack_kiosk" {
+                label = "Open Pack Kiosk";
+            } else if role == "factory_reset" {
+                label = "Reset Factory";
+            } else if role == "airport" {
+                label = "Start Airport Job";
+            } else if role == "dock" {
+                label = "Start Port Job";
+            } else if role == "police" {
+                label = "Join Police";
+            } else if role == "fire" {
+                label = "Join Fire Station";
+            } else if role == "hospital" {
+                label = "Check In";
+            } else if role == "house" || role == "residential" {
+                label = "Set Home";
+            } else if role == "bench" {
+                label = "Rest";
+            } else if role == "tree" {
+                label = "Harvest";
+            } else if role == "lamp" {
+                label = "Toggle Lights";
+            } else if role == "sign" {
+                label = "Read Sign";
+            } else {
+                label = "Interact";
+            }
+        }
+
+        this.set_text(label);
+
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite != null {
+            default_tint = sprite.color;
+            lit_tint = {1, 1, 1, 1};
+            lamp_is_on = true;
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if get_time() < next_ready_at {
+            return false;
+        }
+        return true;
+    }
+
+    toggle_lamp :: method() {
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite == null {
+            return;
+        }
+
+        lamp_is_on = !lamp_is_on;
+        if lamp_is_on {
+            sprite.color = lit_tint;
+        } else {
+            sprite.color = {0.72, 0.76, 0.86, 0.7};
+        }
+    }
+
+    on_interact :: method(player: Player) {
+        now := get_time();
+
+        if role == "lamp" {
+            toggle_lamp();
+            city_play_sfx(city_sign_sfx, entity, 0.28);
+            return;
+        }
+
+        if role == "tree" || role == "bench" {
+            if reward_cash > 0 || reward_sparks > 0 {
+                credit_city_reward(player, reward_cash, reward_sparks, entity);
+            }
+            if cooldown_seconds <= 0 {
+                cooldown_seconds = 12.0;
+            }
+            next_ready_at = now + cooldown_seconds;
+            city_play_sfx(city_pickup_sfx, entity, 0.42);
+        }
+
+        if role == "house" || role == "residential" {
+            set_player_home(player, entity.local_position, "Residential District");
+            set_player_zone(player, "Residential District");
+            open_city_menu(player, "houses");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "bank" {
+            set_player_zone(player, "Downtown Bank");
+            if Economy.can_withdraw_currency(player, "Cash", 25) {
+                Economy.withdraw_currency(player, "Cash", 25);
+                Economy.deposit_currency(player, "Coins", 20);
+                Save.set_string(player, "bank_last_action", "deposit");
+                Save.set_int(player, "bank_last_amount", 25);
+            }
+            open_city_menu(player, "bank");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "shop" || role == "dealership" {
+            set_player_zone(player, "Downtown Shops");
+            open_city_menu(player, "shop");
+            city_play_sfx(city_open_shop_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "taxi" {
+            set_player_job(player, "Taxi Driver");
+            set_player_zone(player, "Taxi Station");
+            open_city_menu(player, "jobs");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "school" {
+            set_player_job(player, "Student");
+            set_player_zone(player, "Residential School");
+            open_city_menu(player, "jobs");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "factory" {
+            set_player_job(player, "Factory Manager");
+            set_player_zone(player, "Industrial Zone");
+            if player.factory_workers <= 0 {
+                if Economy.can_withdraw_currency(player, "Cash", 35) {
+                    Economy.withdraw_currency(player, "Cash", 35);
+                    hire_factory_worker(player);
+                    Save.set_string(player, "last_factory_action", "hire");
+                    city_play_sfx(city_job_success_sfx, entity, 0.48);
+                    return;
+                }
+            } else if player.factory_truck_level <= 0 {
+                if Economy.can_withdraw_currency(player, "Cash", 60) {
+                    Economy.withdraw_currency(player, "Cash", 60);
+                    upgrade_factory_truck(player);
+                    Save.set_string(player, "last_factory_action", "truck");
+                    city_play_sfx(city_job_success_sfx, entity, 0.48);
+                    return;
+                }
+            }
+
+            open_city_menu(player, "factory");
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "skill_kiosk" {
+            player.skill_cash_level = 1;
+            Save.set_int(player, "skill_cash_level", 1);
+            Save.set_string(player, "last_skill", "cash");
+            city_play_sfx(city_job_success_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "drive_kiosk" {
+            player.skill_drive_level = 1;
+            Save.set_int(player, "skill_drive_level", 1);
+            Save.set_string(player, "last_skill", "drive");
+            city_play_sfx(city_job_success_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "daily_kiosk" {
+            player.daily_tasks_done = 1;
+            Save.set_int(player, "daily_tasks_done", 1);
+            Save.set_int(player, "daily_last_reward", 25);
+            Economy.deposit_currency(player, "Cash", 25);
+            Economy.deposit_currency(player, "Sparks", 1);
+            Save.increment_game_int("city_total_tasks", 1);
+            Save.increment_game_int("city_total_cash", 25);
+            Save.set_string(player, "last_phone", "daily_task");
+            city_play_sfx(city_job_success_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "phone_kiosk" {
+            Save.set_string(player, "last_phone", "leaderboard_back");
+            open_city_menu(player, "phone");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "settings_kiosk" {
+            toggle_music_setting(player);
+            Save.set_string(player, "last_setting", "music");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "factory_reset" {
+            reset_factory_progress(player);
+            Save.set_string(player, "last_factory_action", "reset");
+            city_play_sfx(city_job_success_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "map_kiosk" {
+            player.entity.set_local_position(city_zone_position("Airport"));
+            set_player_zone(player, "Airport");
+            Save.set_string(player, "last_phone", "map_airport");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "vehicle_kiosk" {
+            spawn_city_vehicle(city_car_spine, "taxi", "move", player.entity.local_position, player.entity.local_position + v2{-2.0, 0}, player.entity.local_position + v2{2.0, 0}, player.entity.local_position + v2{2.0, 2.0}, player.entity.local_position + v2{-2.0, 2.0}, 4, 1.7, v2{0.8, 0.8});
+            Save.set_string(player, "last_vehicle", "taxi");
+            city_play_sfx(city_job_success_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "pet_kiosk" {
+            set_pet_kind(player, "Dog");
+            Save.set_string(player, "pet_last_action", "dog");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "pack_kiosk" {
+            Save.set_string(player, "last_pack", "starter");
+            city_play_sfx(city_sign_sfx, entity, 0.38);
+            return;
+        }
+
+        if role == "airport" {
+            set_player_job(player, "Airport Crew");
+            set_player_zone(player, "Airport District");
+            open_city_menu(player, "jobs");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "dock" {
+            set_player_job(player, "Port Worker");
+            set_player_zone(player, "Port District");
+            open_city_menu(player, "jobs");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "police" {
+            set_player_job(player, "Police");
+            set_player_zone(player, "Government District");
+            open_city_menu(player, "services");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "fire" {
+            set_player_job(player, "Firefighter");
+            set_player_zone(player, "Government District");
+            open_city_menu(player, "services");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_job_success_sfx, entity, 0.48);
+            return;
+        }
+
+        if role == "hospital" {
+            set_player_zone(player, "Medical District");
+            open_city_menu(player, "services");
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+            city_play_sfx(city_sign_sfx, entity, 0.35);
+            return;
+        }
+
+        if role == "sign" {
+            if open_menu_context != "" {
+                open_city_menu(player, open_menu_context);
+            }
+            if label != "" {
+                set_player_zone(player, label);
+            }
+            city_play_sfx(city_sign_sfx, entity, 0.35);
+            return;
+        }
+
+        if role == "park" {
+            set_player_zone(player, "Park");
+            open_city_menu(player, "map");
+            city_play_sfx(city_sign_sfx, entity, 0.3);
+            return;
+        }
+
+        if reward_cash > 0 || reward_sparks > 0 {
+            credit_city_reward(player, reward_cash, reward_sparks, entity);
+        }
+
+        if open_menu_context != "" {
+            open_city_menu(player, open_menu_context);
+        }
+    }
+}
+
+City_Spawn_Manager :: class : Component {
+    spawned: bool;
+
+    ao_start :: method() {
+        if spawned {
+            return;
+        }
+        spawned = true;
+
+        desc := SFX.default_sfx_desc();
+        desc.loop = true;
+        desc.volume = 0.2;
+        SFX.play(city_ambience_sfx, desc);
+    }
+}
+
+draw_city_hud :: proc(player: Player) {
+    // Top strip with currencies, job, and zone.
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+    top := UIK.layout_row();
+    top.width = UIK.flex(1);
+    top.height = UIK.flex(1);
+    top.padding = v4{8, 14, 8, 14};
+    top.gap = 14;
+    top.cross_align = .CENTER;
+    UIK.panel_begin(top);
+
+    left := UIK.layout_column();
+    left.width = UIK.fit();
+    left.height = UIK.fit();
+    left.gap = 2;
+    UIK.panel_begin(left);
+    UIK.text(format_string("Job: %", {player.current_job}), UIK.text_body());
+    UIK.text(format_string("Zone: %", {player.current_zone}), UIK.text_body());
+    UIK.panel_end();
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    UIK.currency(city_cash_icon, Economy.get_balance(player, "Cash"), UIK.text_body());
+    UIK.currency(city_coin_icon, Economy.get_balance(player, "Coins"), UIK.text_body());
+    UIK.currency(city_spark_icon, Economy.get_balance(player, "Sparks"), UIK.text_body());
+
+    UIK.spacer(UIK.pixels(12), UIK.pixels(1));
+    UIK.text("Weather: Clear", UIK.text_body());
+    UIK.text(format_string("Time: %", {format_float(get_time(), decimals=1)}), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+
+    // Left navigation
+    UIK.begin(UIK.window(UIK.rect_sidebar_left()));
+    left_shell := UIK.layout_column();
+    left_shell.width = UIK.flex(1);
+    left_shell.height = UIK.flex(1);
+    left_shell.padding = v4{10, 10, 10, 10};
+    left_shell.gap = 8;
+    UIK.panel_begin(left_shell);
+
+    houses_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    houses_desc.panel.width = UIK.flex(1);
+    houses_desc.panel.height = UIK.pixels(36);
+    houses_btn := UIK.button("hud/houses", "Houses", houses_desc);
+
+    map_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    map_desc.panel.width = UIK.flex(1);
+    map_desc.panel.height = UIK.pixels(36);
+    map_btn := UIK.button("hud/map", "Map", map_desc);
+
+    pets_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    pets_desc.panel.width = UIK.flex(1);
+    pets_desc.panel.height = UIK.pixels(36);
+    pets_btn := UIK.button("hud/pets", "Pets", pets_desc);
+
+    shop_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    shop_desc.panel.width = UIK.flex(1);
+    shop_desc.panel.height = UIK.pixels(36);
+    shop_btn := UIK.button("hud/shop", "Shop", shop_desc);
+
+    jobs_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+    jobs_desc.panel.width = UIK.flex(1);
+    jobs_desc.panel.height = UIK.pixels(36);
+    jobs_btn := UIK.button("hud/jobs", "Jobs", jobs_desc);
+
+    packs_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    packs_desc.panel.width = UIK.flex(1);
+    packs_desc.panel.height = UIK.pixels(36);
+    packs_btn := UIK.button("hud/packs", "Packs", packs_desc);
+
+    inv_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    inv_desc.panel.width = UIK.flex(1);
+    inv_desc.panel.height = UIK.pixels(36);
+    inv_btn := UIK.button("hud/inventory", "Inventory", inv_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(houses_btn) { player.menu_context = "houses"; }
+    if UIK.clicked(map_btn) { player.menu_context = "map"; }
+    if UIK.clicked(pets_btn) { player.menu_context = "pets"; }
+    if UIK.clicked(shop_btn) { player.menu_context = "shop"; }
+    if UIK.clicked(jobs_btn) { player.menu_context = "jobs"; }
+    if UIK.clicked(packs_btn) { player.menu_context = "packs"; }
+    if UIK.clicked(inv_btn) { player.menu_context = "inventory"; }
+
+    // Right navigation
+    UIK.begin(UIK.window(UIK.rect_sidebar_right()));
+    right_shell := UIK.layout_column();
+    right_shell.width = UIK.flex(1);
+    right_shell.height = UIK.flex(1);
+    right_shell.padding = v4{10, 10, 10, 10};
+    right_shell.gap = 8;
+    UIK.panel_begin(right_shell);
+
+    vehicles_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    vehicles_desc.panel.width = UIK.flex(1);
+    vehicles_desc.panel.height = UIK.pixels(36);
+    vehicles_btn := UIK.button("hud/vehicles", "Vehicles", vehicles_desc);
+
+    phone_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    phone_desc.panel.width = UIK.flex(1);
+    phone_desc.panel.height = UIK.pixels(36);
+    phone_btn := UIK.button("hud/phone", "Phone", phone_desc);
+
+    settings_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    settings_desc.panel.width = UIK.flex(1);
+    settings_desc.panel.height = UIK.pixels(36);
+    settings_btn := UIK.button("hud/settings", "Settings", settings_desc);
+
+    services_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    services_desc.panel.width = UIK.flex(1);
+    services_desc.panel.height = UIK.pixels(36);
+    services_btn := UIK.button("hud/services", "Services", services_desc);
+
+    bank_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+    bank_desc.panel.width = UIK.flex(1);
+    bank_desc.panel.height = UIK.pixels(36);
+    bank_btn := UIK.button("hud/bank", "Bank", bank_desc);
+
+    district_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    district_desc.panel.width = UIK.flex(1);
+    district_desc.panel.height = UIK.pixels(36);
+    district_btn := UIK.button("hud/districts", "Districts", district_desc);
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(vehicles_btn) { player.menu_context = "vehicles"; }
+    if UIK.clicked(phone_btn) { player.menu_context = "phone"; }
+    if UIK.clicked(settings_btn) { player.menu_context = "settings"; }
+    if UIK.clicked(services_btn) { player.menu_context = "services"; }
+    if UIK.clicked(bank_btn) { player.menu_context = "bank"; }
+    if UIK.clicked(district_btn) { player.menu_context = "map"; }
+
+    // Bottom actions
+    UIK.begin(UIK.window(UIK.rect_hotbar()));
+    bottom_shell := UIK.layout_row();
+    bottom_shell.width = UIK.flex(1);
+    bottom_shell.height = UIK.flex(1);
+    bottom_shell.padding = v4{8, 14, 8, 14};
+    bottom_shell.gap = 8;
+    bottom_shell.cross_align = .CENTER;
+    UIK.panel_begin(bottom_shell);
+
+    interact_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+    interact_desc.panel.width = UIK.pixels(120);
+    interact_desc.panel.height = UIK.pixels(34);
+    interact_btn := UIK.button("hud/interact", "Interact", interact_desc);
+
+    taxi_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+    taxi_desc.panel.width = UIK.pixels(110);
+    taxi_desc.panel.height = UIK.pixels(34);
+    taxi_btn := UIK.button("hud/taxi", "Taxi", taxi_desc);
+
+    drive_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+    drive_desc.panel.width = UIK.pixels(110);
+    drive_desc.panel.height = UIK.pixels(34);
+    drive_btn := UIK.button("hud/drive", "Drive", drive_desc);
+
+    rest_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    rest_desc.panel.width = UIK.pixels(110);
+    rest_desc.panel.height = UIK.pixels(34);
+    rest_btn := UIK.button("hud/rest", "Rest", rest_desc);
+
+    home_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+    home_desc.panel.width = UIK.pixels(110);
+    home_desc.panel.height = UIK.pixels(34);
+    home_btn := UIK.button("hud/home", "Home", home_desc);
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+    UIK.text(format_string("Home: %", {player.home_zone}), UIK.text_body());
+
+    UIK.panel_end();
+    UIK.end();
+
+    if UIK.clicked(interact_btn) { player.menu_context = "services"; }
+    if UIK.clicked(taxi_btn) { player.menu_context = "jobs"; }
+    if UIK.clicked(drive_btn) { player.menu_context = "vehicles"; }
+    if UIK.clicked(rest_btn) { player.menu_context = "houses"; }
+    if UIK.clicked(home_btn) {
+        if player.home_zone != "" {
+            player.entity.set_local_position(player.home_position);
+            player.current_zone = player.home_zone;
+            Save.set_string(player, "city_zone", player.home_zone);
+        }
+    }
+}
+
+draw_city_menu :: proc(player: Player) {
+    if player.menu_context == "" {
+        return;
+    }
+
+    UIK.begin(UIK.modal(UIK.rect_window(), 18));
+    shell := UIK.panel_modal(.BLUE_WITH_FOOTER);
+    shell.padding = v4{16, 16, 16, 16};
+    shell.gap = 10;
+    UIK.panel_begin(shell);
+
+    title_desc := UIK.title_area_desc(city_menu_title(player.menu_context));
+    title_desc.style = .NONE;
+    close_handle := UIK.title_area(title_desc);
+
+    body := UIK.layout_column();
+    body.width = UIK.flex(1);
+    body.height = UIK.flex(1);
+    body.gap = 8;
+    UIK.panel_begin(body);
+
+    if player.menu_context == "houses" {
+        UIK.text("Residential spaces and home setup.", UIK.text_body());
+        UIK.text(format_string("Current home: %", {player.home_zone}), UIK.text_body());
+
+        set_home_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        set_home_desc.panel.width = UIK.flex(1);
+        set_home_desc.panel.height = UIK.pixels(38);
+        set_home_btn := UIK.button("menu/set_home", "Set Home Here", set_home_desc);
+
+        go_home_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        go_home_desc.panel.width = UIK.flex(1);
+        go_home_desc.panel.height = UIK.pixels(38);
+        go_home_btn := UIK.button("menu/go_home", "Go Home", go_home_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(set_home_btn) {
+            set_player_home(player, player.entity.local_position, "Residential District");
+            player.menu_context = "";
+        }
+        if UIK.clicked(go_home_btn) {
+            player.entity.set_local_position(player.home_position);
+            player.menu_context = "";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "bank" {
+        UIK.text("Bank cash with a small fee.", UIK.text_body());
+        UIK.text(format_string("Cash %  Coins %", {Economy.get_balance(player, "Cash"), Economy.get_balance(player, "Coins")}), UIK.text_body());
+
+        deposit_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        deposit_desc.panel.width = UIK.flex(1);
+        deposit_desc.panel.height = UIK.pixels(38);
+        deposit_25 := UIK.button("menu/bank_deposit_25", "Deposit 25 Cash", deposit_desc);
+
+        withdraw_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        withdraw_desc.panel.width = UIK.flex(1);
+        withdraw_desc.panel.height = UIK.pixels(38);
+        withdraw_25 := UIK.button("menu/bank_withdraw_25", "Withdraw 25 Coins", withdraw_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(deposit_25) {
+            if Economy.can_withdraw_currency(player, "Cash", 25) {
+                Economy.withdraw_currency(player, "Cash", 25);
+                Economy.deposit_currency(player, "Coins", 20);
+                Save.set_string(player, "bank_last_action", "deposit");
+                Save.set_int(player, "bank_last_amount", 25);
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(withdraw_25) {
+            if Economy.can_withdraw_currency(player, "Coins", 25) {
+                Economy.withdraw_currency(player, "Coins", 25);
+                Economy.deposit_currency(player, "Cash", 20);
+                Save.set_string(player, "bank_last_action", "withdraw");
+                Save.set_int(player, "bank_last_amount", 25);
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "shop" {
+        UIK.text("Vehicle shop.", UIK.text_body());
+        UIK.text("Buy a vehicle, then drive it.", UIK.text_body());
+
+        buy_taxi_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        buy_taxi_desc.panel.width = UIK.flex(1);
+        buy_taxi_desc.panel.height = UIK.pixels(38);
+        buy_taxi := UIK.button("menu/buy_taxi", "Buy Taxi - 100 Cash", buy_taxi_desc);
+
+        buy_sedan_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        buy_sedan_desc.panel.width = UIK.flex(1);
+        buy_sedan_desc.panel.height = UIK.pixels(38);
+        buy_sedan := UIK.button("menu/buy_sedan", "Buy Sedan - 120 Cash", buy_sedan_desc);
+
+        buy_bus_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        buy_bus_desc.panel.width = UIK.flex(1);
+        buy_bus_desc.panel.height = UIK.pixels(38);
+        buy_bus := UIK.button("menu/buy_bus", "Buy Bus - 180 Cash", buy_bus_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(buy_taxi) {
+            if Economy.can_withdraw_currency(player, "Cash", 100) {
+                Economy.withdraw_currency(player, "Cash", 100);
+                spawn_city_vehicle(city_car_spine, "taxi", "move", player.entity.local_position, player.entity.local_position + v2{-2.0, 0}, player.entity.local_position + v2{2.0, 0}, player.entity.local_position + v2{2.0, 2.0}, player.entity.local_position + v2{-2.0, 2.0}, 4, 1.7, v2{0.8, 0.8});
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(buy_sedan) {
+            if Economy.can_withdraw_currency(player, "Cash", 120) {
+                Economy.withdraw_currency(player, "Cash", 120);
+                spawn_city_vehicle(city_car_spine, "sedan60", "move", player.entity.local_position, player.entity.local_position + v2{-2.0, 0}, player.entity.local_position + v2{2.5, 0}, player.entity.local_position + v2{2.5, 2.2}, player.entity.local_position + v2{-2.0, 2.2}, 4, 1.55, v2{0.82, 0.82});
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(buy_bus) {
+            if Economy.can_withdraw_currency(player, "Cash", 180) {
+                Economy.withdraw_currency(player, "Cash", 180);
+                spawn_city_vehicle(city_bus_spine, "default", "drive", player.entity.local_position, player.entity.local_position + v2{-3.0, 0}, player.entity.local_position + v2{3.0, 0}, player.entity.local_position + v2{3.0, 2.5}, player.entity.local_position + v2{-3.0, 2.5}, 4, 1.2, v2{0.55, 0.55});
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "jobs" {
+        UIK.text("Pick a job and earn cash.", UIK.text_body());
+
+        row1 := UIK.layout_row();
+        row1.width = UIK.flex(1);
+        row1.height = UIK.fit();
+        row1.gap = 8;
+        UIK.panel_begin(row1);
+
+        taxi_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        taxi_desc.panel.width = UIK.flex(1);
+        taxi_desc.panel.height = UIK.pixels(38);
+        taxi_job := UIK.button("menu/job_taxi", "Taxi Driver", taxi_desc);
+
+        factory_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        factory_desc.panel.width = UIK.flex(1);
+        factory_desc.panel.height = UIK.pixels(38);
+        factory_job := UIK.button("menu/job_factory", "Factory Worker", factory_desc);
+        UIK.panel_end();
+
+        row2 := UIK.layout_row();
+        row2.width = UIK.flex(1);
+        row2.height = UIK.fit();
+        row2.gap = 8;
+        UIK.panel_begin(row2);
+
+        airport_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        airport_desc.panel.width = UIK.flex(1);
+        airport_desc.panel.height = UIK.pixels(38);
+        airport_job := UIK.button("menu/job_airport", "Airport Crew", airport_desc);
+
+        port_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        port_desc.panel.width = UIK.flex(1);
+        port_desc.panel.height = UIK.pixels(38);
+        port_job := UIK.button("menu/job_port", "Port Worker", port_desc);
+        UIK.panel_end();
+
+        row3 := UIK.layout_row();
+        row3.width = UIK.flex(1);
+        row3.height = UIK.fit();
+        row3.gap = 8;
+        UIK.panel_begin(row3);
+
+        police_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        police_desc.panel.width = UIK.flex(1);
+        police_desc.panel.height = UIK.pixels(38);
+        police_job := UIK.button("menu/job_police", "Police", police_desc);
+
+        fire_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+        fire_desc.panel.width = UIK.flex(1);
+        fire_desc.panel.height = UIK.pixels(38);
+        fire_job := UIK.button("menu/job_fire", "Firefighter", fire_desc);
+        UIK.panel_end();
+
+        skill_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        skill_desc.panel.width = UIK.flex(1);
+        skill_desc.panel.height = UIK.pixels(38);
+        skill_btn := UIK.button("menu/skill_tree", "Skill Tree", skill_desc);
+
+        factory_mgmt_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        factory_mgmt_desc.panel.width = UIK.flex(1);
+        factory_mgmt_desc.panel.height = UIK.pixels(38);
+        factory_btn := UIK.button("menu/factory_management", "Factory", factory_mgmt_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(taxi_job) {
+            set_player_job(player, "Taxi Driver");
+            player.menu_context = "";
+        }
+        if UIK.clicked(factory_job) {
+            set_player_job(player, "Factory Worker");
+            player.menu_context = "";
+        }
+        if UIK.clicked(airport_job) {
+            set_player_job(player, "Airport Crew");
+            player.menu_context = "";
+        }
+        if UIK.clicked(port_job) {
+            set_player_job(player, "Port Worker");
+            player.menu_context = "";
+        }
+        if UIK.clicked(police_job) {
+            set_player_job(player, "Police");
+            player.menu_context = "";
+        }
+        if UIK.clicked(fire_job) {
+            set_player_job(player, "Firefighter");
+            player.menu_context = "";
+        }
+        if UIK.clicked(skill_btn) {
+            player.menu_context = "skilltree";
+        }
+        if UIK.clicked(factory_btn) {
+            player.menu_context = "factory";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "factory" {
+        UIK.text("Hire workers to grow factory cash.", UIK.text_body());
+        UIK.text(format_string("Workers %  Truck L%", {player.factory_workers, player.factory_truck_level}), UIK.text_body());
+        UIK.text(format_string("Last payout %", {player.factory_last_payout}), UIK.text_body());
+
+        hire_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        hire_desc.panel.width = UIK.flex(1);
+        hire_desc.panel.height = UIK.pixels(34);
+        hire_btn := UIK.button("menu/factory_hire", "Hire Worker - 35 Cash", hire_desc);
+
+        truck_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        truck_desc.panel.width = UIK.flex(1);
+        truck_desc.panel.height = UIK.pixels(34);
+        truck_btn := UIK.button("menu/factory_truck", "Upgrade Truck - 60 Cash", truck_desc);
+
+        cashout_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        cashout_desc.panel.width = UIK.flex(1);
+        cashout_desc.panel.height = UIK.pixels(34);
+        cashout_btn := UIK.button("menu/factory_cashout", "Check Profit", cashout_desc);
+
+        reset_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        reset_desc.panel.width = UIK.flex(1);
+        reset_desc.panel.height = UIK.pixels(34);
+        reset_btn := UIK.button("menu/factory_reset", "Reset Factory", reset_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(hire_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 35) {
+                Economy.withdraw_currency(player, "Cash", 35);
+                hire_factory_worker(player);
+                Save.set_string(player, "last_factory_action", "hire");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(truck_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 60) {
+                Economy.withdraw_currency(player, "Cash", 60);
+                upgrade_factory_truck(player);
+                Save.set_string(player, "last_factory_action", "truck");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(cashout_btn) {
+            Save.set_string(player, "last_factory_action", "cashout");
+            player.menu_context = "";
+        }
+        if UIK.clicked(reset_btn) {
+            reset_factory_progress(player);
+            Save.set_string(player, "last_factory_action", "reset");
+            player.menu_context = "";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "vehicles" {
+        UIK.text("Call in vehicles from city spots.", UIK.text_body());
+
+        taxi_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        taxi_desc.panel.width = UIK.flex(1);
+        taxi_desc.panel.height = UIK.pixels(38);
+        call_taxi := UIK.button("menu/call_taxi", "Call Taxi", taxi_desc);
+
+        sedan_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        sedan_desc.panel.width = UIK.flex(1);
+        sedan_desc.panel.height = UIK.pixels(38);
+        call_sedan := UIK.button("menu/call_sedan", "Call Sedan - 80 Cash", sedan_desc);
+
+        bus_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        bus_desc.panel.width = UIK.flex(1);
+        bus_desc.panel.height = UIK.pixels(38);
+        call_bus := UIK.button("menu/call_bus", "Call Bus - 140 Cash", bus_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(call_taxi) {
+            spawn_city_vehicle(city_car_spine, "taxi", "move", player.entity.local_position, player.entity.local_position + v2{-2.0, 0}, player.entity.local_position + v2{2.0, 0}, player.entity.local_position + v2{2.0, 2.0}, player.entity.local_position + v2{-2.0, 2.0}, 4, 1.7, v2{0.8, 0.8});
+            Save.set_string(player, "last_vehicle", "taxi");
+            player.menu_context = "";
+        }
+        if UIK.clicked(call_sedan) {
+            if Economy.can_withdraw_currency(player, "Cash", 80) {
+                Economy.withdraw_currency(player, "Cash", 80);
+                spawn_city_vehicle(city_car_spine, "sedan60", "move", player.entity.local_position, player.entity.local_position + v2{-2.0, 0}, player.entity.local_position + v2{2.5, 0}, player.entity.local_position + v2{2.5, 2.2}, player.entity.local_position + v2{-2.0, 2.2}, 4, 1.55, v2{0.82, 0.82});
+                Save.set_string(player, "last_vehicle", "sedan");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(call_bus) {
+            if Economy.can_withdraw_currency(player, "Cash", 140) {
+                Economy.withdraw_currency(player, "Cash", 140);
+                spawn_city_vehicle(city_bus_spine, "default", "drive", player.entity.local_position, player.entity.local_position + v2{-3.0, 0}, player.entity.local_position + v2{3.0, 0}, player.entity.local_position + v2{3.0, 2.5}, player.entity.local_position + v2{-3.0, 2.5}, 4, 1.2, v2{0.55, 0.55});
+                Save.set_string(player, "last_vehicle", "bus");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "services" {
+        UIK.text("Public services and civic roles.", UIK.text_body());
+
+        civic_row := UIK.layout_row();
+        civic_row.width = UIK.flex(1);
+        civic_row.height = UIK.fit();
+        civic_row.gap = 8;
+        UIK.panel_begin(civic_row);
+
+        police_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        police_desc.panel.width = UIK.flex(1);
+        police_desc.panel.height = UIK.pixels(38);
+        police_btn := UIK.button("menu/service_police", "Join Police", police_desc);
+
+        fire_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_RED);
+        fire_desc.panel.width = UIK.flex(1);
+        fire_desc.panel.height = UIK.pixels(38);
+        fire_btn := UIK.button("menu/service_fire", "Join Fire Station", fire_desc);
+
+        hospital_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        hospital_desc.panel.width = UIK.flex(1);
+        hospital_desc.panel.height = UIK.pixels(38);
+        hospital_btn := UIK.button("menu/service_hospital", "Check In", hospital_desc);
+
+        task_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        task_desc.panel.width = UIK.flex(1);
+        task_desc.panel.height = UIK.pixels(38);
+        task_btn := UIK.button("menu/daily_tasks", "Daily Tasks", task_desc);
+
+        UIK.panel_end();
+
+        civic_row2 := UIK.layout_row();
+        civic_row2.width = UIK.flex(1);
+        civic_row2.height = UIK.fit();
+        civic_row2.gap = 8;
+        UIK.panel_begin(civic_row2);
+
+        phone_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        phone_desc.panel.width = UIK.flex(1);
+        phone_desc.panel.height = UIK.pixels(38);
+        phone_btn := UIK.button("menu/service_phone", "Phone", phone_desc);
+
+        settings_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        settings_desc.panel.width = UIK.flex(1);
+        settings_desc.panel.height = UIK.pixels(38);
+        settings_btn := UIK.button("menu/service_settings", "Settings", settings_desc);
+
+        bank_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        bank_desc.panel.width = UIK.flex(1);
+        bank_desc.panel.height = UIK.pixels(38);
+        bank_btn := UIK.button("menu/service_bank", "Bank", bank_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(police_btn) {
+            set_player_job(player, "Police");
+            player.menu_context = "";
+        }
+        if UIK.clicked(fire_btn) {
+            set_player_job(player, "Firefighter");
+            player.menu_context = "";
+        }
+        if UIK.clicked(hospital_btn) {
+            set_player_zone(player, "Medical District");
+            player.menu_context = "";
+        }
+        if UIK.clicked(task_btn) {
+            player.menu_context = "daily";
+        }
+        if UIK.clicked(phone_btn) {
+            player.menu_context = "phone";
+        }
+        if UIK.clicked(settings_btn) {
+            player.menu_context = "settings";
+        }
+        if UIK.clicked(bank_btn) {
+            player.menu_context = "bank";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "map" {
+        UIK.text("Teleport to city districts.", UIK.text_body());
+
+        res_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        res_desc.panel.width = UIK.flex(1);
+        res_desc.panel.height = UIK.pixels(34);
+        res_btn := UIK.button("menu/map_residential", "Residential", res_desc);
+
+        down_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        down_desc.panel.width = UIK.flex(1);
+        down_desc.panel.height = UIK.pixels(34);
+        down_btn := UIK.button("menu/map_downtown", "Downtown", down_desc);
+
+        gov_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        gov_desc.panel.width = UIK.flex(1);
+        gov_desc.panel.height = UIK.pixels(34);
+        gov_btn := UIK.button("menu/map_government", "Government", gov_desc);
+
+        ind_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        ind_desc.panel.width = UIK.flex(1);
+        ind_desc.panel.height = UIK.pixels(34);
+        ind_btn := UIK.button("menu/map_industrial", "Industrial", ind_desc);
+
+        air_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        air_desc.panel.width = UIK.flex(1);
+        air_desc.panel.height = UIK.pixels(34);
+        air_btn := UIK.button("menu/map_airport", "Airport", air_desc);
+
+        port_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        port_desc.panel.width = UIK.flex(1);
+        port_desc.panel.height = UIK.pixels(34);
+        port_btn := UIK.button("menu/map_port", "Port", port_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(res_btn) {
+            player.entity.set_local_position(city_zone_position("Residential"));
+            set_player_zone(player, "Residential");
+            player.menu_context = "";
+        }
+        if UIK.clicked(down_btn) {
+            player.entity.set_local_position(city_zone_position("Downtown"));
+            set_player_zone(player, "Downtown");
+            player.menu_context = "";
+        }
+        if UIK.clicked(gov_btn) {
+            player.entity.set_local_position(city_zone_position("Government"));
+            set_player_zone(player, "Government");
+            player.menu_context = "";
+        }
+        if UIK.clicked(ind_btn) {
+            player.entity.set_local_position(city_zone_position("Industrial"));
+            set_player_zone(player, "Industrial");
+            player.menu_context = "";
+        }
+        if UIK.clicked(air_btn) {
+            player.entity.set_local_position(city_zone_position("Airport"));
+            set_player_zone(player, "Airport");
+            player.menu_context = "";
+        }
+        if UIK.clicked(port_btn) {
+            player.entity.set_local_position(city_zone_position("Port"));
+            set_player_zone(player, "Port");
+            player.menu_context = "";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "pets" {
+        UIK.text("Adopt a cute city pet.", UIK.text_body());
+
+        cat_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        cat_desc.panel.width = UIK.flex(1);
+        cat_desc.panel.height = UIK.pixels(34);
+        cat_btn := UIK.button("menu/pet_cat", "Adopt Cat - 50 Cash", cat_desc);
+
+        dog_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        dog_desc.panel.width = UIK.flex(1);
+        dog_desc.panel.height = UIK.pixels(34);
+        dog_btn := UIK.button("menu/pet_dog", "Adopt Dog - 50 Cash", dog_desc);
+
+        pet_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        pet_desc.panel.width = UIK.flex(1);
+        pet_desc.panel.height = UIK.pixels(34);
+        pet_btn := UIK.button("menu/pet_call", "Call Pet", pet_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(cat_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 50) {
+                Economy.withdraw_currency(player, "Cash", 50);
+                set_pet_kind(player, "Cat");
+                Save.set_string(player, "pet_last_action", "adopt_cat");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(dog_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 50) {
+                Economy.withdraw_currency(player, "Cash", 50);
+                set_pet_kind(player, "Dog");
+                Save.set_string(player, "pet_last_action", "adopt_dog");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(pet_btn) {
+            if player.pet_kind != "None" {
+                city_play_sfx(city_sign_sfx, player.entity, 0.2);
+            }
+            Save.set_string(player, "pet_last_action", "call_pet");
+            player.menu_context = "";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "packs" {
+        UIK.text("Starter bundles for new players.", UIK.text_body());
+
+        starter_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        starter_desc.panel.width = UIK.flex(1);
+        starter_desc.panel.height = UIK.pixels(34);
+        starter_btn := UIK.button("menu/pack_starter", "Starter Pack - 75 Cash", starter_desc);
+
+        city_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        city_desc.panel.width = UIK.flex(1);
+        city_desc.panel.height = UIK.pixels(34);
+        city_btn := UIK.button("menu/pack_city", "City Pack - 150 Cash", city_desc);
+
+        premium_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        premium_desc.panel.width = UIK.flex(1);
+        premium_desc.panel.height = UIK.pixels(34);
+        premium_btn := UIK.button("menu/pack_premium", "Premium Pack - 300 Coins", premium_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(starter_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 75) {
+                Economy.withdraw_currency(player, "Cash", 75);
+                Economy.deposit_currency(player, "Coins", 100);
+                Economy.deposit_currency(player, "Sparks", 2);
+                Save.set_string(player, "last_pack", "starter");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(city_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 150) {
+                Economy.withdraw_currency(player, "Cash", 150);
+                Economy.deposit_currency(player, "Coins", 200);
+                Economy.deposit_currency(player, "Sparks", 4);
+                Save.set_string(player, "last_pack", "city");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(premium_btn) {
+            if Economy.can_withdraw_currency(player, "Coins", 300) {
+                Economy.withdraw_currency(player, "Coins", 300);
+                Economy.deposit_currency(player, "Cash", 180);
+                Economy.deposit_currency(player, "Sparks", 8);
+                Save.set_string(player, "last_pack", "premium");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "inventory" {
+        UIK.text("Saved city profile.", UIK.text_body());
+        UIK.text(format_string("Job: %", {player.current_job}), UIK.text_body());
+        UIK.text(format_string("Home: %", {player.home_zone}), UIK.text_body());
+        UIK.text(format_string("Pet: %", {player.pet_kind}), UIK.text_body());
+        UIK.text(format_string("Drive skill: %", {player.skill_drive_level}), UIK.text_body());
+        UIK.text(format_string("Cash skill: %", {player.skill_cash_level}), UIK.text_body());
+
+        skill_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        skill_desc.panel.width = UIK.flex(1);
+        skill_desc.panel.height = UIK.pixels(34);
+        skill_btn := UIK.button("menu/inventory_skill", "Open Skill Tree", skill_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(skill_btn) {
+            player.menu_context = "skilltree";
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "phone" {
+        UIK.text("Quick city tools.", UIK.text_body());
+
+        daily_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        daily_desc.panel.width = UIK.flex(1);
+        daily_desc.panel.height = UIK.pixels(34);
+        daily_btn := UIK.button("menu/phone_daily", "Daily Tasks", daily_desc);
+
+        board_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        board_desc.panel.width = UIK.flex(1);
+        board_desc.panel.height = UIK.pixels(34);
+        board_btn := UIK.button("menu/phone_leaderboard", "Leaderboard", board_desc);
+
+        chat_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        chat_desc.panel.width = UIK.flex(1);
+        chat_desc.panel.height = UIK.pixels(34);
+        chat_btn := UIK.button("menu/phone_chat", "City Chat", chat_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(daily_btn) {
+            player.menu_context = "daily";
+            Save.set_string(player, "last_phone", "daily");
+        }
+        if UIK.clicked(board_btn) {
+            player.menu_context = "leaderboard";
+            Save.set_string(player, "last_phone", "leaderboard");
+        }
+        if UIK.clicked(chat_btn) {
+            player.menu_context = "services";
+            Save.set_string(player, "last_phone", "chat");
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "settings" {
+        UIK.text("Player settings.", UIK.text_body());
+
+        music_label := "Music On";
+        if !player.music_enabled {
+            music_label = "Music Off";
+        }
+        music_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        music_desc.panel.width = UIK.flex(1);
+        music_desc.panel.height = UIK.pixels(34);
+        music_btn := UIK.button("menu/settings_music", music_label, music_desc);
+
+        home_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        home_desc.panel.width = UIK.flex(1);
+        home_desc.panel.height = UIK.pixels(34);
+        reset_home_btn := UIK.button("menu/settings_reset_home", "Reset Home", home_desc);
+
+        cash_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_YELLOW1);
+        cash_desc.panel.width = UIK.flex(1);
+        cash_desc.panel.height = UIK.pixels(34);
+        reset_cash_btn := UIK.button("menu/settings_reset_cash", "Give Daily Cash", cash_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(music_btn) {
+            toggle_music_setting(player);
+            Save.set_string(player, "last_setting", "music");
+        }
+        if UIK.clicked(reset_home_btn) {
+            set_player_home(player, player.entity.local_position, player.current_zone);
+            Save.set_string(player, "last_setting", "reset_home");
+        }
+        if UIK.clicked(reset_cash_btn) {
+            Economy.deposit_currency(player, "Cash", 10);
+            Save.set_string(player, "last_setting", "daily_cash");
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "skilltree" {
+        UIK.text("Spend cash and sparks on upgrades.", UIK.text_body());
+
+        drive_label := format_string("Drive Boost L%", {player.skill_drive_level});
+        drive_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_BLUE);
+        drive_desc.panel.width = UIK.flex(1);
+        drive_desc.panel.height = UIK.pixels(34);
+        drive_btn := UIK.button("menu/skill_drive", drive_label, drive_desc);
+
+        cash_label := format_string("Cash Boost L%", {player.skill_cash_level});
+        cash_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        cash_desc.panel.width = UIK.flex(1);
+        cash_desc.panel.height = UIK.pixels(34);
+        cash_btn := UIK.button("menu/skill_cash", cash_label, cash_desc);
+
+        back_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        back_desc.panel.width = UIK.flex(1);
+        back_desc.panel.height = UIK.pixels(34);
+        back_btn := UIK.button("menu/skill_back", "Back", back_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(drive_btn) {
+            if Economy.can_withdraw_currency(player, "Sparks", 5) {
+                Economy.withdraw_currency(player, "Sparks", 5);
+                unlock_drive_skill(player);
+                Save.set_string(player, "last_skill", "drive");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(cash_btn) {
+            if Economy.can_withdraw_currency(player, "Cash", 50) {
+                Economy.withdraw_currency(player, "Cash", 50);
+                unlock_cash_skill(player);
+                Save.set_string(player, "last_skill", "cash");
+                player.menu_context = "";
+            }
+        }
+        if UIK.clicked(back_btn) {
+            player.menu_context = "inventory";
+            Save.set_string(player, "last_phone", "skill_back");
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "daily" {
+        UIK.text("Complete one daily city task.", UIK.text_body());
+        UIK.text(format_string("Tasks done: %", {player.daily_tasks_done}), UIK.text_body());
+
+        claim_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREEN);
+        claim_desc.panel.width = UIK.flex(1);
+        claim_desc.panel.height = UIK.pixels(34);
+        claim_btn := UIK.button("menu/daily_claim", "Claim Task Reward", claim_desc);
+
+        back_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        back_desc.panel.width = UIK.flex(1);
+        back_desc.panel.height = UIK.pixels(34);
+        back_btn := UIK.button("menu/daily_back", "Back", back_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(claim_btn) {
+            claim_daily_reward(player);
+            player.menu_context = "";
+        }
+        if UIK.clicked(back_btn) {
+            player.menu_context = "phone";
+            Save.set_string(player, "last_phone", "daily_back");
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    if player.menu_context == "leaderboard" {
+        UIK.text("City stats board.", UIK.text_body());
+        UIK.text(format_string("Tasks: %", {Save.get_game_int("city_total_tasks", 0)}), UIK.text_body());
+        UIK.text(format_string("Cash earned: %", {Save.get_game_int("city_total_cash", 0)}), UIK.text_body());
+
+        back_desc := UIK.widget_desc_button_auto_default(.BUTTON_BASIC_GREY);
+        back_desc.panel.width = UIK.flex(1);
+        back_desc.panel.height = UIK.pixels(34);
+        back_btn := UIK.button("menu/leaderboard_back", "Back", back_desc);
+
+        UIK.panel_end();
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(back_btn) {
+            player.menu_context = "phone";
+            Save.set_string(player, "last_phone", "leaderboard_back");
+        }
+        if UIK.clicked(close_handle) { player.menu_context = ""; }
+        return;
+    }
+
+    UIK.text("Choose a city menu from the sidebars.", UIK.text_body());
+    UIK.panel_end();
+    UIK.panel_end();
+    UIK.end();
+    if UIK.clicked(close_handle) { player.menu_context = ""; }
+}

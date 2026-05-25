@@ -1,0 +1,44 @@
+Fear_Rift_Manager :: class : Component {
+    total_crystals: int;
+    collected_crystals: int;
+    initialized: bool;
+    round_complete: bool;
+
+    ao_start :: method() {
+        g_rift_manager = this;
+        total_crystals = 0;
+        collected_crystals = 0;
+        initialized = false;
+        round_complete = false;
+    }
+
+    ao_update :: method(dt: float) {
+        if !initialized {
+            total_crystals = 0;
+
+            for crystal: component_iterator(Fear_Crystal) {
+                if crystal == null {
+                    continue;
+                }
+                if crystal.collected {
+                    continue;
+                }
+                total_crystals += 1;
+            }
+
+            if total_crystals > 0 {
+                initialized = true;
+            }
+        }
+    }
+
+    crystal_collected :: method() {
+        collected_crystals += 1;
+        if collected_crystals > total_crystals {
+            collected_crystals = total_crystals;
+        }
+        if collected_crystals >= total_crystals {
+            round_complete = true;
+        }
+    }
+}

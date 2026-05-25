@@ -1,0 +1,59 @@
+Fear_Crystal :: class : Interactable {
+    collected: bool;
+    courage_reward: s64;
+
+    ao_start :: method() {
+        this.set_listener(this);
+        this.set_text("Cleanse");
+        this.required_hold_time = 0;
+        if courage_reward <= 0 {
+            courage_reward = 10;
+        }
+    }
+
+    can_use :: method(player: Player) -> bool {
+        if collected {
+            return false;
+        }
+        return true;
+    }
+
+    on_interact :: method(player: Player) {
+        if collected {
+            return;
+        }
+
+        collected = true;
+        Economy.deposit_currency(player, "Sparks", courage_reward);
+        spawn_reward_fx(entity.local_position);
+
+        if #alive(g_rift_manager) {
+            g_rift_manager.crystal_collected();
+        }
+
+        entity.destroy();
+    }
+
+    spawn_reward_fx :: method(position: v2) {
+        fx := Scene.create_entity();
+        fx.set_local_position(position);
+        fx.set_local_scale({0.9, 0.9});
+        fx.set_local_rotation(0);
+
+        spine := fx.add_component(Spine_Animator);
+        spine.set_skeleton(fearless_reward_coin);
+        spine.set_animation("pick_up", false, 0);
+        spine.layer = 4;
+        spine.depth_offset = -0.01;
+
+        burst := fx.add_component(Reward_FX);
+        burst.rise_speed = 1.4;
+        burst.lifetime = 0.8;
+
+        desc := SFX.default_sfx_desc();
+        desc.entity_to_follow = fx.id;
+        desc.loop = false;
+        desc.volume = 0.55;
+        SFX.play(fearless_pickup_sfx, desc);
+    }
+}

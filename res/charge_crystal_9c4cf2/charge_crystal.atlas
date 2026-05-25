@@ -1,0 +1,13 @@
+9c4cf2c6590f3c02.png
+	size: 1024, 1024
+	filter: Linear, Linear
+crystal_item
+	bounds: 6, 737, 187, 209
+	offsets: 5, 5, 193, 220
+	rotate: 90
+glow_FX
+	bounds: 221, 617, 309, 307
+	offsets: 62, 52, 433, 440
+radial_glow_FX
+	bounds: 536, 552, 388, 372
+	offsets: 23, 34, 433, 440

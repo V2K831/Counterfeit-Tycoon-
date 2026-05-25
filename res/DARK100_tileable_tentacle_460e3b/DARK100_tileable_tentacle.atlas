@@ -1,0 +1,175 @@
+460e3ba5979486f4.png
+	size: 652, 652
+	filter: Linear, Linear
+crewmate/hands/hand_L_angryfist
+	bounds: 6, 28, 73, 64
+	offsets: 1, 1, 75, 66
+crewmate/hands/hand_L_backhurt
+	bounds: 169, 187, 57, 80
+	offsets: 1, 1, 59, 82
+	rotate: 90
+crewmate/hands/hand_L_clutch
+	bounds: 241, 29, 72, 62
+	offsets: 1, 1, 74, 64
+	rotate: 90
+crewmate/hands/hand_L_fist
+	bounds: 86, 40, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate/hands/hand_L_flat
+	bounds: 596, 460, 100, 50
+	offsets: 1, 1, 102, 52
+	rotate: 90
+crewmate/hands/hand_L_grab_bucket
+	bounds: 350, 360, 92, 93
+	offsets: 1, 1, 94, 95
+	rotate: 90
+crewmate/hands/hand_L_heartattack
+	bounds: 6, 369, 87, 69
+	offsets: 1, 1, 89, 71
+crewmate/hands/hand_L_hip
+	bounds: 273, 445, 75, 71
+	offsets: 1, 1, 77, 73
+	rotate: 90
+crewmate/hands/hand_L_hold
+	bounds: 166, 29, 72, 69
+	offsets: 1, 1, 74, 71
+	rotate: 90
+crewmate/hands/hand_L_inair
+	bounds: 258, 193, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate/hands/hand_L_insane
+	bounds: 255, 114, 73, 76
+	offsets: 1, 1, 75, 78
+	rotate: 90
+crewmate/hands/hand_L_reachout
+	bounds: 170, 458, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate/hands/hand_L_shock
+	bounds: 271, 354, 85, 73
+	offsets: 1, 2, 87, 76
+	rotate: 90
+crewmate/hands/hand_L_throw
+	bounds: 6, 306, 87, 57
+	offsets: 1, 1, 89, 59
+crewmate/hands/hand_L_throwdown
+	bounds: 99, 267, 64, 79
+	offsets: 1, 1, 66, 81
+crewmate/hands/hand_L_wave
+	bounds: 449, 277, 86, 92
+	offsets: 1, 1, 88, 93
+	rotate: 90
+crewmate/hands/hand_R_fist
+	bounds: 375, 50, 69, 61
+	offsets: 1, 1, 71, 63
+	rotate: 90
+crewmate/hands/hand_R_fist_4
+	bounds: 169, 107, 74, 74
+	offsets: 1, 1, 76, 76
+crewmate/hands/hand_R_fist_angry
+	bounds: 559, 151, 68, 52
+	offsets: 1, 1, 70, 54
+crewmate/hands/hand_R_flat
+	bounds: 170, 399, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate/hands/hand_R_gun
+	bounds: 350, 286, 89, 68
+	offsets: 1, 1, 91, 70
+crewmate/hands/hand_R_hip
+	bounds: 95, 108, 68, 67
+	offsets: 1, 1, 70, 69
+crewmate/hands/hand_R_hold
+	bounds: 344, 125, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate/hands/hand_R_inair
+	bounds: 349, 206, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate/hands/hand_R_insane
+	bounds: 6, 98, 74, 72
+	offsets: 1, 1, 77, 74
+crewmate/hands/hand_R_point
+	bounds: 99, 352, 86, 65
+	offsets: 1, 1, 88, 67
+	rotate: 90
+crewmate/hands/hand_R_reach
+	bounds: 170, 315, 84, 78
+	offsets: 1, 1, 86, 80
+crewmate/hands/hand_R_reachout
+	bounds: 574, 367, 87, 72
+	offsets: 1, 1, 89, 74
+	rotate: 90
+crewmate/hands/hand_R_slap_down
+	bounds: 169, 250, 59, 83
+	offsets: 1, 1, 62, 86
+	rotate: 90
+crewmate/hands/hand_R_slap_up
+	bounds: 436, 203, 68, 79
+	offsets: 2, 1, 71, 80
+	rotate: 90
+crewmate/hands/hand_R_throw
+	bounds: 260, 274, 83, 74
+	offsets: 1, 1, 85, 76
+crewmate/hands/hand_R_walkingstick
+	bounds: 309, 36, 72, 60
+	offsets: 1, 1, 74, 62
+	rotate: 90
+crewmate/hands/hand_R_wave
+	bounds: 547, 209, 83, 87
+	offsets: 1, 1, 85, 89
+	rotate: 90
+crewmate/minion_skin/body_stand
+	bounds: 186, 526, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate/minion_skin/leg_L_stand_M
+	bounds: 442, 55, 57, 68
+	offsets: 39, 14, 135, 114
+crewmate/minion_skin/leg_R_stand_M
+	bounds: 6, 241, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate/minion_skin/pack
+	bounds: 492, 566, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate/shadow
+	bounds: 350, 613, 136, 33
+	offsets: 1, 1, 138, 35
+crewmate/stand/body_stand
+	bounds: 6, 444, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate/stand/hat_attach
+	bounds: 170, 563, 1, 1
+crewmate/stand/leg_L_stand_M
+	bounds: 496, 129, 57, 68
+	offsets: 39, 14, 135, 114
+crewmate/stand/leg_R_stand_M
+	bounds: 6, 176, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate/stand/pack
+	bounds: 350, 527, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate/visors/visor
+	bounds: 547, 298, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_strain
+	bounds: 463, 369, 102, 105
+	offsets: 1, 1, 104, 106
+	rotate: 90
+crewmate/visors/visor_weary
+	bounds: 350, 458, 107, 63
+	offsets: 1, 1, 109, 65
+crewmate/visors/visor_worry
+	bounds: 474, 477, 116, 83
+	offsets: 1, 1, 118, 87
+tentacle/tentacle_texture
+	bounds: 427, 129, 63, 68
+tentacle/tentacle_tip
+	bounds: 95, 181, 80, 68
+	rotate: 90
+tentacle/tentacle_wrap
+	bounds: 6, 570, 174, 76
+	offsets: 1, 1, 176, 78
