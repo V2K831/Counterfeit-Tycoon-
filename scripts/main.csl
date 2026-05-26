@@ -1,0 +1,125 @@
+import "core:ao"
+import "ui"
+
+COIN_CURRENCY_NAME :: "Counterfeit Cash";
+g_counterfeit_printer_level: s64;
+g_counterfeit_printer_payout_count: s64;
+
+draw_currency_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+    defer UIK.end();
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{10, 18, 10, 18};
+    bar.gap = 12;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    coin_icon := get_asset(Texture_Asset, "money_stack_1_de7cc8.png");
+    UIK.currency(coin_icon, Economy.get_balance(player, COIN_CURRENCY_NAME), UIK.text_body());
+    UIK.spacer(UIK.flex(0.5), UIK.pixels(1));
+    bonus_label := format_string("Bonus +%", {player.counterfeit_bonus});
+    UIK.text(bonus_label, UIK.text_body());
+    UIK.spacer(UIK.pixels(12), UIK.pixels(1));
+    printer_label := format_string("Printer x%", {player.printer_level});
+    UIK.text(printer_label, UIK.text_body());
+
+    UIK.panel_end();
+}
+
+// Game wide systems
+ao_before_scene_load :: proc() {
+    // Called before the scene is loaded (economy registration etc...)
+    coin_texture := get_asset(Texture_Asset, "money_stack_1_de7cc8.png");
+    Economy.register_currency(COIN_CURRENCY_NAME, coin_texture);
+}
+
+ao_start :: proc() {
+
+}
+
+ao_update :: proc(dt: float) {
+
+}
+
+ao_late_update :: proc(dt: float) {
+
+}
+
+// Per player state
+Player :: class : Player_Base {
+    counterfeit_bonus: s64;
+    printer_level: s64;
+    printer_timer: float;
+    printer_payout_count: s64;
+
+    ao_start :: method() {
+        // Basically on awake/join
+        Economy.delete_save_data(this);
+        current_cash := Economy.get_balance(this, COIN_CURRENCY_NAME);
+        if current_cash > 0 {
+            Economy.withdraw_currency(this, COIN_CURRENCY_NAME, current_cash);
+        }
+        counterfeit_bonus = 0;
+        printer_level = 0;
+        printer_timer = 0;
+        printer_payout_count = 0;
+    }
+
+    ao_update :: method(dt: float) {
+        // Every frame
+        if printer_level > 0 {
+            printer_timer += dt;
+            if printer_timer >= 4.0 {
+                printer_timer -= 4.0;
+                payout := printer_level * 5;
+                Economy.deposit_currency(this, COIN_CURRENCY_NAME, payout);
+                spawn_player_reward(this);
+                printer_payout_count += 1;
+            }
+        }
+
+        g_counterfeit_printer_level = printer_level;
+        g_counterfeit_printer_payout_count = printer_payout_count;
+    }
+
+    ao_late_update :: method(dt: float) {
+        // After physics runs, all UI must be rendered from here
+        if is_local_or_server() {
+            draw_currency_hud(this);
+        }
+    }
+
+    ao_end :: method() {
+        // On destroy
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        // Global ability callback for example don't allow use when dead
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        // Global interactable callback
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+        // Called on the client after applying a state sync from the server
+        // Use this to override things for the local player only like name colors or lighting for example
+    }
+}
+
+spawn_player_reward :: proc(player: Player) {
+    if !#alive(player.entity) {
+        return;
+    }
+
+    e := Scene.create_entity();
+    e.set_local_position(player.entity.world_position + v2{0, 1.1});
+
+    _animator := e.add_component(Spine_Animator);
+    _effect := e.add_component(Money_Reward_Effect);
+}

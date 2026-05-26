@@ -1,0 +1,51 @@
+Money_Reward_Effect :: class : Component {
+    animator: Spine_Animator;
+    spine_asset: Spine_Asset;
+    start_pos: v2;
+    end_pos: v2;
+    elapsed: float;
+    duration: float;
+
+    ao_start :: method() {
+        animator = entity.get_component(Spine_Animator);
+        if animator == null {
+            entity.destroy();
+            return;
+        }
+
+        spine_asset = get_asset(Spine_Asset, "money_7f4e46/money.spine");
+
+        animator.awaken();
+        animator.set_skeleton(spine_asset);
+        animator.set_animation("gain_money", false, 0);
+        animator.scale = v2{0.58, 0.58};
+        animator.color_multiplier = {1, 1, 1, 1};
+
+        start_pos = entity.local_position;
+        end_pos = start_pos + v2{0, 1.35};
+        elapsed = 0.0;
+        duration = 0.55;
+    }
+
+    ao_update :: method(dt: float) {
+        if animator == null {
+            entity.destroy();
+            return;
+        }
+
+        elapsed += dt;
+        t := clamp(elapsed / duration, 0, 1);
+        pos := v2{
+            lerp(start_pos.x, end_pos.x, t),
+            lerp(start_pos.y, end_pos.y, t),
+        };
+        entity.set_local_position(pos);
+        animator.color_multiplier = {1, 1, 1, 1 - t};
+
+        if elapsed >= duration {
+            entity.destroy();
+            return;
+        }
+    }
+}
+

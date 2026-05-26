@@ -1,0 +1,66 @@
+test_counterfeit_press_reward :: proc() {
+    Test.teleport({4.1, 0.3});
+    Test.wait_seconds(0.5);
+
+    Test.assert_balance("starts at zero", "Counterfeit Cash", 0);
+    Test.screenshot("before_press");
+
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+
+    Test.assert_balance("cash payout", "Counterfeit Cash", 25);
+    Test.screenshot("after_press");
+}
+
+test_counterfeit_upgrade_loop :: proc() {
+    Test.teleport({4.1, 0.3});
+    Test.wait_seconds(0.5);
+
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.assert_balance("cash before upgrade", "Counterfeit Cash", 50);
+
+    Test.teleport({-4.1, -0.3});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Register");
+    Test.wait_seconds(1.0);
+    Test.assert_balance("cash spent on upgrade", "Counterfeit Cash", 0);
+
+    Test.teleport({4.1, 0.3});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.assert_balance("bonus payout after upgrade", "Counterfeit Cash", 35);
+    Test.screenshot("after_upgrade");
+}
+
+test_counterfeit_printer_payout :: proc() {
+    Test.teleport({4.1, 0.3});
+    Test.wait_seconds(0.5);
+
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.interact_with("Register");
+    Test.wait_seconds(1.0);
+
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+    Test.interact_with("Press");
+    Test.wait_seconds(1.0);
+
+    Test.teleport({0, -2.8});
+    Test.wait_seconds(0.5);
+    Test.interact_with("NoticeSign");
+    Test.wait_seconds(0.5);
+    Test.assert_var_int("printer upgraded", "g_counterfeit_printer_level", 1);
+
+    Test.wait_seconds(4.5);
+    Test.assert_var_int("printer payout fired", "g_counterfeit_printer_payout_count", 1);
+    Test.screenshot("after_printer");
+}
