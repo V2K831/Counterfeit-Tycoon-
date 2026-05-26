@@ -1,0 +1,1239 @@
+980b781fd19f9ca3.png
+	size: 4096, 4096
+	filter: Linear, Linear
+VFX/Stunned/stunned_ring
+	bounds: 3345, 3165, 151, 36
+	offsets: 1, 1, 153, 38
+VFX/Stunned/stunned_star
+	bounds: 1026, 2154, 41, 38
+	offsets: 1, 1, 43, 40
+VFX/acid/acid splash/splash1
+	bounds: 2418, 2536, 232, 188
+	offsets: 1, 1, 234, 190
+VFX/acid/acid splash/splash2
+	bounds: 3655, 3459, 405, 261
+	offsets: 1, 1, 407, 263
+VFX/acid/acid splash/splash3
+	bounds: 1153, 3347, 467, 300
+	offsets: 1, 1, 469, 302
+VFX/acid/acid_dissolve/acid_dissolve_f1
+	bounds: 1623, 2490, 162, 120
+	offsets: 1, 1, 164, 122
+VFX/acid/acid_dissolve/acid_dissolve_f2
+	bounds: 1451, 2588, 166, 135
+	offsets: 1, 1, 168, 137
+VFX/acid/acid_dissolve/acid_dissolve_f3
+	bounds: 1097, 2672, 175, 157
+	offsets: 1, 1, 177, 159
+VFX/acid/acid_dissolve/acid_dissolve_f4
+	bounds: 6, 2304, 173, 178
+	offsets: 1, 1, 175, 179
+	rotate: 90
+VFX/acid/acid_dissolve/acid_dissolve_f5
+	bounds: 1312, 2826, 171, 163
+	offsets: 1, 1, 173, 165
+	rotate: 90
+VFX/acid/acid_dissolve/acid_dissolve_f6
+	bounds: 201, 2645, 189, 114
+	offsets: 1, 1, 191, 116
+VFX/acid/acid_dissolve/acid_dissolve_f7
+	bounds: 918, 3440, 226, 61
+	offsets: 1, 1, 228, 63
+VFX/acid/acid_dissolve/acid_dissolve_f8
+	bounds: 918, 3336, 224, 46
+	offsets: 1, 1, 226, 48
+VFX/acid/body_skel_liedown
+	bounds: 3879, 2114, 210, 163
+	offsets: 1, 1, 212, 165
+VFX/acid/skel_body
+	bounds: 729, 2149, 115, 135
+	offsets: 1, 1, 117, 137
+	rotate: 90
+VFX/acid/skel_head
+	bounds: 1418, 2198, 109, 105
+	offsets: 1, 1, 111, 107
+VFX/beartrap/shadow
+	bounds: 215, 3000, 136, 33
+	offsets: 1, 1, 138, 35
+	rotate: 90
+VFX/beartrap/spurt1
+	bounds: 1184, 1974, 77, 63
+	offsets: 1, 1, 79, 65
+VFX/beartrap/spurt2
+	bounds: 1419, 2395, 120, 80
+	offsets: 1, 1, 122, 82
+VFX/beartrap/spurt3
+	bounds: 1073, 2096, 105, 78
+	offsets: 1, 1, 107, 80
+VFX/beartrap/spurt4
+	bounds: 243, 1768, 55, 95
+	offsets: 1, 1, 57, 97
+	rotate: 90
+VFX/beartrap/spurt5
+	bounds: 1073, 2180, 54, 110
+	offsets: 1, 1, 56, 112
+	rotate: 90
+VFX/beartrap/trap_set
+	bounds: 3903, 2283, 201, 187
+	offsets: 1, 1, 203, 189
+	rotate: 90
+VFX/beartrap/trap_triggered
+	bounds: 913, 2748, 178, 148
+VFX/blood splat/bloot_splat1
+	bounds: 918, 3507, 229, 167
+	offsets: 1, 1, 231, 169
+VFX/blood splat/bloot_splat2
+	bounds: 1146, 3003, 329, 154
+	offsets: 1, 1, 331, 156
+VFX/blood splat/bloot_splat3
+	bounds: 1626, 3454, 464, 193
+	offsets: 1, 1, 466, 195
+VFX/blood splat/bloot_splat4
+	bounds: 3026, 3207, 517, 195
+	offsets: 1, 1, 519, 197
+VFX/blood splat/bloot_splat5
+	bounds: 2119, 3601, 536, 186
+	offsets: 1, 1, 538, 188
+VFX/blood_n_viscera/blood/blood_puddle
+	bounds: 2660, 3107, 354, 211
+	offsets: 1, 1, 356, 213
+VFX/blood_n_viscera/blood/circular_blood_spurt_1
+	bounds: 3344, 2320, 274, 251
+	offsets: 1, 1, 276, 253
+VFX/blood_n_viscera/blood/circular_blood_spurt_2
+	bounds: 2983, 2677, 306, 281
+	offsets: 1, 1, 308, 283
+VFX/blood_n_viscera/blood/circular_blood_spurt_3
+	bounds: 2660, 2809, 317, 292
+	offsets: 1, 1, 319, 294
+VFX/blood_n_viscera/blood/directional_blood_spurt_1
+	bounds: 459, 2596, 189, 163
+	offsets: 1, 1, 191, 165
+VFX/blood_n_viscera/blood/directional_blood_spurt_2
+	bounds: 459, 2765, 197, 157
+	offsets: 1, 1, 199, 159
+VFX/blood_n_viscera/blood/directional_blood_spurt_3
+	bounds: 254, 2874, 199, 153
+	offsets: 1, 1, 201, 155
+VFX/blood_n_viscera/blood/upwards_blood_spurt_1
+	bounds: 3624, 2298, 273, 200
+	offsets: 1, 1, 275, 202
+VFX/blood_n_viscera/blood/upwards_blood_spurt_2
+	bounds: 3345, 2948, 304, 210
+	offsets: 1, 1, 306, 212
+VFX/blood_n_viscera/blood/upwards_blood_spurt_3
+	bounds: 2095, 2680, 317, 213
+	offsets: 1, 1, 319, 215
+VFX/blood_n_viscera/particles/bone_piece_a
+	bounds: 892, 1849, 51, 63
+	offsets: 1, 1, 53, 65
+	rotate: 90
+VFX/blood_n_viscera/particles/bone_piece_c
+	bounds: 3295, 2903, 55, 44
+	offsets: 1, 1, 57, 46
+	rotate: 90
+VFX/blood_n_viscera/particles/brain_particle_a
+	bounds: 676, 1865, 66, 65
+	offsets: 1, 1, 68, 67
+VFX/blood_n_viscera/particles/viscera_particle_a
+	bounds: 1717, 2107, 85, 62
+	offsets: 1, 1, 87, 64
+VFX/blood_n_viscera/particles/viscera_particle_b
+	bounds: 2137, 2186, 50, 64
+	offsets: 1, 1, 52, 66
+VFX/blood_n_viscera/particles/visor_piece_a
+	bounds: 967, 1989, 53, 57
+	offsets: 1, 1, 55, 59
+VFX/blood_n_viscera/particles/visor_piece_b
+	bounds: 885, 1737, 54, 56
+	offsets: 1, 1, 56, 58
+	rotate: 90
+VFX/explode/cracked_floor
+	bounds: 6, 3680, 1143, 410
+	offsets: 1, 1, 1145, 412
+VFX/explosion/Ex_Orange
+	bounds: 3660, 3726, 364, 411
+	rotate: 90
+VFX/explosion/Ex_Red
+	bounds: 3028, 3408, 549, 621
+	offsets: 1, 1, 551, 623
+	rotate: 90
+VFX/explosion/Ex_Yellow
+	bounds: 3344, 2577, 251, 283
+	rotate: 90
+VFX/explosion/ExplosionResidue
+	bounds: 2661, 3324, 463, 359
+	offsets: 1, 1, 465, 361
+	rotate: 90
+VFX/explosion/Smoke1
+	bounds: 1808, 2081, 80, 82
+	offsets: 1, 1, 82, 84
+	rotate: 90
+VFX/explosion/UP_SmokeLine
+	bounds: 2119, 3793, 903, 297
+VFX/explosion/convert_smoke1
+	bounds: 1955, 2412, 132, 109
+	offsets: 1, 1, 134, 111
+VFX/explosion/convert_smoke2
+	bounds: 1993, 2047, 80, 74
+	offsets: 1, 1, 82, 76
+VFX/explosion/convert_smoke3
+	bounds: 1193, 2208, 111, 86
+	offsets: 1, 1, 113, 88
+VFX/fart/SmallFartCould_A
+	bounds: 1278, 1972, 83, 70
+	offsets: 1, 1, 85, 72
+VFX/fart/SmallFartCould_B
+	bounds: 967, 1929, 53, 54
+	offsets: 1, 1, 55, 56
+VFX/fart/fart0000
+	bounds: 1418, 2105, 88, 87
+	offsets: 1, 1, 90, 89
+VFX/fart/fart0001
+	bounds: 153, 1922, 129, 120
+	offsets: 1, 1, 131, 122
+VFX/fart/fart0002
+	bounds: 1797, 2666, 154, 146
+	offsets: 1, 1, 156, 148
+VFX/fire_burnup/ashes/ashes_1
+	bounds: 459, 2483, 173, 107
+	offsets: 1, 1, 175, 109
+VFX/fire_burnup/ashes/ashes_2
+	bounds: 1623, 2616, 163, 104
+	offsets: 1, 1, 165, 106
+VFX/fire_burnup/ashes/ashes_3
+	bounds: 884, 2147, 136, 121
+	offsets: 1, 1, 138, 123
+VFX/fire_burnup/ashes/ashes_4
+	bounds: 190, 2268, 118, 157
+	offsets: 1, 1, 120, 159
+	rotate: 90
+VFX/fire_burnup/ashes/ashes_5
+	bounds: 908, 2526, 108, 161
+	offsets: 1, 1, 110, 163
+	rotate: 90
+VFX/fire_burnup/ashes/ashes_6
+	bounds: 729, 3177, 112, 181
+	offsets: 1, 1, 114, 183
+	rotate: 90
+VFX/fire_burnup/crew_blasted1
+	bounds: 3859, 1786, 161, 221
+	offsets: 1, 1, 163, 223
+	rotate: 90
+VFX/fire_burnup/crew_blasted2
+	bounds: 3343, 2200, 114, 263
+	offsets: 1, 1, 116, 264
+	rotate: 90
+VFX/fire_burnup/crew_blasted3
+	bounds: 2929, 2364, 101, 270
+	offsets: 1, 1, 103, 271
+	rotate: 90
+VFX/fire_burnup/crew_blasted4
+	bounds: 2660, 2716, 87, 298
+	offsets: 1, 0, 89, 298
+	rotate: 90
+VFX/fire_burnup/crew_blasted5
+	bounds: 3345, 2890, 52, 286
+	offsets: 1, 1, 54, 288
+	rotate: 90
+VFX/fire_burnup/crew_burning1
+	bounds: 3181, 2007, 155, 199
+	offsets: 1, 1, 157, 201
+VFX/fire_burnup/crew_burning2
+	bounds: 3879, 1953, 155, 209
+	offsets: 1, 1, 157, 211
+	rotate: 90
+VFX/fire_burnup/fire1
+	bounds: 2955, 2471, 200, 277
+	offsets: 1, 1, 202, 279
+	rotate: 90
+VFX/fire_burnup/fire2
+	bounds: 2450, 2730, 204, 285
+	offsets: 1, 1, 206, 287
+VFX/fire_burnup/fire3
+	bounds: 2656, 2503, 207, 293
+	offsets: 1, 1, 209, 295
+	rotate: 90
+VFX/fire_burnup/fire4
+	bounds: 3655, 2894, 208, 287
+	offsets: 1, 1, 210, 289
+	rotate: 90
+VFX/frozen/crew_frozen
+	bounds: 2095, 2899, 349, 178
+	offsets: 1, 1, 351, 180
+VFX/frozen/crew_frozen_cracks
+	bounds: 1148, 3163, 349, 178
+	offsets: 1, 1, 351, 180
+VFX/frozen/crew_frozen_dust
+	bounds: 1625, 2818, 327, 247
+	offsets: 1, 1, 329, 249
+VFX/frozen/crew_frozen_shatter
+	bounds: 748, 1811, 64, 50
+	offsets: 1, 45, 292, 153
+VFX/frozen/crew_frozen_shatter2
+	bounds: 2193, 2166, 86, 72
+	offsets: 126, 80, 292, 153
+VFX/frozen/crew_frozen_shatter3
+	bounds: 674, 2858, 49, 76
+	offsets: 242, 30, 292, 153
+VFX/frozen/crew_frozen_shatter4
+	bounds: 391, 1900, 57, 47
+	offsets: 100, 1, 292, 153
+	rotate: 90
+VFX/generic/hit_spark_1
+	bounds: 317, 2094, 134, 112
+	offsets: 1, 1, 136, 114
+VFX/generic/hit_spark_2
+	bounds: 3920, 2490, 170, 165
+	offsets: 13, 16, 197, 198
+VFX/generic/swipe_trail_1
+	bounds: 6, 3018, 118, 203
+	rotate: 90
+VFX/hair_on_fire/hair_fire_1
+	bounds: 1481, 2928, 122, 138
+	offsets: 1, 1, 124, 140
+	rotate: 90
+VFX/hair_on_fire/hair_fire_2
+	bounds: 457, 2143, 126, 147
+	offsets: 1, 1, 128, 149
+	rotate: 90
+VFX/hair_on_fire/hair_fire_3
+	bounds: 165, 2138, 124, 146
+	offsets: 1, 1, 126, 148
+	rotate: 90
+VFX/hair_on_fire/hair_fire_4
+	bounds: 6, 2177, 121, 153
+	offsets: 1, 1, 123, 155
+	rotate: 90
+VFX/head pop/exploded_head1
+	bounds: 353, 2295, 98, 90
+	offsets: 1, 1, 100, 92
+VFX/head pop/exploded_head2
+	bounds: 3549, 3164, 78, 100
+	offsets: 1, 1, 80, 102
+	rotate: 90
+VFX/head pop/pop_vfx
+	bounds: 6, 1955, 141, 89
+	offsets: 1, 1, 143, 91
+VFX/losevote_angrycloud
+	bounds: 1848, 2320, 92, 81
+	offsets: 1, 1, 94, 83
+VFX/rubble/dirt_divot
+	bounds: 256, 3243, 243, 46
+	offsets: 1, 1, 245, 48
+VFX/rubble/rubble1
+	bounds: 1075, 2318, 116, 78
+	offsets: 1, 1, 118, 80
+VFX/rubble/rubble2
+	bounds: 1419, 2481, 101, 122
+	offsets: 1, 1, 103, 124
+	rotate: 90
+VFX/rubble/rubble3
+	bounds: 884, 2274, 139, 126
+	offsets: 1, 1, 141, 128
+VFX/shocked/electric_1
+	bounds: 3607, 1890, 213, 246
+	offsets: 1, 1, 215, 247
+	rotate: 90
+VFX/shocked/electric_2
+	bounds: 3633, 2504, 191, 281
+	offsets: 1, 1, 193, 283
+	rotate: 90
+VFX/shocked/electric_3
+	bounds: 2549, 3214, 267, 105
+	offsets: 1, 1, 269, 107
+	rotate: 90
+VFX/shocked/electrocute_1
+	bounds: 1626, 3071, 391, 377
+	offsets: 2, 42, 400, 460
+VFX/shocked/electrocute_2
+	bounds: 2096, 3266, 329, 447
+	offsets: 0, 33, 355, 500
+	rotate: 90
+VFX/shocked/electrocute_3
+	bounds: 3655, 3108, 345, 400
+	offsets: 12, 11, 357, 450
+	rotate: 90
+VFX/shocked/electrocute_crew
+	bounds: 2393, 2234, 192, 248
+	rotate: 90
+VFX/shocked/electrocute_crew_3
+	bounds: 3342, 1902, 192, 245
+	offsets: 0, 2, 192, 248
+	rotate: 90
+VFX/teleport/teleport_lines
+	bounds: 4066, 3372, 15, 206
+	offsets: 1, 0, 17, 206
+VFX/teleport/teleport_rings
+	bounds: 918, 3388, 226, 46
+	offsets: 1, 1, 228, 48
+VFX/vomit/eaten_spine
+	bounds: 2464, 3143, 117, 79
+	offsets: 1, 1, 119, 81
+	rotate: 90
+VFX/vomit/eaten_visor
+	bounds: 2292, 2366, 93, 48
+	offsets: 1, 1, 95, 50
+VFX/vomit/puddle
+	bounds: 214, 2765, 191, 50
+	offsets: 1, 1, 193, 52
+VFX/vomit/vomit stream 1
+	bounds: 1197, 2300, 112, 72
+	offsets: 1, 1, 114, 74
+VFX/vomit/vomit stream 2
+	bounds: 1075, 2240, 112, 72
+	offsets: 1, 1, 114, 74
+VFX/vomit/vomit stream 3
+	bounds: 1543, 2271, 112, 74
+	offsets: 1, 1, 114, 76
+	rotate: 90
+VFX/vomit/vomit stream_end1
+	bounds: 1606, 2104, 85, 58
+	offsets: 1, 1, 87, 60
+VFX/vomit/vomit stream_end2
+	bounds: 885, 1797, 58, 46
+	offsets: 1, 1, 60, 48
+VFX/water/bubbles
+	bounds: 2983, 3003, 44, 31
+	rotate: 90
+VFX/water/peak
+	bounds: 728, 2024, 119, 124
+	offsets: 1, 1, 121, 126
+	rotate: 90
+VFX/water/splash
+	bounds: 2096, 3083, 177, 362
+	offsets: 1, 1, 179, 363
+	rotate: 90
+VFX/water/spray_1
+	bounds: 3295, 2634, 133, 42
+	offsets: 1, 1, 135, 44
+	rotate: 90
+VFX/water/spray_2
+	bounds: 3205, 2397, 133, 41
+	offsets: 1, 1, 135, 43
+VFX/water/spray_3
+	bounds: 1029, 2272, 128, 40
+	offsets: 1, 1, 130, 42
+	rotate: 90
+VFX/water/sweat
+	bounds: 4061, 3326, 28, 40
+	offsets: 1, 1, 30, 41
+VFX/water/water_outline
+	bounds: 3637, 2820, 285, 68
+	offsets: 1, 1, 287, 70
+VFX/water/water_outline top
+	bounds: 3344, 2834, 285, 50
+	offsets: 1, 1, 287, 70
+VFX/water/water_shadow
+	bounds: 3342, 2100, 259, 94
+VFX/water/water_wake
+	bounds: 654, 2634, 116, 69
+	offsets: 1, 1, 118, 71
+	rotate: 90
+clon/Clone Sword/Clone Sword
+	bounds: 3028, 3963, 127, 626
+	rotate: 90
+clon/Clone Sword/Clone leader grabbing hands
+	bounds: 444, 1966, 123, 71
+clon/Clone Sword/clone hands
+	bounds: 593, 1974, 124, 73
+clon/Crewchsia Confetti/Crewchsia Confetti_a
+	bounds: 158, 2048, 84, 145
+	offsets: 1, 1, 86, 147
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_b
+	bounds: 1189, 2112, 90, 109
+	offsets: 1, 1, 92, 111
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_c
+	bounds: 457, 2043, 94, 130
+	offsets: 1, 1, 96, 132
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_d
+	bounds: 968, 2052, 52, 89
+	offsets: 1, 1, 54, 91
+clon/Crewchsia Confetti/Crewchsia Confetti_e
+	bounds: 1958, 3018, 47, 59
+	offsets: 1, 1, 49, 60
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_f
+	bounds: 3238, 2636, 35, 47
+	offsets: 1, 1, 37, 49
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_g
+	bounds: 411, 2764, 51, 42
+	offsets: 1, 1, 53, 44
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_h
+	bounds: 3295, 2773, 45, 43
+	offsets: 1, 1, 47, 45
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_i
+	bounds: 1026, 2110, 38, 38
+	offsets: 1, 1, 40, 40
+clon/Crewchsia Confetti/Crewchsia Confetti_j
+	bounds: 4061, 3290, 30, 28
+	offsets: 1, 1, 32, 30
+	rotate: 90
+clon/Crewchsia Confetti/Crewchsia Confetti_k
+	bounds: 748, 1867, 66, 63
+	offsets: 1, 1, 68, 65
+clon/Crown
+	bounds: 1261, 2464, 152, 140
+	offsets: 1, 1, 154, 142
+clon/Fairy wand/Fairy wand
+	bounds: 1093, 2559, 162, 107
+	offsets: 1, 1, 164, 109
+clon/Fairy wand/Wand hand
+	bounds: 723, 1936, 82, 102
+	offsets: 1, 1, 84, 104
+	rotate: 90
+clon/Legless Crewmate Head/Copy of body_stand_sliced_head
+	bounds: 2464, 3021, 116, 79
+	offsets: 1, 1, 118, 81
+	rotate: 90
+clon/ball_crewmate_frames/ball_crewmate_idle_1
+	bounds: 3948, 2815, 142, 132
+	offsets: 1, 1, 144, 134
+clon/ball_crewmate_frames/ball_crewmate_idle_2
+	bounds: 459, 2356, 157, 121
+	offsets: 1, 1, 159, 123
+clon/ball_crewmate_frames/ball_crewmate_idle_3
+	bounds: 913, 2640, 174, 102
+	offsets: 1, 1, 176, 104
+clon/ball_crewmate_frames/kick_squash_1
+	bounds: 1958, 2668, 130, 154
+	offsets: 1, 1, 132, 156
+clon/ball_crewmate_frames/kick_squash_2
+	bounds: 893, 2406, 114, 150
+	offsets: 1, 1, 116, 152
+	rotate: 90
+clon/ball_crewmate_frames/kick_squash_3
+	bounds: 3549, 3248, 100, 154
+	offsets: 1, 1, 102, 155
+clon/ball_crewmate_frames/wall_squash_1
+	bounds: 1278, 2610, 163, 109
+	offsets: 1, 1, 165, 111
+clon/ball_crewmate_frames/wall_squash_2
+	bounds: 1624, 2726, 167, 86
+	offsets: 1, 1, 169, 88
+clon/ball_crewmate_frames/wall_squash_3
+	bounds: 1278, 2725, 167, 95
+	offsets: 1, 1, 169, 97
+clon/ball_crewmate_frames/wall_squash_4
+	bounds: 253, 2821, 192, 47
+	offsets: 1, 1, 194, 49
+clon/bloody_trampelled_crewmate/body
+	bounds: 6, 2812, 200, 202
+	offsets: 1, 1, 202, 204
+	rotate: 90
+clon/bloody_trampelled_crewmate/hand_l
+	bounds: 1574, 1941, 77, 78
+	offsets: 1, 1, 79, 79
+	rotate: 90
+clon/bloody_trampelled_crewmate/hand_r
+	bounds: 1697, 2027, 81, 74
+	offsets: 1, 1, 83, 76
+clon/burst/burst_fx_1
+	bounds: 6, 3295, 906, 379
+	offsets: 1, 1, 908, 381
+clon/burst/burst_fx_2
+	bounds: 1155, 3653, 958, 437
+	offsets: 1, 1, 960, 439
+clon/dust/Bigger dust particle (1)
+	bounds: 1487, 1976, 81, 71
+	offsets: 1, 1, 83, 73
+clon/dust/Bigger dust particle (2)
+	bounds: 3633, 2701, 282, 113
+	offsets: 1, 1, 284, 115
+clon/dust/Bigger dust particle (3)
+	bounds: 505, 3128, 218, 161
+	offsets: 1, 1, 220, 163
+clon/dust/Bigger dust particle (4)
+	bounds: 2549, 3487, 108, 106
+	offsets: 1, 1, 110, 108
+	rotate: 90
+clon/dust/Bigger dust particle (5)
+	bounds: 1623, 2380, 121, 104
+	offsets: 1, 1, 123, 106
+clon/dust/Dust
+	bounds: 1128, 2835, 178, 162
+	offsets: 1, 1, 180, 164
+clon/dust/DustSmall
+	bounds: 967, 1858, 51, 65
+	offsets: 1, 1, 53, 66
+clon/dust/dust_cloudA
+	bounds: 729, 2972, 199, 179
+	offsets: 1, 1, 201, 181
+	rotate: 90
+clon/dust/dust_cloudB
+	bounds: 914, 2902, 177, 208
+	offsets: 1, 1, 179, 209
+	rotate: 90
+clon/dust/dust_cloudC
+	bounds: 309, 1963, 125, 129
+	offsets: 1, 1, 127, 131
+	rotate: 90
+clon/headless/body_stand
+	bounds: 1791, 2407, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+clon/headless/pack
+	bounds: 1232, 2378, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+clon/mute symbol
+	bounds: 610, 2160, 113, 94
+clon/sweat_drops/sweat_drops_1
+	bounds: 4066, 3584, 29, 19
+	offsets: 1, 1, 31, 21
+	rotate: 90
+clon/sweat_drops/sweat_drops_2
+	bounds: 4066, 3668, 29, 21
+	offsets: 1, 1, 31, 23
+	rotate: 90
+clon/sweat_drops/sweat_drops_3
+	bounds: 4066, 3619, 18, 21
+	offsets: 1, 1, 20, 23
+	rotate: 90
+clon/sweat_drops/sweat_drops_4
+	bounds: 4066, 3703, 23, 17
+	offsets: 1, 1, 25, 19
+clon/sweat_drops/sweat_drops_5
+	bounds: 4066, 3643, 21, 19
+	offsets: 1, 1, 23, 21
+crewmate/full pose/body_katana_bottom
+	bounds: 622, 2260, 143, 101
+	offsets: 1, 1, 145, 103
+	rotate: 90
+crewmate/full pose/body_katana_top
+	bounds: 3921, 2661, 148, 167
+	offsets: 1, 1, 150, 169
+	rotate: 90
+crewmate/full pose/body_katana_top_ground
+	bounds: 1481, 2729, 137, 109
+	offsets: 1, 1, 139, 111
+crewmate/full pose/crew_bottomhalf
+	bounds: 3948, 2953, 142, 149
+	offsets: 1, 1, 144, 151
+crewmate/full pose/crew_bottomhalf_floor
+	bounds: 3205, 2212, 179, 132
+	offsets: 1, 1, 181, 134
+	rotate: 90
+crewmate/full pose/crew_crushed
+	bounds: 2549, 3021, 187, 105
+	offsets: 1, 1, 189, 107
+	rotate: 90
+crewmate/full pose/crew_fallen
+	bounds: 918, 3085, 245, 222
+	offsets: 1, 1, 247, 224
+	rotate: 90
+crewmate/full pose/crew_poop_ball
+	bounds: 6, 2483, 186, 160
+	offsets: 1, 1, 188, 162
+crewmate/full pose/crew_poop_pile
+	bounds: 6, 2649, 189, 157
+	offsets: 1, 1, 191, 159
+crewmate/full pose/crewmate_exploded_bottom
+	bounds: 729, 2270, 149, 144
+	offsets: 1, 1, 151, 146
+crewmate/full pose/crewmate_exploded_fallen
+	bounds: 1792, 2533, 158, 127
+	offsets: 1, 1, 160, 129
+crewmate/full pose/flattened_crewmate
+	bounds: 2023, 3247, 201, 67
+	offsets: 1, 1, 203, 69
+	rotate: 90
+crewmate/full pose/head
+	bounds: 1958, 2828, 131, 180
+	offsets: 1, 1, 133, 182
+crewmate/full pose/torsohalf
+	bounds: 1957, 2527, 130, 135
+	offsets: 1, 1, 132, 137
+crewmate/hands/hand_L_angryfist
+	bounds: 1262, 1822, 73, 64
+	offsets: 1, 1, 75, 66
+crewmate_twochsia/hands/hand_L_angryfist
+	bounds: 1262, 1822, 73, 64
+	offsets: 1, 1, 75, 66
+crewmate/hands/hand_L_backhurt
+	bounds: 1356, 2378, 57, 80
+	offsets: 1, 1, 59, 82
+crewmate_twochsia/hands/hand_L_backhurt
+	bounds: 1356, 2378, 57, 80
+	offsets: 1, 1, 59, 82
+crewmate/hands/hand_L_clutch
+	bounds: 831, 1912, 72, 62
+	offsets: 1, 1, 74, 64
+crewmate_twochsia/hands/hand_L_clutch
+	bounds: 831, 1912, 72, 62
+	offsets: 1, 1, 74, 64
+crewmate/hands/hand_L_fist
+	bounds: 1182, 1828, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate_twochsia/hands/hand_L_fist
+	bounds: 1182, 1828, 74, 62
+	offsets: 1, 1, 76, 64
+crewmate/hands/hand_L_flat
+	bounds: 3238, 2509, 100, 50
+	offsets: 1, 1, 102, 52
+crewmate_twochsia/hands/hand_L_flat
+	bounds: 3238, 2509, 100, 50
+	offsets: 1, 1, 102, 52
+crewmate/hands/hand_L_grab_bucket
+	bounds: 2193, 2322, 92, 93
+	offsets: 1, 1, 94, 95
+	rotate: 90
+crewmate_twochsia/hands/hand_L_grab_bucket
+	bounds: 2193, 2322, 92, 93
+	offsets: 1, 1, 94, 95
+	rotate: 90
+crewmate/hands/hand_L_grip
+	bounds: 1784, 2007, 79, 68
+	offsets: 1, 1, 81, 70
+crewmate/hands/hand_L_gun
+	bounds: 2023, 3162, 79, 67
+	offsets: 1, 1, 81, 69
+	rotate: 90
+crewmate/hands/hand_L_heartattack
+	bounds: 2037, 2127, 87, 69
+	offsets: 1, 1, 89, 71
+crewmate_twochsia/hands/hand_L_heartattack
+	bounds: 2037, 2127, 87, 69
+	offsets: 1, 1, 89, 71
+crewmate/hands/hand_L_hip
+	bounds: 1026, 1859, 75, 71
+	offsets: 1, 1, 77, 73
+crewmate_twochsia/hands/hand_L_hip
+	bounds: 1026, 1859, 75, 71
+	offsets: 1, 1, 77, 73
+crewmate/hands/hand_L_hold
+	bounds: 1109, 2018, 72, 69
+	offsets: 1, 1, 74, 71
+	rotate: 90
+crewmate_twochsia/hands/hand_L_hold
+	bounds: 1109, 2018, 72, 69
+	offsets: 1, 1, 74, 71
+	rotate: 90
+crewmate/hands/hand_L_inair
+	bounds: 1367, 1944, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate_twochsia/hands/hand_L_inair
+	bounds: 1367, 1944, 80, 75
+	offsets: 1, 1, 82, 77
+crewmate/hands/hand_L_insane
+	bounds: 1026, 1936, 73, 76
+	offsets: 1, 1, 75, 78
+	rotate: 90
+crewmate_twochsia/hands/hand_L_insane
+	bounds: 1026, 1936, 73, 76
+	offsets: 1, 1, 75, 78
+	rotate: 90
+crewmate/hands/hand_L_point
+	bounds: 3238, 2444, 99, 59
+	offsets: 1, 1, 101, 61
+crewmate/hands/hand_L_reachout
+	bounds: 141, 1854, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate_twochsia/hands/hand_L_reachout
+	bounds: 141, 1854, 97, 62
+	offsets: 1, 1, 99, 64
+crewmate/hands/hand_L_shock
+	bounds: 368, 2391, 85, 74
+	offsets: 1, 1, 87, 76
+crewmate_twochsia/hands/hand_L_shock
+	bounds: 368, 2391, 85, 74
+	offsets: 1, 1, 87, 76
+crewmate/hands/hand_L_throw
+	bounds: 396, 2671, 87, 57
+	offsets: 1, 1, 89, 59
+	rotate: 90
+crewmate_twochsia/hands/hand_L_throw
+	bounds: 396, 2671, 87, 57
+	offsets: 1, 1, 89, 59
+	rotate: 90
+crewmate/hands/hand_L_throwdown
+	bounds: 1689, 1957, 64, 79
+	offsets: 1, 1, 66, 81
+	rotate: 90
+crewmate_twochsia/hands/hand_L_throwdown
+	bounds: 1689, 1957, 64, 79
+	offsets: 1, 1, 66, 81
+	rotate: 90
+crewmate/hands/hand_L_wave
+	bounds: 1750, 2315, 86, 92
+	offsets: 1, 1, 88, 93
+	rotate: 90
+crewmate_twochsia/hands/hand_L_wave
+	bounds: 1750, 2315, 86, 92
+	offsets: 1, 1, 88, 93
+	rotate: 90
+crewmate/hands/hand_R_fist
+	bounds: 1109, 1951, 69, 61
+	offsets: 1, 1, 71, 63
+crewmate_twochsia/hands/hand_R_fist
+	bounds: 1109, 1951, 69, 61
+	offsets: 1, 1, 71, 63
+crewmate/hands/hand_R_fist_4
+	bounds: 1265, 1892, 74, 74
+	offsets: 1, 1, 76, 76
+crewmate_twochsia/hands/hand_R_fist_4
+	bounds: 1265, 1892, 74, 74
+	offsets: 1, 1, 76, 76
+crewmate/hands/hand_R_fist_angry
+	bounds: 909, 1906, 68, 52
+	offsets: 1, 1, 70, 54
+	rotate: 90
+crewmate_twochsia/hands/hand_R_fist_angry
+	bounds: 909, 1906, 68, 52
+	offsets: 1, 1, 70, 54
+	rotate: 90
+crewmate/hands/hand_R_flat
+	bounds: 108, 1713, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate_twochsia/hands/hand_R_flat
+	bounds: 108, 1713, 95, 53
+	offsets: 1, 1, 97, 55
+crewmate/hands/hand_R_gun
+	bounds: 1623, 2237, 89, 68
+	offsets: 1, 1, 91, 70
+crewmate_twochsia/hands/hand_R_gun
+	bounds: 1623, 2237, 89, 68
+	offsets: 1, 1, 91, 70
+crewmate/hands/hand_R_hip
+	bounds: 2023, 3088, 68, 67
+	offsets: 1, 1, 70, 69
+	rotate: 90
+crewmate_twochsia/hands/hand_R_hip
+	bounds: 2023, 3088, 68, 67
+	offsets: 1, 1, 70, 69
+	rotate: 90
+crewmate/hands/hand_R_hold
+	bounds: 1026, 2015, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate_twochsia/hands/hand_R_hold
+	bounds: 1026, 2015, 75, 77
+	offsets: 1, 1, 77, 79
+	rotate: 90
+crewmate/hands/hand_R_hold_paper
+	bounds: 1026, 2198, 41, 68
+	offsets: 1, 2, 83, 71
+crewmate/hands/hand_R_inair
+	bounds: 1602, 2024, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate_twochsia/hands/hand_R_inair
+	bounds: 1602, 2024, 81, 74
+	offsets: 1, 1, 83, 76
+crewmate/hands/hand_R_insane
+	bounds: 1184, 1896, 75, 72
+	offsets: 1, 1, 77, 74
+crewmate_twochsia/hands/hand_R_insane
+	bounds: 1184, 1896, 75, 72
+	offsets: 1, 1, 77, 74
+crewmate/hands/hand_R_point
+	bounds: 1812, 2167, 86, 65
+	offsets: 1, 1, 88, 67
+crewmate_twochsia/hands/hand_R_point
+	bounds: 1812, 2167, 86, 65
+	offsets: 1, 1, 88, 67
+crewmate/hands/hand_R_point2
+	bounds: 1623, 2311, 92, 63
+	offsets: 1, 1, 94, 65
+crewmate/hands/hand_R_reach
+	bounds: 1533, 2187, 84, 78
+	offsets: 1, 1, 86, 80
+crewmate_twochsia/hands/hand_R_reach
+	bounds: 1533, 2187, 84, 78
+	offsets: 1, 1, 86, 80
+crewmate/hands/hand_R_reachout
+	bounds: 2193, 2244, 87, 72
+	offsets: 1, 1, 89, 74
+crewmate_twochsia/hands/hand_R_reachout
+	bounds: 2193, 2244, 87, 72
+	offsets: 1, 1, 89, 74
+crewmate/hands/hand_R_slap_down
+	bounds: 1512, 2053, 59, 84
+	offsets: 1, 1, 62, 86
+	rotate: 90
+crewmate_twochsia/hands/hand_R_slap_down
+	bounds: 1512, 2053, 59, 84
+	offsets: 1, 1, 62, 86
+	rotate: 90
+crewmate/hands/hand_R_slap_up
+	bounds: 1896, 2030, 69, 79
+	offsets: 1, 1, 71, 80
+	rotate: 90
+crewmate_twochsia/hands/hand_R_slap_up
+	bounds: 1896, 2030, 69, 79
+	offsets: 1, 1, 71, 80
+	rotate: 90
+crewmate/hands/hand_R_supportgun
+	bounds: 2130, 2104, 76, 57
+	offsets: 1, 1, 78, 59
+	rotate: 90
+crewmate/hands/hand_R_throw
+	bounds: 1398, 2025, 83, 74
+	offsets: 1, 1, 85, 76
+crewmate_twochsia/hands/hand_R_throw
+	bounds: 1398, 2025, 83, 74
+	offsets: 1, 1, 85, 76
+crewmate/hands/hand_R_walkingstick
+	bounds: 1024, 1793, 72, 60
+	offsets: 1, 1, 74, 62
+crewmate_twochsia/hands/hand_R_walkingstick
+	bounds: 1024, 1793, 72, 60
+	offsets: 1, 1, 74, 62
+crewmate/hands/hand_R_wave
+	bounds: 1944, 2170, 83, 87
+	offsets: 1, 1, 85, 89
+	rotate: 90
+crewmate_twochsia/hands/hand_R_wave
+	bounds: 1944, 2170, 83, 87
+	offsets: 1, 1, 85, 89
+	rotate: 90
+crewmate/mouths/KissyLips
+	bounds: 1023, 1737, 50, 56
+	offsets: 1, 1, 52, 58
+	rotate: 90
+crewmate/mouths/Tongue
+	bounds: 244, 1829, 97, 59
+	offsets: 1, 1, 99, 61
+crewmate/mouths/mouth_closed
+	bounds: 3295, 2824, 73, 43
+	rotate: 90
+crewmate_twochsia/mouths/mouth_closed
+	bounds: 3295, 2824, 73, 43
+	rotate: 90
+crewmate/mouths/mouth_open
+	bounds: 1181, 1774, 73, 48
+crewmate_twochsia/mouths/mouth_open
+	bounds: 1181, 1774, 73, 48
+crewmate/mouths/mouth_puff
+	bounds: 674, 3023, 99, 49
+	rotate: 90
+crewmate_twochsia/mouths/mouth_puff
+	bounds: 674, 3023, 99, 49
+	rotate: 90
+crewmate/mouths/mouth_vomit
+	bounds: 820, 1850, 66, 56
+crewmate_twochsia/mouths/mouth_vomit
+	bounds: 820, 1850, 66, 56
+crewmate/run/leg_L_run1
+	bounds: 396, 2584, 81, 57
+	offsets: 1, 1, 83, 59
+	rotate: 90
+crewmate_twochsia/run/leg_L_run1
+	bounds: 396, 2584, 81, 57
+	offsets: 1, 1, 83, 59
+	rotate: 90
+crewmate/run/leg_L_run2
+	bounds: 1547, 2487, 95, 70
+	offsets: 1, 1, 97, 72
+	rotate: 90
+crewmate_twochsia/run/leg_L_run2
+	bounds: 1547, 2487, 95, 70
+	offsets: 1, 1, 97, 72
+	rotate: 90
+crewmate/run/leg_L_run3
+	bounds: 961, 1790, 62, 56
+	offsets: 1, 1, 64, 58
+	rotate: 90
+crewmate_twochsia/run/leg_L_run3
+	bounds: 961, 1790, 62, 56
+	offsets: 1, 1, 64, 58
+	rotate: 90
+crewmate/run/leg_L_run4
+	bounds: 2079, 2057, 64, 45
+	offsets: 1, 1, 66, 47
+	rotate: 90
+crewmate_twochsia/run/leg_L_run4
+	bounds: 2079, 2057, 64, 45
+	offsets: 1, 1, 66, 47
+	rotate: 90
+crewmate/run/leg_R_run1
+	bounds: 1453, 1911, 78, 59
+	offsets: 1, 1, 80, 61
+crewmate_twochsia/run/leg_R_run1
+	bounds: 1453, 1911, 78, 59
+	offsets: 1, 1, 80, 61
+crewmate/run/leg_R_run2
+	bounds: 2137, 2256, 78, 50
+	offsets: 1, 1, 80, 52
+	rotate: 90
+crewmate_twochsia/run/leg_R_run2
+	bounds: 2137, 2256, 78, 50
+	offsets: 1, 1, 80, 52
+	rotate: 90
+crewmate/run/leg_R_run3
+	bounds: 1345, 1884, 74, 54
+	offsets: 1, 1, 76, 56
+crewmate_twochsia/run/leg_R_run3
+	bounds: 1345, 1884, 74, 54
+	offsets: 1, 1, 76, 56
+crewmate/run/leg_R_run4
+	bounds: 818, 1790, 54, 61
+	offsets: 1, 1, 56, 62
+	rotate: 90
+crewmate_twochsia/run/leg_R_run4
+	bounds: 818, 1790, 54, 61
+	offsets: 1, 1, 56, 62
+	rotate: 90
+crewmate/search/body
+	bounds: 1503, 3185, 116, 156
+	offsets: 1, 1, 118, 158
+crewmate/search/pack
+	bounds: 858, 1980, 81, 103
+	offsets: 1, 1, 83, 105
+	rotate: 90
+crewmate/shadow
+	bounds: 214, 2858, 136, 33
+	offsets: 1, 1, 138, 35
+	rotate: 90
+crewmate/stand/body_stand
+	bounds: 729, 2420, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate_twochsia/stand/body_stand
+	bounds: 729, 2420, 120, 158
+	offsets: 82, 72, 284, 301
+	rotate: 90
+crewmate/stand/hat_attach
+	bounds: 4077, 4089, 1, 1
+crewmate/stand/leg_L_stand_M
+	bounds: 1107, 1811, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+crewmate_twochsia/stand/leg_L_stand_M
+	bounds: 1107, 1811, 57, 68
+	offsets: 39, 14, 135, 114
+	rotate: 90
+crewmate/stand/leg_R_stand_M
+	bounds: 1904, 2105, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate_twochsia/stand/leg_R_stand_M
+	bounds: 1904, 2105, 59, 83
+	offsets: 49, 28, 157, 144
+	rotate: 90
+crewmate/stand/pack
+	bounds: 1419, 2309, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate_twochsia/stand/pack
+	bounds: 1419, 2309, 80, 118
+	offsets: 62, 34, 197, 191
+	rotate: 90
+crewmate/visors/visor
+	bounds: 1304, 2048, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_angry2
+	bounds: 288, 1894, 97, 63
+	offsets: 1, 1, 99, 65
+crewmate_twochsia/visors/visor_angry2
+	bounds: 288, 1894, 97, 63
+	offsets: 1, 1, 99, 65
+crewmate/visors/visor_angry3
+	bounds: 141, 1772, 96, 76
+	offsets: 1, 1, 98, 78
+crewmate_twochsia/visors/visor_angry3
+	bounds: 141, 1772, 96, 76
+	offsets: 1, 1, 98, 78
+crewmate/visors/visor_begging_1
+	bounds: 198, 2480, 159, 186
+	offsets: 72, 0, 231, 186
+	rotate: 90
+crewmate/visors/visor_begging_2
+	bounds: 729, 2546, 146, 173
+	offsets: 75, 0, 221, 173
+	rotate: 90
+crewmate/visors/visor_broken2
+	bounds: 1184, 2043, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_closed
+	bounds: 1718, 2175, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate_twochsia/visors/visor_closed
+	bounds: 1718, 2175, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_cold
+	bounds: 391, 1805, 89, 46
+	offsets: 1, 1, 91, 48
+	rotate: 90
+crewmate/visors/visor_constipated
+	bounds: 1315, 2228, 97, 76
+	offsets: 1, 1, 99, 78
+crewmate/visors/visor_cracked
+	bounds: 1623, 2168, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_cracked2
+	bounds: 2286, 2208, 87, 59
+	offsets: 1, 1, 89, 61
+crewmate/visors/visor_cry
+	bounds: 6, 1760, 96, 72
+	offsets: 1, 1, 98, 74
+crewmate/visors/visor_destroyed
+	bounds: 1512, 2118, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_disgust
+	bounds: 1955, 2348, 94, 58
+	offsets: 1, 1, 96, 60
+crewmate/visors/visor_drained
+	bounds: 858, 2067, 104, 74
+	offsets: 1, 1, 106, 76
+crewmate/visors/visor_eyelid
+	bounds: 3238, 2565, 100, 63
+	offsets: 1, 1, 102, 65
+crewmate_twochsia/visors/visor_eyelid
+	bounds: 3238, 2565, 100, 63
+	offsets: 1, 1, 102, 65
+crewmate/visors/visor_flinch
+	bounds: 6, 1678, 94, 76
+	offsets: 1, 1, 96, 78
+crewmate_twochsia/visors/visor_flinch
+	bounds: 6, 1678, 94, 76
+	offsets: 1, 1, 96, 78
+crewmate/visors/visor_happy
+	bounds: 662, 2756, 96, 61
+	offsets: 1, 1, 98, 63
+	rotate: 90
+crewmate/visors/visor_joke
+	bounds: 1547, 2389, 92, 70
+	offsets: 1, 1, 94, 72
+	rotate: 90
+crewmate/visors/visor_joke2
+	bounds: 1848, 2238, 90, 76
+	offsets: 1, 1, 92, 78
+crewmate/visors/visor_sad
+	bounds: 2093, 2340, 94, 74
+	offsets: 1, 1, 96, 76
+crewmate/visors/visor_sad2
+	bounds: 654, 2531, 97, 69
+	offsets: 1, 1, 99, 71
+	rotate: 90
+crewmate/visors/visor_sad2_blink1
+	bounds: 573, 1899, 97, 69
+	offsets: 1, 1, 99, 71
+crewmate/visors/visor_sad2_blink2
+	bounds: 444, 1891, 97, 69
+	offsets: 1, 1, 99, 71
+crewmate/visors/visor_scared
+	bounds: 1503, 3056, 123, 116
+	offsets: 1, 1, 125, 118
+	rotate: 90
+crewmate/visors/visor_squint
+	bounds: 1946, 2259, 91, 83
+	offsets: 1, 1, 93, 85
+crewmate/visors/visor_squint2
+	bounds: 1315, 2310, 98, 62
+	offsets: 1, 1, 100, 64
+crewmate/visors/visor_squint3
+	bounds: 1721, 2244, 90, 65
+	offsets: 1, 1, 92, 67
+crewmate_twochsia/visors/visor_squint3
+	bounds: 1721, 2244, 90, 65
+	offsets: 1, 1, 92, 67
+crewmate/visors/visor_squinting
+	bounds: 2043, 2271, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_squinting_blink
+	bounds: 2043, 2202, 88, 63
+	offsets: 1, 1, 90, 65
+crewmate/visors/visor_strain
+	bounds: 1310, 2117, 102, 105
+	offsets: 1, 1, 104, 106
+crewmate_twochsia/visors/visor_strain
+	bounds: 1310, 2117, 102, 105
+	offsets: 1, 1, 104, 106
+crewmate/visors/visor_weary
+	bounds: 390, 2471, 107, 63
+	offsets: 1, 1, 109, 65
+	rotate: 90
+crewmate/visors/visor_worry
+	bounds: 638, 2409, 116, 85
+	offsets: 1, 1, 118, 87
+	rotate: 90
+photocopier/body
+	bounds: 2094, 2420, 254, 293
+	offsets: 1, 1, 256, 295
+	rotate: 90
+photocopier/glass
+	bounds: 729, 2698, 178, 71
+	offsets: 1, 1, 180, 73
+photocopier/lid_closed
+	bounds: 6, 3142, 244, 147
+photocopier/lid_open
+	bounds: 729, 2775, 191, 178
+	offsets: 1, 1, 194, 180
+	rotate: 90
+photocopier/light
+	bounds: 674, 2940, 77, 49
+	offsets: 1, 1, 79, 51
+	rotate: 90
+photocopier/paper
+	bounds: 6, 1838, 111, 129
+	rotate: 90
+photocopier/paper_copy
+	bounds: 469, 2928, 199, 194
+	offsets: 1, 1, 201, 196
+photocopier/paper_tray
+	bounds: 610, 2053, 112, 101
+	offsets: 1, 1, 114, 103
+photocopier/scanner_back
+	bounds: 190, 2392, 172, 82
+	offsets: 1, 1, 174, 84
+projectiles/grenade
+	bounds: 2292, 2273, 87, 92
+	offsets: 1, 1, 89, 94
+	rotate: 90
+props/flame
+	bounds: 2983, 3053, 31, 48
+	offsets: 1, 1, 33, 49
+props/lighter
+	bounds: 353, 2212, 98, 77
+	offsets: 1, 1, 100, 79
+props/voting_sign
+	bounds: 2647, 2185, 183, 261
+	offsets: 1, 1, 185, 263
+	rotate: 90
+props/voting_sign_2
+	bounds: 3612, 2109, 183, 261
+	offsets: 1, 1, 185, 263
+	rotate: 90
+props/voting_sign_hand_1
+	bounds: 2023, 3014, 66, 68
+	offsets: 1, 1, 68, 70
+props/voting_sign_hand_2
+	bounds: 1108, 1874, 68, 71
+	offsets: 1, 1, 70, 72
+props/voting_sign_pass
+	bounds: 2914, 2175, 183, 261
+	offsets: 1, 1, 185, 263
+	rotate: 90
+search/items/item1
+	bounds: 1102, 1747, 72, 58
+	offsets: 1, 1, 74, 60
+search/shine_finditem
+	bounds: 1075, 2402, 151, 151
+weapons/assault_rifle
+	bounds: 2651, 2374, 272, 123
+	offsets: 1, 1, 274, 125
+weapons/flashlight
+	bounds: 1481, 2844, 138, 78
+	offsets: 1, 1, 140, 80
+weapons/flashlight_glow
+	bounds: 256, 3033, 204, 207
+	offsets: 1, 1, 206, 209
+	rotate: 90
+weapons/muzzle_flash_2
+	bounds: 457, 2275, 75, 148
+	rotate: 90
+weapons/pistol
+	bounds: 6, 2050, 146, 121
+	offsets: 1, 1, 148, 123
+weapons/swipe
+	bounds: 3020, 2964, 319, 237
+weapons/sword
+	bounds: 2393, 2432, 98, 252
+	offsets: 1, 1, 100, 254
+	rotate: 90

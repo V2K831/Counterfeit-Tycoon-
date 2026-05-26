@@ -1,0 +1,110 @@
+5b7382b6aeaea943.png
+	size: 3928, 1428
+	filter: Linear, Linear
+houses/debris/brick1
+	bounds: 2707, 8, 95, 83
+	offsets: 1, 1, 97, 85
+houses/debris/brick2
+	bounds: 3798, 439, 88, 82
+	offsets: 1, 1, 90, 84
+	rotate: 90
+houses/debris/dust1
+	bounds: 3326, 45, 182, 222
+	offsets: 1, 1, 184, 224
+	rotate: 90
+houses/debris/dust2
+	bounds: 823, 78, 122, 131
+	offsets: 1, 1, 124, 133
+houses/debris/dust3
+	bounds: 3730, 627, 113, 98
+	offsets: 1, 1, 115, 100
+	rotate: 90
+houses/debris/roof_tile
+	bounds: 3730, 529, 114, 96
+	offsets: 1, 1, 116, 98
+houses/debris/wood1
+	bounds: 823, 211, 133, 126
+	offsets: 1, 1, 135, 128
+	rotate: 90
+houses/debris/wood2
+	bounds: 2707, 93, 99, 144
+	offsets: 1, 1, 101, 146
+houses/destruction/beam_piece1
+	bounds: 2707, 348, 150, 228
+	offsets: 1, 1, 152, 230
+houses/destruction/beam_piece2
+	bounds: 3730, 742, 176, 270
+	offsets: 1, 1, 178, 272
+houses/destruction/brick_piece
+	bounds: 3830, 631, 109, 73
+	offsets: 1, 1, 111, 75
+	rotate: 90
+houses/destruction/dirt1
+	bounds: 3730, 1014, 194, 189
+	offsets: 1, 1, 196, 191
+	rotate: 90
+houses/destruction/dirt2
+	bounds: 823, 2, 103, 74
+	offsets: 1, 1, 105, 76
+houses/destruction/dust_cloud1
+	bounds: 2859, 23, 465, 453
+	offsets: 1, 1, 467, 455
+houses/destruction/dust_cloud2
+	bounds: 3326, 229, 251, 247
+	offsets: 1, 1, 253, 249
+houses/destruction/dust_cloud3
+	bounds: 3579, 254, 222, 217
+	offsets: 1, 1, 224, 219
+	rotate: 90
+houses/destruction/roof_piece1
+	bounds: 2707, 239, 107, 105
+	offsets: 1, 1, 109, 107
+	rotate: 90
+houses/destruction/roof_piece2
+	bounds: 3798, 321, 116, 64
+	offsets: 1, 1, 118, 66
+	rotate: 90
+houses/destruction/wood_piece1
+	bounds: 3730, 1210, 195, 213
+	offsets: 1, 1, 197, 215
+houses/destruction/wood_piece2
+	bounds: 3579, 39, 313, 213
+	offsets: 1, 1, 315, 215
+houses/house_levels/destroyed
+	bounds: 1815, 52, 890, 524
+	offsets: 1, 1, 892, 526
+houses/house_levels/level0
+	bounds: 2, 24, 819, 532
+	offsets: 1, 1, 821, 534
+houses/house_levels/level1
+	bounds: 968, 6, 845, 570
+	offsets: 1, 1, 847, 572
+houses/house_levels/level2
+	bounds: 968, 578, 845, 962
+	offsets: 1, 1, 847, 964
+	rotate: 90
+houses/house_levels/level3
+	bounds: 2883, 478, 845, 945
+	offsets: 1, 1, 847, 947
+houses/house_levels/level4
+	bounds: 1932, 578, 845, 949
+	offsets: 1, 1, 847, 951
+	rotate: 90
+houses/house_levels/level5
+	bounds: 2, 558, 865, 964
+	offsets: 1, 1, 867, 965
+	rotate: 90
+houses/sold_label
+	bounds: 823, 346, 210, 135
+	rotate: 90
+vfx_sparkles/dream_sparkle1
+	bounds: 3846, 561, 68, 67
+	offsets: 1, 2, 70, 70
+	rotate: 90
+vfx_sparkles/dream_sparkle2
+	bounds: 2804, 39, 52, 51
+	offsets: 1, 2, 54, 54
+	rotate: 90
+vfx_sparkles/dream_sparkle3
+	bounds: 928, 49, 27, 27
+	offsets: 1, 1, 29, 29

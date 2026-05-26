@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Counterfeit Tycoon 2"
+            id: "69f2e0ede65a8055a364b712"
+        }
+    ]
+}

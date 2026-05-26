@@ -1,0 +1,20 @@
+test_counterfeit_plots_exist :: proc() {
+    Test.assert_entity_count("twelve counterfeit plot components", "Counterfeit_Plot", 12);
+    Test.assert_entity_exists("first plot exists", "Plot_01");
+    Test.assert_entity_exists("last plot exists", "Plot_12");
+    Test.assert_save_int("saved plot assigned", "counterfeit_plot_index", 1);
+    Test.screenshot("counterfeit_plot_grid");
+}
+
+test_counterfeit_plot_income_and_collect :: proc() {
+    Test.teleport({-5.4, 2.4});
+    Test.wait_seconds(1.0);
+    Test.interact_with("Plot_01");
+    Test.wait_seconds(0.5);
+    Test.wait_seconds(2.0);
+    Test.assert_component_float("plot cash accumulates", "Plot_01", "Counterfeit_Plot.stored_cash", 27.0, 5.0);
+    Test.interact_with("Plot_01");
+    Test.wait_seconds(0.75);
+    Test.assert_component_float("plot cash resets after collect", "Plot_01", "Counterfeit_Plot.stored_cash", 0.0, 0.3);
+    Test.assert_save_int("plot index remains saved", "counterfeit_plot_index", 1);
+}

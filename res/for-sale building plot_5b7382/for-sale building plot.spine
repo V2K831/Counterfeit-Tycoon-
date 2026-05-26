@@ -1,0 +1,1270 @@
+{
+"skeleton": { "hash": "1WnkoHsAKGQ", "spine": "4.0.49", "x": -436.62, "y": -207.55, "width": 821, "height": 534 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "base", "parent": "root", "y": -85 },
+	{ "name": "debris", "parent": "root" },
+	{ "name": "roof_tile", "parent": "debris", "x": -222.1, "y": 320.05 },
+	{ "name": "wood2", "parent": "debris", "x": -59.48, "y": 237.73 },
+	{ "name": "wood1", "parent": "debris", "x": 2.51, "y": 337.33 },
+	{ "name": "brick1", "parent": "debris", "x": -264.78, "y": 178.78 },
+	{ "name": "brick2", "parent": "debris", "x": -167.21, "y": 152.36 },
+	{ "name": "dust1", "parent": "debris", "x": -223.82, "y": -26.76 },
+	{ "name": "dust2", "parent": "debris", "x": 4.57, "y": 39.28 },
+	{ "name": "dust3", "parent": "debris", "x": -22.03, "y": -123.07 },
+	{ "name": "destruction", "parent": "root" },
+	{ "name": "dust_cloud1", "parent": "destruction", "x": -210.74, "y": 17.78 },
+	{ "name": "dust_cloud2", "parent": "destruction", "x": -46.98, "y": 382.05 },
+	{ "name": "dust_cloud3", "parent": "destruction", "x": -441.33, "y": -239.55 },
+	{ "name": "brick_piece", "parent": "destruction", "x": 82.65, "y": -245.7 },
+	{ "name": "roof_piece1", "parent": "destruction", "x": 321.87, "y": -351.15 },
+	{ "name": "roof_piece2", "parent": "destruction", "x": 466.67, "y": -354.3 },
+	{ "name": "wood_piece2", "parent": "destruction", "x": 260.49, "y": -182.75 },
+	{ "name": "wood_piece1", "parent": "destruction", "x": 227.44, "y": 23.43 },
+	{ "name": "beam_piece2", "parent": "destruction", "x": 476.11, "y": -99.33 },
+	{ "name": "beam_piece1", "parent": "destruction", "x": 229.01, "y": 273.67 },
+	{ "name": "dirt1", "parent": "destruction", "x": 421.02, "y": 204.42 },
+	{ "name": "dirt2", "parent": "destruction", "x": 490.27, "y": 363.38 },
+	{ "name": "sparkles", "parent": "root", "y": -664.45 },
+	{ "name": "dream_sparkle1", "parent": "sparkles", "x": 48.34, "y": 22.91 },
+	{ "name": "dream_sparkle2", "parent": "sparkles", "x": -27.35, "y": 86.16 },
+	{ "name": "dream_sparkle3", "parent": "sparkles", "x": 2.02, "y": 131.71 },
+	{ "name": "dream_sparkle4", "parent": "sparkles", "x": -48.66, "y": 16.73 },
+	{ "name": "dream_sparkle5", "parent": "sparkles", "x": 43.1, "y": 90.67 },
+	{ "name": "dream_sparkle6", "parent": "sparkles", "x": -89.14, "y": 132.45 },
+	{ "name": "dream_sparkle7", "parent": "sparkles", "x": 107.07, "y": 119.59 },
+	{ "name": "dream_sparkle8", "parent": "sparkles", "x": -27.35, "y": 86.16 },
+	{ "name": "dream_sparkle9", "parent": "sparkles", "x": -27.35, "y": 86.16 }
+],
+"slots": [
+	{ "name": "house_level", "bone": "base", "attachment": "house_level" },
+	{ "name": "wood1", "bone": "wood1" },
+	{ "name": "wood2", "bone": "wood2" },
+	{ "name": "brick1", "bone": "brick1" },
+	{ "name": "brick2", "bone": "brick2" },
+	{ "name": "roof_tile", "bone": "roof_tile" },
+	{ "name": "dust1", "bone": "dust1" },
+	{ "name": "dust2", "bone": "dust2" },
+	{ "name": "dust3", "bone": "dust3" },
+	{ "name": "wood_piece1", "bone": "wood_piece1" },
+	{ "name": "wood_piece2", "bone": "wood_piece2" },
+	{ "name": "beam_piece1", "bone": "beam_piece1" },
+	{ "name": "beam_piece2", "bone": "beam_piece2" },
+	{ "name": "brick_piece", "bone": "brick_piece" },
+	{ "name": "roof_piece1", "bone": "roof_piece1" },
+	{ "name": "roof_piece2", "bone": "roof_piece2" },
+	{ "name": "dirt1", "bone": "dirt1" },
+	{ "name": "dirt2", "bone": "dirt2" },
+	{ "name": "dust_cloud1", "bone": "dust_cloud1" },
+	{ "name": "dust_cloud2", "bone": "dust_cloud2" },
+	{ "name": "dust_cloud3", "bone": "dust_cloud3" },
+	{ "name": "dream_sparkle1", "bone": "dream_sparkle1" },
+	{ "name": "dream_sparkle4", "bone": "dream_sparkle4" },
+	{ "name": "dream_sparkle2", "bone": "dream_sparkle2" },
+	{ "name": "dream_sparkle8", "bone": "dream_sparkle8" },
+	{ "name": "dream_sparkle9", "bone": "dream_sparkle9" },
+	{ "name": "dream_sparkle5", "bone": "dream_sparkle5" },
+	{ "name": "dream_sparkle3", "bone": "dream_sparkle3" },
+	{ "name": "dream_sparkle6", "bone": "dream_sparkle6" },
+	{ "name": "dream_sparkle7", "bone": "dream_sparkle7" },
+	{ "name": "sold_label", "bone": "base", "attachment": "sold_label" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"beam_piece1": {
+				"houses/destruction/beam_piece1": { "x": 5.36, "y": 5.28, "width": 152, "height": 230 }
+			},
+			"beam_piece2": {
+				"houses/destruction/beam_piece2": { "x": -5.73, "y": 0.29, "width": 178, "height": 272 }
+			},
+			"brick1": {
+				"houses/debris/brick1": { "x": -1.34, "y": -3.33, "width": 97, "height": 85 }
+			},
+			"brick2": {
+				"houses/debris/brick2": { "x": -0.41, "y": -4.9, "width": 90, "height": 84 }
+			},
+			"brick_piece": {
+				"houses/destruction/brick_piece": { "x": 5.23, "y": -0.85, "width": 111, "height": 75 }
+			},
+			"dirt1": {
+				"houses/destruction/dirt1": { "x": 7.35, "y": -5.47, "width": 196, "height": 191 }
+			},
+			"dirt2": {
+				"houses/destruction/dirt2": { "x": 8.1, "y": -1.93, "width": 105, "height": 76 }
+			},
+			"dream_sparkle1": {
+				"vfx_sparkles/dream_sparkle1": { "x": -0.03, "y": -1.52, "width": 70, "height": 70 }
+			},
+			"dream_sparkle2": {
+				"vfx_sparkles/dream_sparkle2": { "x": -0.3, "y": -0.62, "width": 54, "height": 54 }
+			},
+			"dream_sparkle3": {
+				"vfx_sparkles/dream_sparkle3": { "x": 0.15, "y": 0.64, "width": 29, "height": 29 }
+			},
+			"dream_sparkle4": {
+				"vfx_sparkles/dream_sparkle1": { "x": -0.03, "y": -1.52, "width": 70, "height": 70 }
+			},
+			"dream_sparkle5": {
+				"vfx_sparkles/dream_sparkle2": { "x": -0.3, "y": -0.62, "width": 54, "height": 54 }
+			},
+			"dream_sparkle6": {
+				"vfx_sparkles/dream_sparkle3": { "x": 0.15, "y": 0.64, "width": 29, "height": 29 }
+			},
+			"dream_sparkle7": {
+				"vfx_sparkles/dream_sparkle3": { "x": 0.15, "y": 0.64, "width": 29, "height": 29 }
+			},
+			"dream_sparkle8": {
+				"vfx_sparkles/dream_sparkle2": { "x": -0.3, "y": -0.62, "width": 54, "height": 54 }
+			},
+			"dream_sparkle9": {
+				"vfx_sparkles/dream_sparkle2": { "x": -0.3, "y": -0.62, "width": 54, "height": 54 }
+			},
+			"dust1": {
+				"houses/debris/dust1": { "x": 0.7, "y": 3.71, "width": 184, "height": 224 }
+			},
+			"dust2": {
+				"houses/debris/dust2": { "x": 3.81, "y": -9.83, "width": 124, "height": 133 }
+			},
+			"dust3": {
+				"houses/debris/dust3": { "x": 1.91, "y": 2.02, "width": 115, "height": 100 }
+			},
+			"dust_cloud1": {
+				"houses/destruction/dust_cloud1": { "x": 8.12, "y": -7.33, "width": 467, "height": 455 }
+			},
+			"dust_cloud2": {
+				"houses/destruction/dust_cloud2": { "x": 14.36, "y": -9.1, "width": 253, "height": 249 }
+			},
+			"dust_cloud3": {
+				"houses/destruction/dust_cloud3": { "x": -3.29, "y": 16.5, "width": 224, "height": 219 }
+			},
+			"house_level": {
+				"houses/house_levels/destroyed": { "x": -7.62, "y": 190.45, "width": 892, "height": 526 }
+			},
+			"roof_piece1": {
+				"houses/destruction/roof_piece1": { "x": -2.49, "y": -8.4, "width": 109, "height": 107 }
+			},
+			"roof_piece2": {
+				"houses/destruction/roof_piece2": { "x": -7.79, "y": -8.25, "width": 118, "height": 66 }
+			},
+			"roof_tile": {
+				"houses/debris/roof_tile": { "x": -0.53, "y": -5.1, "width": 116, "height": 98 }
+			},
+			"wood1": {
+				"houses/debris/wood1": { "x": 1.87, "y": 0.12, "width": 135, "height": 128 }
+			},
+			"wood2": {
+				"houses/debris/wood2": { "x": 1.36, "y": -5.28, "width": 101, "height": 146 }
+			},
+			"wood_piece1": {
+				"houses/destruction/wood_piece1": { "x": 0.94, "y": -8.47, "width": 197, "height": 215 }
+			},
+			"wood_piece2": {
+				"houses/destruction/wood_piece2": { "x": 1.39, "y": -0.3, "width": 315, "height": 215 }
+			}
+		}
+	},
+	{
+		"name": "level0",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level0", "x": -26.12, "y": 144.45, "width": 821, "height": 534 }
+			}
+		}
+	},
+	{
+		"name": "level0b",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level0", "x": -26.12, "y": 144.45, "width": 821, "height": 534 }
+			},
+			"sold_label": {
+				"sold_label": { "name": "houses/sold_label", "x": -251.18, "y": 51.36, "width": 210, "height": 135 }
+			}
+		}
+	},
+	{
+		"name": "level1",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level1", "x": -39.12, "y": 124.95, "width": 847, "height": 572 }
+			}
+		}
+	},
+	{
+		"name": "level2",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level2", "x": -39.12, "y": 320.95, "width": 847, "height": 964 }
+			}
+		}
+	},
+	{
+		"name": "level3",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level3", "x": -39.12, "y": 329.45, "width": 847, "height": 947 }
+			}
+		}
+	},
+	{
+		"name": "level4",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level4", "x": -39.12, "y": 331.45, "width": 847, "height": 951 }
+			}
+		}
+	},
+	{
+		"name": "level5",
+		"attachments": {
+			"house_level": {
+				"house_level": { "name": "houses/house_levels/level5", "x": -31.12, "y": 323.95, "width": 867, "height": 965 }
+			}
+		}
+	}
+],
+"animations": {
+	"destroyed": {
+		"slots": {
+			"beam_piece1": {
+				"attachment": [
+					{ "name": "houses/destruction/beam_piece1" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"beam_piece2": {
+				"attachment": [
+					{ "name": "houses/destruction/beam_piece2" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"brick_piece": {
+				"attachment": [
+					{ "name": "houses/destruction/brick_piece" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"dirt1": {
+				"attachment": [
+					{ "name": "houses/destruction/dirt1" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"dirt2": {
+				"attachment": [
+					{ "name": "houses/destruction/dirt2" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"dust_cloud1": {
+				"rgba": [
+					{
+						"time": 0.5833,
+						"color": "ffffffff",
+						"curve": [ 0.639, 1, 0.778, 1, 0.639, 1, 0.778, 1, 0.639, 1, 0.778, 1, 0.639, 1, 0.778, 0 ]
+					},
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/destruction/dust_cloud1" },
+					{ "time": 0.8333, "name": null }
+				]
+			},
+			"dust_cloud2": {
+				"rgba": [
+					{
+						"time": 0.5833,
+						"color": "ffffffff",
+						"curve": [ 0.667, 1, 0.75, 1, 0.667, 1, 0.75, 1, 0.667, 1, 0.75, 1, 0.667, 1, 0.75, 0 ]
+					},
+					{ "time": 0.8333, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/destruction/dust_cloud2" },
+					{ "time": 0.8333, "name": null }
+				]
+			},
+			"dust_cloud3": {
+				"rgba": [
+					{
+						"time": 0.4167,
+						"color": "ffffffff",
+						"curve": [ 0.5, 1, 0.583, 1, 0.5, 1, 0.583, 1, 0.5, 1, 0.583, 1, 0.5, 1, 0.583, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/destruction/dust_cloud3" },
+					{ "time": 0.6667, "name": null }
+				]
+			},
+			"house_level": {
+				"attachment": [
+					{ "time": 0.0833, "name": "houses/house_levels/destroyed" }
+				]
+			},
+			"roof_piece1": {
+				"attachment": [
+					{ "name": "houses/destruction/roof_piece1" },
+					{ "time": 0.25, "name": null }
+				]
+			},
+			"roof_piece2": {
+				"attachment": [
+					{ "name": "houses/destruction/roof_piece2" },
+					{ "time": 0.25, "name": null }
+				]
+			},
+			"sold_label": {
+				"attachment": [
+					{ "time": 0.0833, "name": null }
+				]
+			},
+			"wood_piece1": {
+				"attachment": [
+					{ "name": "houses/destruction/wood_piece1" },
+					{ "time": 0.3333, "name": null }
+				]
+			},
+			"wood_piece2": {
+				"attachment": [
+					{ "name": "houses/destruction/wood_piece2" },
+					{ "time": 0.3333, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"beam_piece1": {
+				"rotate": [
+					{
+						"curve": [ 0.111, -55.03, 0.222, -95.62 ]
+					},
+					{ "time": 0.3333, "value": -95.62 }
+				],
+				"translate": [
+					{
+						"x": -66.23,
+						"curve": [ 0.111, 225.67, 0.222, 371.62, 0.111, 13.26, 0.222, -189.19 ]
+					},
+					{ "time": 0.3333, "x": 371.62, "y": -324.08 }
+				]
+			},
+			"beam_piece2": {
+				"rotate": [
+					{
+						"curve": [ 0.111, 74, 0.222, 111 ]
+					},
+					{ "time": 0.3333, "value": 111 }
+				],
+				"translate": [
+					{
+						"x": -664.22,
+						"y": 279.49,
+						"curve": [ 0.111, -1180.37, 0.222, -1438.44, 0.083, 516.36, 0.221, 203.14 ]
+					},
+					{ "time": 0.3333, "x": -1438.44, "y": -93.62 }
+				]
+			},
+			"brick_piece": {
+				"rotate": [
+					{
+						"curve": [ 0.111, 34.37, 0.222, 51.55 ]
+					},
+					{ "time": 0.3333, "value": 51.55 }
+				],
+				"translate": [
+					{
+						"x": -150.1,
+						"y": 378.85,
+						"curve": [ 0.113, -351.84, 0.222, -436.78, 0.101, 455.75, 0.226, 159.77 ]
+					},
+					{ "time": 0.3333, "x": -548.26, "y": 64.22 }
+				]
+			},
+			"dirt1": {
+				"rotate": [
+					{
+						"curve": [ 0.111, -37.16, 0.222, -55.74 ]
+					},
+					{ "time": 0.3333, "value": -55.74 }
+				],
+				"translate": [
+					{
+						"x": -338.84,
+						"y": -125.27,
+						"curve": [ 0.111, -46.01, 0.222, 100.4, 0.111, 129.81, 0.221, 20.49 ]
+					},
+					{ "time": 0.3333, "x": 100.4, "y": -91.48 }
+				]
+			},
+			"dirt2": {
+				"rotate": [
+					{
+						"value": -23.1,
+						"curve": [ 0.111, 1.55, 0.222, 13.88 ]
+					},
+					{ "time": 0.3333, "value": 13.88 }
+				],
+				"translate": [
+					{
+						"x": -652.69,
+						"y": -371.98,
+						"curve": [ 0.111, -1077.21, 0.222, -1289.47, 0.108, -254.44, 0.223, -169.84 ]
+					},
+					{ "time": 0.3333, "x": -1289.47, "y": -428.17 }
+				]
+			},
+			"dust_cloud1": {
+				"translate": [
+					{
+						"x": 150.42,
+						"y": 141.52,
+						"curve": [ 0.167, 150.42, 0.667, 160.45, 0.167, 141.52, 0.668, 500.13 ]
+					},
+					{ "time": 0.8333, "x": 160.45, "y": 637.91 }
+				],
+				"scale": [
+					{
+						"x": 0.282,
+						"y": 0.282,
+						"curve": [ 0.167, 1.241, 0.667, 1.721, 0.167, 1.241, 0.667, 1.721 ]
+					},
+					{ "time": 0.8333, "x": 1.721, "y": 1.721 }
+				]
+			},
+			"dust_cloud2": {
+				"rotate": [
+					{
+						"curve": [ 0.222, 0, 0.611, 18.02 ]
+					},
+					{ "time": 0.8333, "value": 18.02 }
+				],
+				"translate": [
+					{
+						"x": 1.35,
+						"y": -294.93,
+						"curve": [ 0.222, 1.35, 0.611, 523.24, 0.222, -294.93, 0.611, -45.53 ]
+					},
+					{ "time": 0.8333, "x": 523.24, "y": -45.53 }
+				],
+				"scale": [
+					{
+						"x": 0.538,
+						"y": 0.538,
+						"curve": [ 0.222, 1.176, 0.611, 1.495, 0.222, 1.176, 0.611, 1.495 ]
+					},
+					{ "time": 0.8333, "x": 1.495, "y": 1.495 }
+				]
+			},
+			"dust_cloud3": {
+				"rotate": [
+					{
+						"value": 24.59,
+						"curve": [ 0.222, 24.59, 0.444, 11.91 ]
+					},
+					{ "time": 0.6667, "value": 11.91 }
+				],
+				"translate": [
+					{
+						"x": 334.09,
+						"y": 332.29,
+						"curve": [ 0.222, 334.09, 0.444, -117.24, 0.222, 332.29, 0.444, 712.66 ]
+					},
+					{ "time": 0.6667, "x": -117.24, "y": 712.66 }
+				],
+				"scale": [
+					{
+						"x": 0.586,
+						"y": 0.586,
+						"curve": [ 0.222, 1.63, 0.444, 2.153, 0.222, 1.63, 0.444, 2.153 ]
+					},
+					{ "time": 0.6667, "x": 2.153, "y": 2.153 }
+				]
+			},
+			"roof_piece1": {
+				"rotate": [
+					{
+						"curve": [ 0.083, 45.62, 0.167, 68.43 ]
+					},
+					{ "time": 0.25, "value": 68.43 }
+				],
+				"translate": [
+					{
+						"x": -540.92,
+						"y": 844.96,
+						"curve": [ 0.083, -878.72, 0.167, -1047.62, 0.085, 930.19, 0.168, 865.14 ]
+					},
+					{ "time": 0.25, "x": -1047.62, "y": 701.49 }
+				]
+			},
+			"roof_piece2": {
+				"rotate": [
+					{
+						"curve": [ 0.083, -54.13, 0.167, -83.75 ]
+					},
+					{ "time": 0.25, "value": -83.75 }
+				],
+				"translate": [
+					{
+						"x": -243.78,
+						"y": 815.22,
+						"curve": [ 0.083, 263.02, 0.167, 449.95, 0.084, 1129.92, 0.167, 1130.61 ]
+					},
+					{ "time": 0.25, "x": 449.95, "y": 1103.97 }
+				]
+			},
+			"wood_piece1": {
+				"rotate": [
+					{
+						"curve": [ 0.028, 0, 0.056, -25.14 ]
+					},
+					{
+						"time": 0.0833,
+						"value": -25.14,
+						"curve": [ 0.167, -25.14, 0.25, 24 ]
+					},
+					{ "time": 0.3333, "value": 24 }
+				],
+				"translate": [
+					{
+						"x": -196.56,
+						"y": 241.05,
+						"curve": [ 0.028, -196.56, 0.056, -133.02, 0.029, 347.6, 0.056, 349.34 ]
+					},
+					{
+						"time": 0.0833,
+						"x": -110.84,
+						"y": 349.34,
+						"curve": [ 0.167, -44.29, 0.251, -3.62, 0.167, 349.34, 0.257, 87.39 ]
+					},
+					{ "time": 0.3333, "x": 69.64, "y": -205.63 }
+				]
+			},
+			"wood_piece2": {
+				"rotate": [
+					{
+						"value": -2.78,
+						"curve": [ 0.111, 24.73, 0.222, 45.27 ]
+					},
+					{ "time": 0.3333, "value": 45.27 }
+				],
+				"translate": [
+					{
+						"x": -436.6,
+						"y": 515.99,
+						"curve": [ 0.112, -844.7, 0.214, -958.3, 0.074, 991.72, 0.217, 821.95 ]
+					},
+					{ "time": 0.3333, "x": -1252.26, "y": 614.85 }
+				]
+			},
+			"base": {
+				"translate": [
+					{
+						"time": 0.0833,
+						"curve": [ 0.139, 5.57, 0.194, 16.71, 0.139, 0, 0.194, 0 ]
+					},
+					{
+						"time": 0.25,
+						"x": 16.71,
+						"curve": [ 0.306, 16.71, 0.361, 5.57, 0.306, 0, 0.361, 0 ]
+					},
+					{
+						"time": 0.4167,
+						"curve": [ 0.472, -5.57, 0.528, 0, 0.472, 0, 0.528, 0 ]
+					},
+					{ "time": 0.5833 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.028, 0, 0.056, 0, 0.028, 7.9, 0.056, 11.85 ]
+					},
+					{
+						"time": 0.0833,
+						"y": 11.85,
+						"curve": [ 0.139, 0, 0.194, 0, 0.139, 11.85, 0.194, -11.87 ]
+					},
+					{
+						"time": 0.25,
+						"y": -11.87,
+						"curve": [ 0.306, 0, 0.361, 0, 0.306, -11.87, 0.361, -2.22 ]
+					},
+					{
+						"time": 0.4167,
+						"y": 1.74,
+						"curve": [ 0.472, 0, 0.528, 0, 0.441, 3.47, 0.528, 0.58 ]
+					},
+					{ "time": 0.5833 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "dust_cloud1", "offset": -9 },
+					{ "slot": "dust_cloud2", "offset": -9 },
+					{ "slot": "dust_cloud3", "offset": -9 }
+				]
+			}
+		]
+	},
+	"idle": {
+		"bones": {
+			"base": {
+				"translate": [
+					{ "time": 0.0417 }
+				]
+			}
+		}
+	},
+	"level_down": {
+		"slots": {
+			"brick1": {
+				"rgba": [
+					{
+						"time": 0.4167,
+						"color": "ffffffff",
+						"curve": [ 0.472, 1, 0.528, 1, 0.472, 1, 0.528, 1, 0.472, 1, 0.528, 1, 0.472, 1, 0.528, 0 ]
+					},
+					{ "time": 0.5833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/brick1" },
+					{ "time": 0.5833, "name": null }
+				]
+			},
+			"brick2": {
+				"rgba": [
+					{
+						"time": 0.3333,
+						"color": "ffffffff",
+						"curve": [ 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 0 ]
+					},
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/brick2" },
+					{ "time": 0.5, "name": null }
+				]
+			},
+			"dust1": {
+				"rgba": [
+					{
+						"time": 0.75,
+						"color": "ffffffff",
+						"curve": [ 0.806, 1, 0.944, 1, 0.806, 1, 0.944, 1, 0.806, 1, 0.944, 1, 0.806, 1, 0.944, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/dust1" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dust2": {
+				"rgba": [
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/dust2" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dust3": {
+				"rgba": [
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/dust3" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"roof_tile": {
+				"rgba": [
+					{
+						"time": 0.3333,
+						"color": "ffffffff",
+						"curve": [ 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 0 ]
+					},
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/roof_tile" },
+					{ "time": 0.5, "name": null }
+				]
+			},
+			"wood1": {
+				"rgba": [
+					{ "time": 0.4167, "color": "ffffffff" },
+					{ "time": 0.5833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/wood1" },
+					{ "time": 0.5833, "name": null }
+				]
+			},
+			"wood2": {
+				"rgba": [
+					{
+						"time": 0.3333,
+						"color": "ffffffff",
+						"curve": [ 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 1, 0.389, 1, 0.444, 0 ]
+					},
+					{ "time": 0.5, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "houses/debris/wood2" },
+					{ "time": 0.5, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"brick1": {
+				"rotate": [
+					{
+						"value": -30.46,
+						"curve": [ 0.083, -30.46, 0.167, 11.05 ]
+					},
+					{
+						"time": 0.25,
+						"value": 21.87,
+						"curve": [ 0.361, 36.31, 0.472, 58.45 ]
+					},
+					{ "time": 0.5833, "value": 66.26 }
+				],
+				"translate": [
+					{
+						"x": 54.61,
+						"y": 99.73,
+						"curve": [ 0.083, 54.61, 0.167, -17.59, 0.081, 181.37, 0.167, 204.21 ]
+					},
+					{
+						"time": 0.25,
+						"x": -66.49,
+						"y": 204.21,
+						"curve": [ 0.361, -131.68, 0.467, -277.04, 0.361, 204.21, 0.479, -19.3 ]
+					},
+					{ "time": 0.5833, "x": -291.31, "y": -292.5 }
+				]
+			},
+			"brick2": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 0, 0.111, -15.3 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -19.94,
+						"curve": [ 0.278, -29.21, 0.389, -34.47 ]
+					},
+					{ "time": 0.5, "value": -41.73 }
+				],
+				"translate": [
+					{
+						"x": 201.84,
+						"y": 84.59,
+						"curve": [ 0.056, 201.84, 0.111, 300.34, 0.056, 110.7, 0.111, 126.82 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 338.28,
+						"y": 126.82,
+						"curve": [ 0.278, 414.15, 0.389, 474.94, 0.278, 126.82, 0.391, -56.78 ]
+					},
+					{ "time": 0.5, "x": 543.26, "y": -205.8 }
+				]
+			},
+			"dust1": {
+				"rotate": [
+					{
+						"value": 31.31,
+						"curve": [ 0.333, 31.31, 0.667, -0.42 ]
+					},
+					{ "time": 1, "value": -0.42 }
+				],
+				"translate": [
+					{
+						"x": 121.3,
+						"y": 230.18,
+						"curve": [ 0.316, -49.28, 0.667, -53.71, 0.333, 434.86, 0.667, 537.2 ]
+					},
+					{ "time": 1, "x": -53.71, "y": 537.2 }
+				],
+				"scale": [
+					{
+						"x": 0.816,
+						"y": 0.816,
+						"curve": [ 0.333, 0.816, 0.667, 1.134, 0.333, 0.816, 0.667, 1.134 ]
+					},
+					{ "time": 1, "x": 1.134, "y": 1.134 }
+				]
+			},
+			"dust2": {
+				"rotate": [
+					{
+						"value": -20.39,
+						"curve": [ 0.333, -20.39, 0.667, 17.09 ]
+					},
+					{ "time": 1, "value": 17.09 }
+				],
+				"translate": [
+					{
+						"x": 14.61,
+						"y": 168,
+						"curve": [ 0.333, 165.56, 0.667, 241.04, 0.333, 283.24, 0.667, 340.86 ]
+					},
+					{ "time": 1, "x": 241.04, "y": 340.86 }
+				],
+				"scale": [
+					{
+						"x": 0.884,
+						"y": 0.884,
+						"curve": [ 0.333, 0.884, 0.667, 1.339, 0.333, 0.884, 0.667, 1.339 ]
+					},
+					{ "time": 1, "x": 1.339, "y": 1.339 }
+				]
+			},
+			"dust3": {
+				"rotate": [
+					{
+						"value": 22.37,
+						"curve": [ 0.333, 22.37, 0.667, -36.54 ]
+					},
+					{ "time": 1, "value": -36.54 }
+				],
+				"translate": [
+					{
+						"x": -211.82,
+						"y": 289.73,
+						"curve": [ 0.333, -442.31, 0.667, -557.55, 0.333, 411.47, 0.667, 472.34 ]
+					},
+					{ "time": 1, "x": -557.55, "y": 472.34 }
+				],
+				"scale": [
+					{
+						"x": 0.852,
+						"y": 0.852,
+						"curve": [ 0.333, 0.852, 0.667, 1.265, 0.333, 0.852, 0.667, 1.265 ]
+					},
+					{ "time": 1, "x": 1.265, "y": 1.265 }
+				]
+			},
+			"roof_tile": {
+				"rotate": [
+					{
+						"curve": [ 0.056, -15.39, 0.111, -23.09 ]
+					},
+					{
+						"time": 0.1667,
+						"value": -23.09,
+						"curve": [ 0.278, -23.09, 0.389, -29.11 ]
+					},
+					{ "time": 0.5, "value": -41.16 }
+				],
+				"translate": [
+					{
+						"x": 182.6,
+						"y": 63.3,
+						"curve": [ 0.056, 221.56, 0.111, 253.33, 0.056, 100.64, 0.111, 119.3 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 253.33,
+						"y": 119.3,
+						"curve": [ 0.278, 253.33, 0.389, 311.25, 0.278, 119.3, 0.389, -56 ]
+					},
+					{ "time": 0.5, "x": 337.22, "y": -406.6 }
+				]
+			},
+			"wood1": {
+				"rotate": [
+					{
+						"curve": [ 0.083, 48.8, 0.167, 73.19 ]
+					},
+					{
+						"time": 0.25,
+						"value": 73.19,
+						"curve": [ 0.361, 73.19, 0.472, 46.44 ]
+					},
+					{ "time": 0.5833, "value": -7.07 }
+				],
+				"translate": [
+					{
+						"curve": [ 0.083, 86.03, 0.167, 129.04, 0.083, 100.64, 0.167, 150.95 ]
+					},
+					{
+						"time": 0.25,
+						"x": 129.04,
+						"y": 150.95,
+						"curve": [ 0.361, 129.04, 0.472, 149.94, 0.361, 150.95, 0.472, -63.57 ]
+					},
+					{ "time": 0.5833, "x": 191.75, "y": -492.61 }
+				]
+			},
+			"wood2": {
+				"rotate": [
+					{
+						"curve": [ 0.056, 23.44, 0.111, 35.16 ]
+					},
+					{
+						"time": 0.1667,
+						"value": 35.16,
+						"curve": [ 0.278, 35.16, 0.389, 42.04 ]
+					},
+					{ "time": 0.5, "value": 55.79 }
+				],
+				"translate": [
+					{
+						"x": -238.21,
+						"y": 98.01,
+						"curve": [ 0.056, -331.68, 0.111, -352.45, 0.056, 127.95, 0.111, 142.92 ]
+					},
+					{
+						"time": 0.1667,
+						"x": -378.41,
+						"y": 142.92,
+						"curve": [ 0.278, -430.36, 0.388, -483.89, 0.278, 142.92, 0.389, -18.68 ]
+					},
+					{ "time": 0.5, "x": -480.72, "y": -341.88 }
+				]
+			},
+			"debris": {
+				"translate": [
+					{ "x": 107.56, "y": -36.52 }
+				]
+			},
+			"base": {
+				"translate": [
+					{
+						"curve": [ 0.028, 2.45, 0.056, 3.68, 0.028, 0, 0.056, 0 ]
+					},
+					{
+						"time": 0.0833,
+						"x": 3.68,
+						"curve": [ 0.139, 3.68, 0.194, -3.68, 0.139, 0, 0.194, 0 ]
+					},
+					{
+						"time": 0.25,
+						"x": -3.68,
+						"curve": [ 0.306, -3.68, 0.361, -1.23, 0.306, 0, 0.361, 0 ]
+					},
+					{ "time": 0.4167 }
+				],
+				"shear": [
+					{
+						"curve": [ 0.028, 0, 0.056, 0, 0.028, 0, 0.056, -1.31 ]
+					},
+					{
+						"time": 0.0833,
+						"y": -1.31,
+						"curve": [ 0.139, 0, 0.194, 0, 0.139, -1.31, 0.194, 1.05 ]
+					},
+					{
+						"time": 0.25,
+						"y": 1.05,
+						"curve": [ 0.306, 0, 0.361, 0, 0.306, 1.05, 0.361, 0.35 ]
+					},
+					{ "time": 0.4167 }
+				]
+			}
+		}
+	},
+	"level_up": {
+		"slots": {
+			"dream_sparkle1": {
+				"rgba": [
+					{
+						"time": 0.0833,
+						"color": "ffffff00",
+						"curve": [ 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 0.33, 0.194, 1 ]
+					},
+					{ "time": 0.25, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.9167,
+						"color": "ffffffff",
+						"curve": [ 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 0 ]
+					},
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0833, "name": "vfx_sparkles/dream_sparkle1" },
+					{ "time": 1.0833, "name": null }
+				]
+			},
+			"dream_sparkle2": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 0, 0.111, 1 ]
+					},
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0.33 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "vfx_sparkles/dream_sparkle2" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dream_sparkle3": {
+				"rgba": [
+					{
+						"time": 0.1667,
+						"color": "ffffff00",
+						"curve": [ 0.222, 1, 0.278, 1, 0.222, 1, 0.278, 1, 0.222, 1, 0.278, 1, 0.222, 0.33, 0.278, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1,
+						"color": "ffffffff",
+						"curve": [ 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 0 ]
+					},
+					{ "time": 1.1667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.1667, "name": "vfx_sparkles/dream_sparkle3" },
+					{ "time": 1.1667, "name": null }
+				]
+			},
+			"dream_sparkle4": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 0, 0.111, 1 ]
+					},
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "vfx_sparkles/dream_sparkle1" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dream_sparkle5": {
+				"rgba": [
+					{
+						"time": 0.0833,
+						"color": "ffffff00",
+						"curve": [ 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 0.33, 0.194, 1 ]
+					},
+					{ "time": 0.25, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.9167,
+						"color": "ffffffff",
+						"curve": [ 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 0 ]
+					},
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0833, "name": "vfx_sparkles/dream_sparkle2" },
+					{ "time": 1.0833, "name": null }
+				]
+			},
+			"dream_sparkle6": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 0, 0.111, 1 ]
+					},
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0.33 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "vfx_sparkles/dream_sparkle3" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dream_sparkle7": {
+				"rgba": [
+					{
+						"time": 0.1667,
+						"color": "ffffff00",
+						"curve": [ 0.222, 1, 0.278, 1, 0.222, 1, 0.278, 1, 0.222, 1, 0.278, 1, 0.222, 0.33, 0.278, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1,
+						"color": "ffffffff",
+						"curve": [ 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 1, 1.056, 1, 1.111, 0 ]
+					},
+					{ "time": 1.1667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.1667, "name": "vfx_sparkles/dream_sparkle3" },
+					{ "time": 1.1667, "name": null }
+				]
+			},
+			"dream_sparkle8": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 1, 0.111, 1, 0.056, 0, 0.111, 1 ]
+					},
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.8333,
+						"color": "ffffffff",
+						"curve": [ 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 1, 0.889, 1, 0.944, 0.33 ]
+					},
+					{ "time": 1, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "vfx_sparkles/dream_sparkle2" },
+					{ "time": 1, "name": null }
+				]
+			},
+			"dream_sparkle9": {
+				"rgba": [
+					{
+						"time": 0.0833,
+						"color": "ffffff00",
+						"curve": [ 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 1, 0.194, 1, 0.139, 0.33, 0.194, 1 ]
+					},
+					{ "time": 0.25, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.9167,
+						"color": "ffffffff",
+						"curve": [ 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 1, 0.972, 1, 1.028, 0.33 ]
+					},
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.0833, "name": "vfx_sparkles/dream_sparkle2" },
+					{ "time": 1.0833, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"sparkles": {
+				"translate": [
+					{ "x": -16.93, "y": 835.73 }
+				]
+			},
+			"dream_sparkle1": {
+				"translate": [
+					{
+						"time": 0.0833,
+						"x": 112.95,
+						"y": -55.45,
+						"curve": [ 0.417, 112.95, 0.75, 564.74, 0.417, -55.45, 0.75, 295.72 ]
+					},
+					{ "time": 1.0833, "x": 564.74, "y": 295.72 }
+				]
+			},
+			"dream_sparkle2": {
+				"translate": [
+					{
+						"x": 164.57,
+						"y": -182.75,
+						"curve": [ 0.333, 164.57, 0.667, 567.21, 0.333, -182.75, 0.667, -380.22 ]
+					},
+					{ "time": 1, "x": 567.21, "y": -380.22 }
+				]
+			},
+			"dream_sparkle3": {
+				"translate": [
+					{ "x": -55.13, "y": -135.47, "curve": "stepped" },
+					{
+						"time": 0.1667,
+						"x": -55.13,
+						"y": -135.47,
+						"curve": [ 0.5, -55.13, 0.833, 35.88, 0.5, -135.47, 0.833, 292.85 ]
+					},
+					{ "time": 1.1667, "x": 35.88, "y": 292.85 }
+				]
+			},
+			"dream_sparkle4": {
+				"translate": [
+					{
+						"x": -142.23,
+						"y": -100.33,
+						"curve": [ 0.318, -335.06, 0.67, -406.05, 0.322, 33.17, 0.667, 90.99 ]
+					},
+					{ "time": 1, "x": -465.38, "y": 179.99 }
+				]
+			},
+			"dream_sparkle5": {
+				"translate": [
+					{ "x": -168.14, "y": -56.6, "curve": "stepped" },
+					{
+						"time": 0.0833,
+						"x": -168.14,
+						"y": -56.6,
+						"curve": [ 0.417, -168.14, 0.75, -252.75, 0.417, -56.6, 0.75, 375.49 ]
+					},
+					{ "time": 1.0833, "x": -252.75, "y": 375.49 }
+				]
+			},
+			"dream_sparkle6": {
+				"translate": [
+					{
+						"x": -4.54,
+						"y": -260.34,
+						"curve": [ 0.333, -4.54, 0.667, -417.3, 0.333, -260.34, 0.667, -513.25 ]
+					},
+					{ "time": 1, "x": -417.3, "y": -513.25 }
+				]
+			},
+			"dream_sparkle7": {
+				"translate": [
+					{ "x": -108.4, "y": -210.03, "curve": "stepped" },
+					{
+						"time": 0.1667,
+						"x": -108.4,
+						"y": -210.03,
+						"curve": [ 0.5, -108.4, 0.833, -172.69, 0.5, -210.03, 0.833, -660.35 ]
+					},
+					{ "time": 1.1667, "x": -172.69, "y": -660.35 }
+				]
+			},
+			"dream_sparkle8": {
+				"translate": [
+					{
+						"x": 127.82,
+						"y": -101.39,
+						"curve": [ 0.333, 127.82, 0.667, 275.71, 0.333, -101.39, 0.667, 271.42 ]
+					},
+					{ "time": 1, "x": 275.71, "y": 271.42 }
+				]
+			},
+			"dream_sparkle9": {
+				"translate": [
+					{ "x": 79.62, "y": -199.06, "curve": "stepped" },
+					{
+						"time": 0.0833,
+						"x": 79.62,
+						"y": -199.06,
+						"curve": [ 0.417, 79.62, 0.75, 202.98, 0.417, -199.06, 0.75, -491.72 ]
+					},
+					{ "time": 1.0833, "x": 202.98, "y": -491.72 }
+				]
+			}
+		}
+	}
+}
+}

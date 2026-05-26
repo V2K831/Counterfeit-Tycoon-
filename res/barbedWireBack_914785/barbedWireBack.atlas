@@ -1,0 +1,19 @@
+9147850d3be2a022.png
+	size: 436, 436
+	filter: Linear, Linear
+BarbedWire/BarWire_V
+	bounds: 249, 60, 62, 155
+	offsets: 8, 11, 79, 172
+	rotate: 90
+BarbedWire/Barbwire_H
+	bounds: 69, 7, 174, 102
+	offsets: 14, 13, 202, 127
+BarbedWire/WallCorner
+	bounds: 69, 115, 97, 313
+	offsets: 1, 1, 99, 315
+BarbedWire/WallPiece_H
+	bounds: 172, 128, 224, 300
+	offsets: 1, 1, 226, 302
+BarbedWire/WallPiece_V
+	bounds: 6, 6, 57, 422
+	offsets: 1, 1, 59, 424
