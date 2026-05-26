@@ -1,0 +1,33 @@
+c78849fc83f9a5a1.png
+	size: 2048, 1024
+	filter: Linear, Linear
+Hydraulic press machine mini
+	bounds: 309, 331, 381, 675
+	offsets: 1, 1, 383, 677
+explosion/Ex_Orange
+	bounds: 763, 21, 364, 411
+	rotate: 90
+explosion/Ex_Red
+	bounds: 696, 391, 546, 615
+	offsets: 1, 2, 551, 623
+explosion/Ex_Yellow
+	bounds: 1180, 102, 251, 283
+explosion/ExplosionResidue
+	bounds: 309, 6, 448, 319
+	offsets: 3, 31, 465, 361
+explosion/Smoke1
+	bounds: 123, 15, 80, 82
+	offsets: 1, 1, 82, 84
+explosion/UP_SmokeLine
+	bounds: 6, 103, 903, 297
+	rotate: 90
+explosion/convert_smoke1
+	bounds: 1437, 897, 132, 109
+	offsets: 1, 1, 134, 111
+explosion/convert_smoke2
+	bounds: 209, 17, 80, 74
+	offsets: 1, 1, 82, 76
+	rotate: 90
+explosion/convert_smoke3
+	bounds: 6, 11, 111, 86
+	offsets: 1, 1, 113, 88
