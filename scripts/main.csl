@@ -1,0 +1,341 @@
+import "core:ao"
+
+SPARKS :: "Sparks";
+
+g_coin_icon: Texture_Asset;
+g_coin_particle: Texture_Asset;
+g_generator_texture: Texture_Asset;
+g_collect_sfx: SFX_Asset;
+g_buy_sfx: SFX_Asset;
+
+g_plot_owner_1: string;
+g_plot_owner_2: string;
+g_plot_owner_3: string;
+g_plot_owner_4: string;
+
+plot_center :: proc(index: s64) -> v2 {
+    if index == 1 return {-9, 5};
+    if index == 2 return {9, 5};
+    if index == 3 return {-9, -5};
+    if index == 4 return {9, -5};
+    return {0, 0};
+}
+
+plot_generator_pos :: proc(index: s64) -> v2 {
+    c := plot_center(index);
+    return {c.x - 1.9, c.y + 0.8};
+}
+
+plot_dropper_pad_pos :: proc(index: s64) -> v2 {
+    c := plot_center(index);
+    return {c.x - 2.2, c.y - 1.4};
+}
+
+plot_printer_pad_pos :: proc(index: s64) -> v2 {
+    c := plot_center(index);
+    return {c.x - 0.6, c.y - 1.5};
+}
+
+plot_generator_pad_pos :: proc(index: s64) -> v2 {
+    c := plot_center(index);
+    return {c.x + 2.6, c.y - 1.5};
+}
+
+get_plot_owner :: proc(index: s64) -> string {
+    if index == 1 return g_plot_owner_1;
+    if index == 2 return g_plot_owner_2;
+    if index == 3 return g_plot_owner_3;
+    if index == 4 return g_plot_owner_4;
+    return "";
+}
+
+set_plot_owner :: proc(index: s64, user_id: string) {
+    if index == 1 g_plot_owner_1 = user_id;
+    if index == 2 g_plot_owner_2 = user_id;
+    if index == 3 g_plot_owner_3 = user_id;
+    if index == 4 g_plot_owner_4 = user_id;
+}
+
+assign_plot :: proc(player: Player) -> s64 {
+    user_id := player.get_user_id();
+    for i: 1..4 {
+        if get_plot_owner(i) == user_id return i;
+    }
+    for i: 1..4 {
+        if get_plot_owner(i).count == 0 {
+            set_plot_owner(i, user_id);
+            return i;
+        }
+    }
+    return 1;
+}
+
+clear_plot :: proc(player: Player) {
+    user_id := player.get_user_id();
+    for i: 1..4 {
+        if get_plot_owner(i) == user_id {
+            set_plot_owner(i, "");
+        }
+    }
+}
+
+ao_before_scene_load :: proc() {
+    g_coin_icon = get_asset(Texture_Asset, "$AO/ui/kit/Icons/coin/coin_icon.png");
+    g_coin_particle = get_asset(Texture_Asset, "gold_coin_particle_61b19a.png");
+    g_generator_texture = get_asset(Texture_Asset, "generator_db6066.png");
+    g_collect_sfx = get_asset(SFX_Asset, "collect_coin_9b5b9c.wav");
+    g_buy_sfx = get_asset(SFX_Asset, "EvilNintendo_coin-coin_collect_b70e2b.wav");
+    Economy.register_currency(SPARKS, g_coin_icon);
+}
+
+ao_start :: proc() {
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Coin_Spark_Visual :: class : Component {
+    age: float;
+    lifetime: float;
+    start_pos: v2;
+    velocity: v2;
+    spin: float;
+
+    ao_start :: method() {
+        lifetime = 0.8;
+        start_pos = entity.local_position;
+        rng := rng_root_seed() + entity.id;
+        velocity = {rng_range_float(ref rng, -0.45, 0.45), rng_range_float(ref rng, 1.1, 1.8)};
+        spin = rng_range_float(ref rng, -220.0, 220.0);
+    }
+
+    ao_update :: method(dt: float) {
+        age += dt;
+        t := age / lifetime;
+        if t >= 1.0 {
+            entity.destroy();
+            return;
+        }
+        bob := sin(t * 6.28) * 0.12;
+        entity.set_local_position(start_pos + velocity * age + v2{0, bob});
+        entity.set_local_rotation(spin * age);
+        s := lerp(0.45, 0.1, t);
+        entity.set_local_scale({s, s});
+        sprite := entity.get_component(Sprite_Renderer);
+        if sprite != null {
+            sprite.color = {1, 0.9, 0.15, 1.0 - t};
+        }
+    }
+}
+
+spawn_coin_spark :: proc(pos: v2, amount: s64) {
+    count := 3 + min(amount / 20, 8);
+    for i: 0..count - 1 {
+        e := Scene.create_entity();
+        e.set_name("Coin_Spark_Visual");
+        e.set_local_position(pos + v2{i.(float) * 0.05, 0});
+        sr := e.add_component(Sprite_Renderer);
+        sr.set_texture(g_coin_particle);
+        sr.layer = 2;
+        e.add_component(Coin_Spark_Visual);
+    }
+}
+
+play_earn_sfx :: proc(player: Player) {
+    desc := SFX.default_sfx_desc();
+    desc.entity_to_follow = player.entity.id;
+    desc.volume = 0.28;
+    desc.speed_perturb = 0.15;
+    SFX.play(g_collect_sfx, desc);
+}
+
+play_buy_sfx :: proc(player: Player) {
+    desc := SFX.default_sfx_desc();
+    desc.entity_to_follow = player.entity.id;
+    desc.volume = 0.35;
+    desc.speed_perturb = 0.1;
+    SFX.play(g_buy_sfx, desc);
+}
+
+Player :: class : Player_Base {
+    plot_index: s64;
+    has_dropper: bool;
+    has_printer: bool;
+    has_vault: bool;
+    generator_level: s64;
+    next_income_time: float;
+    next_coin_visual_time: float;
+    next_pad_check_time: float;
+    income_per_tick: s64;
+    generator_tick_time: float;
+    hud_pulse: float;
+
+    ao_start :: method() {
+        plot_index = assign_plot(this);
+        Economy.delete_save_data(this);
+        Economy.deposit_currency(this, SPARKS, 25);
+        generator_level = 1;
+        income_per_tick = 5;
+        generator_tick_time = 2.0;
+        next_income_time = get_time() + 1.0;
+        next_coin_visual_time = get_time();
+        next_pad_check_time = get_time();
+        pos := plot_center(plot_index);
+        entity.set_local_position(pos + v2{0, -0.2});
+    }
+
+    ao_update :: method(dt: float) {
+        now := get_time();
+        if now >= next_income_time {
+            earn := income_per_tick * generator_level;
+            if has_dropper earn += 8;
+            if has_printer earn += 18;
+            if has_vault earn += 35;
+            Economy.deposit_currency(this, SPARKS, earn);
+            spawn_coin_spark(plot_generator_pos(plot_index), earn);
+            play_earn_sfx(this);
+            hud_pulse = 0.35;
+            next_income_time = now + generator_tick_time;
+        }
+
+        if now >= next_coin_visual_time {
+            spawn_coin_spark(plot_generator_pos(plot_index), 8);
+            next_coin_visual_time = now + 0.55;
+        }
+
+        if now >= next_pad_check_time {
+            check_tycoon_pads();
+            next_pad_check_time = now + 0.15;
+        }
+
+        if hud_pulse > 0 {
+            hud_pulse -= dt;
+        }
+    }
+
+    check_tycoon_pads :: method() {
+        p := entity.local_position;
+        if !has_dropper && length(p - plot_dropper_pad_pos(plot_index)) < 1.05 {
+            try_buy(40, 1);
+        }
+        if has_dropper && !has_printer && length(p - plot_printer_pad_pos(plot_index)) < 1.05 {
+            try_buy(120, 2);
+        }
+        if has_printer && generator_level < 4 && length(p - plot_generator_pad_pos(plot_index)) < 1.05 {
+            try_buy(200 * generator_level, 3);
+        }
+        if has_printer && !has_vault && length(p - v2{0, 0}) < 2.4 {
+            try_buy(350, 4);
+        }
+    }
+
+    try_buy :: method(cost: s64, kind: s64) {
+        if !Economy.can_withdraw_currency(this, SPARKS, cost) return;
+        Economy.withdraw_currency(this, SPARKS, cost);
+        if kind == 1 {
+            has_dropper = true;
+            income_per_tick += 5;
+            spawn_coin_spark(plot_dropper_pad_pos(plot_index), 40);
+        }
+        if kind == 2 {
+            has_printer = true;
+            income_per_tick += 10;
+            spawn_coin_spark(plot_printer_pad_pos(plot_index), 60);
+        }
+        if kind == 3 {
+            generator_level += 1;
+            generator_tick_time = max(0.8, generator_tick_time - 0.25);
+            income_per_tick += 15;
+            spawn_coin_spark(plot_generator_pos(plot_index), 90);
+        }
+        if kind == 4 {
+            has_vault = true;
+            income_per_tick += 20;
+            spawn_coin_spark({0, 0}, 120);
+        }
+        play_buy_sfx(this);
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_hud();
+        }
+        if is_local() {
+            target := plot_dropper_pad_pos(plot_index);
+            if has_dropper target = plot_printer_pad_pos(plot_index);
+            if has_printer target = plot_generator_pad_pos(plot_index);
+            if has_vault target = plot_generator_pos(plot_index);
+            options := Tutorial_Arrow.default_options();
+            options.alpha = 0.9;
+            options.far = true;
+            options.near = true;
+            options.bob_scale = 0.5;
+            options.bob_bias = 1.2;
+            Tutorial_Arrow.draw(this, target, options);
+        }
+    }
+
+    draw_hud :: method() {
+        safe := UI.get_safe_screen_rect();
+        rect := safe.top_center_rect().grow(8, 245, 170, 245).offset(0, -24);
+        UIK.begin(UIK.window(rect));
+        panel := UIK.layout_column();
+        panel.background = .BUTTON_BASIC_BLACK;
+        panel.padding = {12, 12, 12, 12};
+        panel.gap = 6;
+        UIK.panel_begin(panel);
+
+        title := UIK.text_body();
+        UIK.text_set_size_mult(&title, 0.82);
+        UIK.text_set_color(&title, {1, 0.92, 0.25, 1});
+        UIK.text("Counterfeit Tycoon 2", title);
+
+        balance := Economy.get_balance(this, SPARKS);
+        amount := format_string("Sparks: %", {balance});
+        if hud_pulse > 0 {
+            pulse := UIK.text_body();
+            UIK.text_set_size_mult(&pulse, 1.0);
+            UIK.text_set_color(&pulse, {1, 0.93, 0.15, 1});
+            UIK.text(amount, pulse);
+        } else {
+            UIK.text(amount, UIK.text_body());
+        }
+
+        status := format_string("Plot %  |  Coin Gen Lv.%", {plot_index, generator_level});
+        small := UIK.text_body();
+        UIK.text_set_size_mult(&small, 0.9);
+        UIK.text(status, small);
+        rate := income_per_tick * generator_level;
+        rate_text := format_string("+% sparks / tick", {rate});
+        UIK.text(rate_text, small);
+
+        button_desc := UIK.widget_desc_button_auto_default();
+        button_desc.panel.height = UIK.pixels(46);
+        tele_handle := UIK.button("teleport_to_plot", "My Plot", button_desc);
+
+        UIK.panel_end();
+        UIK.end();
+
+        if UIK.clicked(tele_handle) {
+            entity.set_local_position(plot_center(plot_index));
+        }
+    }
+
+    ao_end :: method() {
+        clear_plot(this);
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

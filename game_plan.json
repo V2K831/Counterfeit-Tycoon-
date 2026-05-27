@@ -1,0 +1,11 @@
+{
+  "game": "Counterfeit Tycoon 2",
+  "description": "A multiplayer plot-based tycoon where players claim a print shop, earn Sparks through counterfeit stations, and use a coin-shaped Spark generator as the core progression engine.",
+  "scene_epics": [
+    {"name":"Tycoon World and Plots","status":"done","tasks":[{"name":"Create large terrain and central city/factory plaza","done":true},{"name":"Build four player plots with factory floors, coin generator, conveyors, vaults, and buy pads","done":true},{"name":"Add clear landmarks, coin signs, and paths for earning areas","done":true}],"verified":true}
+  ],
+  "script_epics": [
+    {"name":"Plot Ownership and Economy","status":"done","tasks":[{"name":"Register Sparks economy and assign/reset per-player plots","done":true},{"name":"Implement Coin Generator income with coin-spark visuals","done":true},{"name":"Implement buy pads for droppers, printers, vaults, and generator upgrades","done":true}],"gate_test":"test_gate_tycoon_progression","gate_passed":true},
+    {"name":"HUD and Teleport","status":"done","tasks":[{"name":"Create UIK HUD for Sparks, plot, income, and teleport button","done":true},{"name":"Add local tutorial/objective arrows toward own plot and next pad","done":true}],"gate_test":"test_gate_tycoon_hud","gate_passed":true}
+  ]
+}

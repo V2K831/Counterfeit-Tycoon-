@@ -1,0 +1,22 @@
+test_gate_tycoon_progression :: proc() {
+    Test.wait_seconds(5.1);
+    Test.assert_balance("starting generator made enough sparks", "Sparks", 40);
+    Test.assert_entity_count_gt("coin spark visuals spawned", "Coin_Spark_Visual", 0);
+
+    Test.teleport({-11.2, 3.6});
+    Test.wait_seconds(0.4);
+    Test.assert_balance("dropper purchase spent then next tick paid", "Sparks", 18);
+
+    Test.wait_seconds(2.4);
+    Test.assert_balance("dropper boosted generator income again", "Sparks", 36);
+
+    Test.teleport({-9.6, 3.5});
+    Test.wait_seconds(0.5);
+    Test.assert_balance("printer stays locked without enough sparks", "Sparks", 36);
+}
+
+test_gate_tycoon_hud :: proc() {
+    Test.wait_seconds(0.8);
+    Test.screenshot("tycoon_hud");
+    Test.assert_player_near("player starts at owned plot", {-9, 5}, 1.4);
+}

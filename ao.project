@@ -1,0 +1,10 @@
+{
+    csl: true
+    projects:
+    [
+        {
+            name: "Build Counterfeit Tycoon"
+            id: "6a15d11a07157de8cde3b225"
+        }
+    ]
+}
